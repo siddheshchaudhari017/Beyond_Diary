@@ -1,0 +1,85 @@
+# Document 00.3 — Decision Log
+
+| Field | Value |
+|---|---|
+| Author | Tanmay Jadhav |
+| Project | Beyond Diary — A Personal Biography Generator |
+| Status | Product decisions recorded; remaining TBDs listed for implementation |
+| Updated | 30 December 2026, documentation deepen pass |
+| Rule | Unanswered items stay open. Later documents will not invent them. |
+
+---
+
+## 1. Confirmed decisions
+
+| ID | Topic | Decision | Date |
+|---|---|---|---|
+| D-01 | Product name | Beyond Diary | 30 Dec 2026 |
+| D-02 | MVP scope | Screen boards 1–18, light and dark themes, plus the extra feature row. Not the LifeStory prototype. Production quality. | 30 Dec 2026 |
+| D-03 | Platforms | Android and iOS | 30 Dec 2026 |
+| D-04 / R-01 | Authentication | Email + password, Google Sign-In, and Sign in with Apple. JWT access + refresh tokens in secure device storage. | 30 Dec 2026 |
+| D-05 / R-02 | Backend | Flutter + Node.js. NestJS on Node.js, not unstructured Express. | 30 Dec 2026 |
+| D-06a | Vector search | PostgreSQL + pgvector required | 30 Dec 2026 |
+| D-06b / C-03b | Embedding model | Cohere `embed-v4.0` at 1536 dimensions | 30 Dec 2026 |
+| D-07 | Languages | Multilingual support with high accuracy | 30 Dec 2026 |
+| D-08 | Reminders | Both device notifications and email | 30 Dec 2026 |
+| D-09 | Export | Both PDF biography export and user data export | 30 Dec 2026 |
+| D-10 | Biography updates | Update after a saved entry, asynchronously | 30 Dec 2026 |
+| D-11 | Review before save | Mandatory | 30 Dec 2026 |
+| D-12 | Deployment vendor | Deferred. Must still be public cloud, not localhost. | 30 Dec 2026 |
+| C-05 | Premium | Subscription required to export/save the biography to the user's local storage. Print follows the same rule. | 30 Dec 2026 |
+| C-06b | File storage | Cloudflare R2, private buckets, signed URLs | 30 Dec 2026 |
+| AD-01 | Client priority | Mobile first | 30 Dec 2026 |
+| AD-02 | Mobile stack | Flutter | 30 Dec 2026 |
+| AD-03 | Web | React later | 30 Dec 2026 |
+| AD-05 | Quality bar | Production-level scalability, reliability, security, operability | 30 Dec 2026 |
+| AD-06 | API process split | NestJS API + worker | 30 Dec 2026 |
+| AD-07 | Preview storage | Server-side `preview_sessions`; preview is not a journal row | 30 Dec 2026 |
+| AD-08 | Jobs | Durable database-backed queue; pg-boss default unless later changed | 30 Dec 2026 |
+| AD-09 | Owner mismatch | Return not found | 30 Dec 2026 |
+| AD-10 | Raw text | Immutable; save copies it from the preview session | 30 Dec 2026 |
+
+`yes proceed` on 30 December 2026 is recorded as acceptance of the revised embedding recommendation and Cloudflare R2.
+
+### Premium rule
+
+Saving or exporting the biography to local device storage requires an active subscription. Print Your Book follows the same Premium rule unless later changed.
+
+Reading the book in the app is free. Personal data export from Settings is free.
+
+### Out of scope from the prototype
+
+LifeStory branding, Skip to Home Demo, Load Sample Portfolio, and Reset demo data.
+
+---
+
+## 2. Still open
+
+These items remain TBD. Implementation must read them from configuration or leave them unset. Code and docs must not invent production values.
+
+| ID | Item | Handling |
+|---|---|---|
+| D-07b | Exact v1 launch language list | English is the language shown on current screens. Additional languages are not invented. |
+| D-12 | Cloud host / region | Deferred by the team |
+| D-13 | Flutter state-management library | Layering is mandatory; library TBD |
+| D-14 | Password hashing algorithm and password policy | Adaptive salted hash required; algorithm TBD |
+| D-15 | Access and refresh token TTLs | TBD |
+| D-16 | Preview TTL and signed URL TTL | TBD |
+| D-17 | Media types and size limits | TBD; server still rejects unbounded input via config |
+| D-18 | Push provider | TBD; email reminders still required |
+| D-19 | XP, level curve, badge thresholds | Configurable; values TBD |
+| D-20 | SLOs, alert thresholds, backup/log retention, RPO/RTO | TBD; monitoring and backups still required |
+| D-21 | Minimum Android/iOS versions | TBD |
+| D-22 | Search limits, AI timeouts, job max attempts | TBD |
+| D-23 | Biography recent window, chapter grouping, completion formula | TBD |
+| D-24 | Physical deletion schedule | Access revoked immediately; schedule TBD |
+| D-25 | Identity account-linking policy | Fail closed until decided; do not silently merge diaries |
+| D-26 | Crisis response copy | TBD with guide |
+| D-27 | Age gating if stores require it | TBD |
+| D-28 | Store product IDs | TBD at store setup |
+
+---
+
+## 3. Next step
+
+The documentation package is the implementation baseline. See `docs/README.md`. Close TBD items by updating this log and the affected documents.
