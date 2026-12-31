@@ -143,6 +143,7 @@ void main() {
         'installed': true,
         'onboarded': true,
         'book-place-unknown': '{"chapter":"a","offset":3}',
+        'book-marks-unknown': '[{"chapter":"a","offset":3}]',
       });
       SharedPreferences.resetStatic();
       api.on(
@@ -167,6 +168,7 @@ void main() {
       expect(await storage.read(key: 'draft.unknown'), isNull);
       final saved = await SharedPreferences.getInstance();
       expect(saved.getString('book-place-unknown'), isNull);
+      expect(saved.getString('book-marks-unknown'), isNull);
     });
 
     testWidgets('a refusal keeps the user signed in', (tester) async {

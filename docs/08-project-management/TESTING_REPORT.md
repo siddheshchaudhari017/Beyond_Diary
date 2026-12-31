@@ -98,16 +98,40 @@ Same computer, PostgreSQL 16.15.
 
 Flutter's contrast check misread a few thin or one-digit texts on the sample screens. Their colours pass the exact palette test. Those texts now use a bolder style, and the chart's axis numbers are hidden from screen readers because the chart has its own description.
 
+## Sprints 6 to 16 results
+
+Same computer, PostgreSQL 16.15. AI, storage, push and store services were replaced by stand-ins.
+
+| Check | Result |
+|---|---|
+| Server: unit, API and database tests | 86, 16 and 107 passed |
+| Server: types, lint, formatting, build | Passed |
+| App tests, three themes, including reference images | 483 passed |
+| App analyser and formatting | Passed |
+| Real app in Edge with the real server and the demo diary: log in, Home, turning pages, search, insights, mood, time machine, movie, podcast page, test purchase, PDF, data download, future letter | Passed. Without an AI key, search says it compared words only and the mentor says it is not available |
+| Sound of the podcast | **Not heard:** the test browser has no voice. Starting, switching, going on and pausing passed with a stand-in voice |
+| Deliberate app faults | 6 of 8 caught at first. Tests were added for the other two, both about bookmarks staying private, and both are now caught |
+| Backup and restore | Passed locally; see [Doc 30](../07-operations/30-backup-and-recovery.md) |
+| Private text in the logs of a real run (TC-43) | None: 206 diary phrases, email, password, tokens and links checked. Writing an entry was not part of that run; automated tests cover its logs |
+| Speed on this computer, demo diary of 64 entries | Typical request 9 to 12 ms, slowest 30 ms. 200 journal requests, 20 at a time: all answered, 95 % within 178 ms. This says nothing about a real host |
+| Real Groq, Cohere, R2, Firebase, stores, mail | **Not run** |
+| Android, iOS, real microphone and camera, real screen reader | **Not run** |
+| Docker image, GitHub checks, PostgreSQL 17 | **Not run** |
+
+Faults found by using the real app and fixed: tapping another moment while the podcast spoke left it silent; going back from a page opened by its address failed; such a page had no way out.
+
+Running every app test at once needs more memory than this computer has. Use `flutter test -j 1`.
+
 ## Product test cases
 
-None has been run on a device yet. TC-01, TC-24 and TC-25 have automated widget tests and still need a phone.
+A case counts as passed only on a phone with real services, so none is passed yet. Many are already covered by automated tests that carry the case number in their name.
 
-| Suite | Source | Cases | Pass | Fail | Blocked | Not run |
-|---|---|---|---|---|---|---|
-| Functional and security | [Doc 24](../06-testing/24-test-cases.md) | 43 | 0 | 0 | 0 | 43 |
-| API | [Doc 25](../06-testing/25-api-testing.md) | 37 | 0 | 0 | 0 | 37 |
-| Integration | [Doc 26](../06-testing/26-integration-testing.md) | 14 | 0 | 0 | 0 | 14 |
-| User acceptance | [Doc 28](../06-testing/28-uat.md) | 17 | 0 | 0 | 0 | 17 |
+| Suite | Source | Cases | Passed on a phone |
+|---|---|---|---|
+| Functional and security | [Doc 24](../06-testing/24-test-cases.md) | 43 | 0 |
+| API | [Doc 25](../06-testing/25-api-testing.md) | 37 | 0 |
+| Integration | [Doc 26](../06-testing/26-integration-testing.md) | 14 | 0 |
+| User acceptance | [Doc 28](../06-testing/28-uat.md) | 17 | 0 |
 
 ## Rules
 
@@ -118,20 +142,14 @@ None has been run on a device yet. TC-01, TC-24 and TC-25 have automated widget 
 
 ## Release blockers
 
-- [ ] T2: a user cannot read another user's entry or chapter
-- [ ] T3: a user cannot reach another user's files
-- [ ] T6: Premium export cannot be bypassed
-- [ ] T10: search never returns another user's memory
+All four pass in automated tests with two users. Repeat them on staging before release.
 
-## Cases to add
+- [x] T2: a user cannot read another user's entry or chapter
+- [x] T3: a user cannot reach another user's files
+- [x] T6: Premium export cannot be bypassed
+- [x] T10: search never returns another user's memory
 
-| Case | Sprint |
-|---|---|
-| Two simultaneous saves of one preview create one entry | 7 |
-| Streak across midnight, timezone change and month end | 7 |
-| Small diary still gets search results beside a very large one | 9 |
-| Chapter edited while generation is running is not overwritten | 10 |
-| Subscription renewal, refund and expiry | 13 |
+Still to add: subscription renewal and refund, when the stores are connected.
 
 ## Sprint result template
 

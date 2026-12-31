@@ -154,6 +154,12 @@ void main() {
     await turn(tester);
     await tap(tester, find.byTooltip('Bookmark'));
     expect(find.byTooltip('Remove bookmark'), findsOneWidget);
+    // Under the person's own name, so the next one on this phone sees nothing.
+    final saved = await SharedPreferences.getInstance();
+    expect(saved.getKeys().where((key) => key.startsWith('book-')), {
+      'book-marks-unknown',
+      'book-place-unknown',
+    });
     await turn(tester);
     expect(find.byTooltip('Bookmark'), findsOneWidget);
 

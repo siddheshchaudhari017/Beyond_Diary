@@ -1,6 +1,6 @@
 # Database Design
 
-Updated: 31 December 2026 (Sprint 3). Migrations 0001 and 0002 are implemented.
+Updated: 31 December 2026 (Sprint 16). Migrations 0001 to 0005 are implemented.
 
 The full schema, SQL and indexes are in [07-database-schema.md](../02-design/07-database-schema.md). The SQL is in `apps/api/migrations/`. This file maps features to tables and records the corrections.
 
@@ -34,7 +34,7 @@ The full schema, SQL and indexes are in [07-database-schema.md](../02-design/07-
 
 ## 3. Corrections
 
-DB-01 to DB-07, DB-09 and DB-10 are in migration 0001. DB-08 belongs to sign-up in Sprint 4, and DB-11 to Sprint 14.
+DB-01 to DB-07, DB-09 and DB-10 are in migration 0001. DB-08 came with sign-up in Sprint 4. DB-11 is not needed (D-51).
 
 | ID | Gap | Correction |
 |---|---|---|
@@ -48,9 +48,9 @@ DB-01 to DB-07, DB-09 and DB-10 are in migration 0001. DB-08 belongs to sign-up 
 | DB-08 | `users.timezone` defaults to UTC and sign-up does not send one, so streak days would be wrong in India | Accept a timezone at sign-up |
 | DB-09 | `badges` has no goal or rule, but the screens show "12 / 30" | Add rule type and goal; values wait for D-19 |
 | DB-10 | A repeated insight refresh would create duplicates | Unique key on user, period and type |
-| DB-11 | Movie and podcast results have nowhere to be stored | Add `magical_outputs` in Sprint 14 |
+| DB-11 | Movie and podcast results have nowhere to be stored | Not needed: both play on the device (D-51) |
 
-Dependent on owner decisions: tagline (OD-18), goals (OD-16), password-reset and verification tokens (OD-10, OD-11), chapter favourite (OD-15), mood and category lists (OD-21, OD-22).
+Mood and category lists are in `apps/api/src/common/diary-options.ts` (D-46).
 
 ## 4. Search index warning
 
@@ -68,7 +68,7 @@ Accepted as D-37.
 |---|---|---|
 | 0001 | 3 | Extensions and the doc 07 schema with the approved corrections |
 | 0002 | 3 | `raw_text` protection trigger |
-| 0003 | 4 | Reset and verification tokens, if approved |
+| 0003 | 4 | Email codes |
 | 0004 | 5 | `users.tagline`; default theme `light` |
-| 0005 | 7 | Badge catalogue, once values are approved |
+| 0005 | 7 | Badges, best streak, early entries; default theme `cartoon` (D-46, D-47) |
 | Later | As needed | One migration per change |

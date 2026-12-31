@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+### Sprints 6 to 16: 31 December 2026
+
+**Added**
+- Capture by voice or text, with photos, a draft that survives closing the app, and guided questions.
+- AI preview that checks for invented facts. Nothing is saved before the user agrees, and the original words are never changed. Without AI the user can still save.
+- Journal, entry pages, calendar, milestones, streaks, XP and badges. Entries can be edited, bookmarked and deleted.
+- Search by meaning, with search by words as a fallback.
+- Biography written month by month from the user's own entries. Book reader with turning pages, contents, bookmarks, text size, page colours and editing. Edited chapters are never overwritten.
+- Daily reminder emails. The server can also send phone notifications once Firebase is set up.
+- Insights, mood tracker and AI mentor with a safe reply for people in distress.
+- Premium with test purchases, biography PDF, free data download and account deletion.
+- Time machine, future letters, life movie, podcast and shared highlights.
+- `npm run seed`: a separate development account with 64 invented entries.
+- Container image, production example, `/health/jobs`, backup and restore scripts, store listing draft.
+
+**Changed**
+- Cartoon is the default theme (D-47).
+- API answers are never cached, download links stay the same for a while so photos load faster, and proxies must be named in `TRUSTED_PROXIES`.
+
+**Not finished**
+- Real store payments, notifications on phones, and everything that needs outside accounts. See [PROJECT_TRACKER.md](PROJECT_TRACKER.md).
+
 ### Sprint 5: 31 December 2026
 
 **Added**

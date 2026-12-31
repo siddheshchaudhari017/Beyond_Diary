@@ -27,6 +27,21 @@ flutter build web --profile --no-wasm-dry-run --dart-define=API_BASE_URL=http://
 
 After changing the server, run `stop-app.cmd`, then `npm run build` in `apps\api`, then `start-app.cmd`. Do not build the app and run the database tests at the same time: this computer runs out of memory.
 
+### An account with several months of entries
+
+With the database running, in `apps\api`:
+
+```powershell
+npm run build
+npm run seed
+```
+
+It fills `demo.diary@example.com`, for development only, and prints a new password each time. It never touches other accounts. The worker then writes the book within a few minutes.
+
+### Real AI
+
+Without keys, entries can be saved in the user's own words and search compares words only. For the rest, put `GROQ_API_KEY` and `COHERE_API_KEY` in `.env`, then run `stop-app.cmd` and `start-app.cmd`. Diary text is then sent to those companies.
+
 ## 1. Tools
 
 | Tool | Version | On the project computer |
@@ -124,7 +139,7 @@ npm run start:worker    # second terminal; needs the database
 cd apps/mobile
 flutter pub get
 flutter analyze
-flutter test                      # on macOS or Linux add: --exclude-tags golden
+flutter test -j 1                 # one at a time saves memory; on macOS or Linux add: --exclude-tags golden
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000
 ```
 

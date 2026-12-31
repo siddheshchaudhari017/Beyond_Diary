@@ -99,7 +99,7 @@ Minimum dashboards:
 | API down | Health check fails |
 | DB unavailable | Ready check fails |
 | High 5xx | Sustained error spike; threshold TBD |
-| Job backlog | Queue age exceeds TBD threshold |
+| Job backlog or stopped worker | `/health/jobs` fails: a job is 10 minutes late (provisional) |
 | AI outage | Provider error spike |
 | Billing failures | Repeated verify errors |
 | Deletion failures | `delete_account` failing |
@@ -114,7 +114,9 @@ Until thresholds are set, staging still alerts on process down and ready-check f
 - `GET /health`: process up
 - `GET /ready`: database reachable
 
-Worker exposes a heartbeat metric or equivalent. A worker that is down must be visible even if the API is up.
+- `GET /health/jobs`: 503 when a job has waited more than 10 minutes
+
+Watch all three from outside, every minute. The worker also logs a heartbeat each minute. A worker that is down must be visible even if the API is up.
 
 ---
 
@@ -132,7 +134,7 @@ Log retention TBD. Access to logs is restricted to the team. Production logs are
 
 ## 10. Privacy checks
 
-A release candidate fails if a capture-flow log sample contains diary text or tokens. This is TC-43.
+A release candidate fails if a capture-flow log sample contains diary text or tokens. This is TC-43. Last check: 31 December 2026, the logs of a real local run against 206 phrases of the diary, the email, the password, tokens and links. None was found.
 
 ---
 

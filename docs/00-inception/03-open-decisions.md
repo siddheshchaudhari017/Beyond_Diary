@@ -56,9 +56,17 @@
 | D-43 | Main design | Board 2, as the owner asked. Themes: Light (board 2, default), Dark (navy everywhere) and Cartoon (board 1). In Light, onboarding, streak, book and mentor stay navy, as drawn. Replaces D-35 for the default look | 31 Dec 2026 |
 | D-44 | Settings and Profile gaps | No backup switch, since everything is on the server (OD-19); data export is free (OD-13); optional tagline (OD-18); the Home bell opens reminder settings (OD-20). Invite Friends waits for a store link (OD-17); magical shortcuts wait for their features (OD-28) | 31 Dec 2026 |
 | D-45 | Onboarding on the website | Shown at every visit until the person signs in, whatever address is opened. Phones still show it once per installation (TC-01) | 31 Dec 2026 |
+| D-46 | Moods, categories, badges, XP (**provisional**) | Moods: a fixed list, each mapped to Great, Good, Okay or Not Good (OD-21). Categories: Achievement, Personal, Learning, Family, Work, Health, Friends, Travel, Hobbies, Money (OD-22). Badges and goals as drawn, in migration 0005. 20 XP per entry, 100 XP per level | 31 Dec 2026 |
+| D-47 | Main theme | Cartoon is the default, by the owner's instruction. Light and Dark stay in Settings. Replaces D-43 for the default | 31 Dec 2026 |
+| D-48 | Biography (**provisional**) | One chapter per calendar month; 250 words per page; completion is recorded days out of 365 (OD-23). An edited chapter is never rewritten; later days go into a new one | 31 Dec 2026 |
+| D-49 | Journal rules | An entry can be deleted (OD-24). Entries are for today only (OD-25). Milestones shows detected ones only (OD-16). The chapter screen has no heart count (OD-15) | 31 Dec 2026 |
+| D-50 | Print Your Book | A printable PDF. No home delivery (OD-14) | 31 Dec 2026 |
+| D-51 | Movie and podcast | Both play on the device: an animated recap, and the phone's own reading voice. No video is generated and nothing is sent to another company (OD-26) | 31 Dec 2026 |
+| D-52 | Deleting an account | Access ends at once. The worker removes files and rows for good after about 20 minutes, when old upload links can no longer work (D-24). Backups keep copies until they expire | 31 Dec 2026 |
+| D-53 | Home shortcuts | "Explore your story" below Today's Progress (OD-28) | 31 Dec 2026 |
 | D-34 | Schema and API corrections | DB-01 to DB-11 and API-G1 to API-G11 in `docs/08-project-management/` | 31 Dec 2026 |
 
-D-13, D-14a and D-29 to D-34 were recommended in the Sprint 0 report and are recorded as accepted by the owner's instruction to start Sprint 1. D-35 to D-37 were recommended and are recorded as accepted by the owner's instruction to use the best suitable answers. D-44 follows the same instruction. The owner can still change any of them.
+D-13, D-14a and D-29 to D-34 were recommended in the Sprint 0 report and are recorded as accepted by the owner's instruction to start Sprint 1. D-35 to D-37 were recommended and are recorded as accepted by the owner's instruction to use the best suitable answers. D-44, D-46 and D-48 to D-53 follow the same instruction. The owner can still change any of them.
 
 `yes proceed` on 30 December 2026 is recorded as acceptance of the revised embedding recommendation and Cloudflare R2.
 
@@ -84,16 +92,16 @@ These items remain TBD. Implementation must read them from configuration or leav
 | D-12 | Cloud host / region | Deferred by the team |
 | D-14 | Password policy | 8 to 128 characters while developing. Blocking common passwords is not built. Final policy TBD |
 | D-15 | Access and refresh token TTLs | Configuration. Development uses 15 minutes and 30 days; production TBD |
-| D-16 | Preview TTL and signed URL TTL | TBD |
-| D-17 | Media types and size limits | TBD; server still rejects unbounded input via config |
-| D-18 | Push provider | TBD; email reminders still required |
-| D-19 | XP, level curve, badge thresholds | Configurable; values TBD |
+| D-16 | Preview TTL and signed URL TTL | Configuration. Development uses 24 hours and 10 minutes; production TBD |
+| D-17 | Media types and size limits | Configuration. Development uses 25 MB of audio, 10 MB a photo and 5 photos per entry; production TBD |
+| D-18 | Push provider | The server can use Firebase Cloud Messaging. The Firebase project and the app side are missing |
+| D-19 | XP, level curve, badge thresholds | Provisional values in D-46 |
 | D-20 | SLOs, alert thresholds, backup/log retention, RPO/RTO | TBD; monitoring and backups still required |
 | D-21 | Minimum Android/iOS versions | TBD |
-| D-22 | Search limits, AI timeouts, job max attempts | TBD |
-| D-23 | Biography recent window, chapter grouping, completion formula | TBD |
-| D-24 | Physical deletion schedule | Access revoked immediately; schedule TBD |
-| D-26 | Crisis response copy | TBD with guide |
+| D-22 | Search limits, AI timeouts, job max attempts | Configuration. Development uses 30 seconds and 3 attempts; production TBD |
+| D-23 | Biography recent window, chapter grouping, completion formula | Provisional values in D-48 |
+| D-24 | Physical deletion schedule | Live data: D-52. How long backups are kept is TBD |
+| D-26 | Crisis response copy | A general text is in use and notices English phrases only. The project guide must approve it before release |
 | D-27 | Age gating if stores require it | TBD |
 | D-28 | Store product IDs | TBD at store setup |
 

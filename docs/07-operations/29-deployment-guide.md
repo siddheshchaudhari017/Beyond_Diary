@@ -64,6 +64,23 @@ Constraints:
 
 ---
 
+## 3a. Files
+
+| File | Use |
+|---|---|
+| `apps/api/Dockerfile` | One image for API, worker and migrations; the command decides |
+| `infra/docker-compose.production.yml` | Host-neutral example: migrations first, then API and worker |
+| `.env.example` | Every setting, explained |
+| `infra/backup.sh`, `infra/restore.sh` | Doc 30 |
+
+GitHub's checks will build the image. It has **not** been built yet: Docker is not installed on the project computer and nothing has been pushed.
+
+- Set `TRUSTED_PROXIES` to the number of proxies before the API, usually 1.
+- For a website build, the R2 bucket needs CORS rules that allow GET and PUT from the site's address.
+- Staging and production refuse to start with test sign-in, test purchases or missing secrets.
+
+---
+
 ## 4. Environment promotion
 
 ```text
@@ -79,8 +96,8 @@ Staging must use HTTPS and production-like topology. UAT runs on staging builds,
 1. Create database
 2. Enable extensions
 3. Run numbered migrations
-4. Confirm HNSW index exists
-5. Seed badges via data migration
+4. No HNSW index is needed (D-37)
+5. Badges arrive with migration 0005
 6. Enable automated backups
 7. Verify restore drill has been done at least once before launch
 
@@ -96,7 +113,7 @@ Do not edit applied migrations.
 4. Deploy API
 5. Check `GET /health` and `GET /ready`
 6. Deploy worker
-7. Confirm a test job runs
+7. Check that `GET /health/jobs` stays 200
 8. Run smoke tests
 
 If migrations are not backward compatible, use a documented expand/contract plan. Rollback keeps the previous API/worker image.

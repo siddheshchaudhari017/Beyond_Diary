@@ -93,7 +93,7 @@ In `lib/core/design/components/`:
 | `app_notice.dart` | Form error and short confirmation |
 | `phone_frame.dart` | Phone-sized frame in a wide browser |
 
-The calendar and mood chart live with their views. Still to build: premium gate.
+The calendar and mood chart live with their views. The book reader is in `features/book/`: `page_curl.dart` draws the turning page, `paginator.dart` divides the text, `reader.dart` holds the controls.
 
 To see everything, run a development build and choose **Design gallery** in Settings. Reference images are in `test/features/gallery/goldens/` and `test/app/goldens/`.
 

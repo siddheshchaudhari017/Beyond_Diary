@@ -91,25 +91,26 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 
 | Variable | Notes |
 |---|---|
-| `PREVIEW_TTL` | TBD |
-| `SIGNED_URL_TTL` | TBD |
-| `MEDIA_MAX_BYTES` | TBD |
-| `MEDIA_ALLOWED_TYPES` | TBD |
-| `SEARCH_DEFAULT_LIMIT` | TBD |
-| `SEARCH_MAX_LIMIT` | TBD |
-| `AI_TIMEOUT_MS` | TBD |
+| `PREVIEW_TTL` | Seconds; 24 hours in development, production TBD |
+| `SIGNED_URL_TTL` | Seconds; 10 minutes in development, production TBD |
+| `AUDIO_MAX_BYTES`, `PHOTO_MAX_BYTES`, `PHOTOS_PER_ENTRY` | 25 MB, 10 MB and 5 in development |
+| `DATA_EXPORT_MEDIA_BYTES` | Largest total of photos and recordings in one data export; 200 MB in development |
+| `STORAGE_DIR` | Folder for files in development. Deployed servers use R2 |
+| `SEARCH_MIN_SCORE` | Provisional 0.15 until measured on real samples |
+| `AI_TIMEOUT_MS` | 30 000 in development |
+| `TRUSTED_PROXIES` | How many proxies stand before the API; 0 when unset. Without it, everyone behind a proxy shares one request limit |
 | `JOB_MAX_ATTEMPTS` | TBD. Development uses 3; required when deployed |
 | `RATE_LIMIT_PER_MINUTE` | TBD. Per address. Development uses 300; required when deployed |
-| `BIOGRAPHY_RECENT_WINDOW_DAYS` | TBD |
-| `CHAPTER_GROUPING_WINDOW` | TBD |
+| `BOOK_WORDS_PER_PAGE`, `BIOGRAPHY_COMPLETE_DAYS` | Provisional 250 and 365 (D-48) |
+| `XP_PER_ENTRY`, `XP_PER_LEVEL` | Provisional 20 and 100 (D-46) |
 
 ### 4.5 AI
 
 | Variable | Notes |
 |---|---|
 | `GROQ_API_KEY` | Required; used for speech and text |
-| `GROQ_STT_MODEL` | `whisper-large-v3` (D-30) |
-| `GROQ_MODEL` | `openai/gpt-oss-120b` (D-29) |
+| `GROQ_SPEECH_MODEL` | `whisper-large-v3` (D-30) |
+| `GROQ_LLM_MODEL` | `openai/gpt-oss-120b` (D-29) |
 | `COHERE_API_KEY` | Required |
 | `COHERE_EMBED_MODEL` | `embed-v4.0` |
 | `COHERE_EMBED_DIMENSIONS` | `1536` |
@@ -134,8 +135,9 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 | `APPLE_KEY_ID` | |
 | `APPLE_PRIVATE_KEY` | Secret |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `SMTP_FROM` | Blank in development, which sends to the local test inbox |
-| `PUSH_PROVIDER` | TBD |
-| `PUSH_CREDENTIALS` | TBD with provider |
+| `FCM_SERVICE_ACCOUNT` | Secret. Firebase service account; without it no push is sent |
+| `BILLING` | `mock` or `off`. `mock` is refused in staging and production |
+| `PREMIUM_PRODUCT_ID` | The product name in both stores |
 | `GOOGLE_PLAY_PACKAGE` / service credentials | Store verify |
 | `APPLE_BILLING` credentials | Store verify |
 

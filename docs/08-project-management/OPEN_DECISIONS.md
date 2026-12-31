@@ -1,6 +1,6 @@
 # Open Decisions
 
-Updated: 31 December 2026 (Sprint 4)
+Updated: 31 December 2026 (Sprint 16)
 
 This file lists what the project owner must decide. It extends the decision log in [03-open-decisions.md](../00-inception/03-open-decisions.md), which stays the record of approved decisions. When an item here is approved, record it there and update the affected documents.
 
@@ -11,15 +11,18 @@ Every recommendation below is a **proposal, not an approved value**.
 | Item | Status |
 |---|---|
 | OD-01, 02, 06, 07, 08 and the section 4 corrections | Recommendation accepted; see D-13, D-14a, D-29 to D-34 in the decision log |
-| OD-03 dark theme | Closed: board 2 is the default Light theme; Dark is navy on every screen (D-35, D-43) |
+| OD-03 dark theme | Closed: Cartoon is the default (D-47); Light is board 2; Dark is navy on every screen (D-43) |
 | OD-13, 18, 19, 20 | Closed: D-44 |
-| OD-17 Invite Friends, OD-28 magical shortcuts | Accepted, but hidden until a store link and the features exist (D-44) |
+| OD-17 Invite Friends | Accepted, but hidden until a store link exists (D-44) |
+| OD-14 to 16, 21 to 26, 28 | Closed with the recommended answers: D-46 to D-53. Values marked provisional there can still change |
+| OD-27 launch languages | Open. The interface is in English. Entries in other languages are accepted but their AI quality is unmeasured |
+| Crisis wording (D-26) | **Needs approval** by the project guide |
 | OD-04 artwork and font | **Partly open.** The owner asked for the board images to be used, so pictures are cut from them (D-42). Original files are still wanted, and the right to use the artwork must be confirmed before release. Figtree stands in for the unnamed font |
 | OD-10, 11, 12 account questions | Closed: D-38 and D-39 |
 | Database for shared testing and production (new) | Recommendation: Neon, using its direct connection address. Tests stay on the local database. Not set up yet; decided with hosting (D-12) |
 | OD-05 Playbook | Closed. PDF received and applied in Sprint 2 |
 | Section 2 items and section 3 values | Open. Asked in the sprint that needs them |
-| Request limit behind a proxy (new) | The limit counts per address in each server's memory. Before deployment, trust the host's proxy and share the counts if there are several servers. Sprint 16 |
+| Request limit behind a proxy (new) | The limit counts per address in each server's memory. `TRUSTED_PROXIES` now names the host's proxies. With several API servers each still counts alone, so share the counts then |
 | OD-29 (new): app ID | `com.beyonddiary.app` is in use. It can never change after the first store release, so confirm it before then |
 | OD-30 (new): deadline and release target | Open. No document gives a submission date or says whether both stores are required |
 

@@ -19,26 +19,31 @@ Start here for every task. This file replaces re-reading the whole codebase and 
 
 ## Status
 
-Updated: 31 December 2026. Branch: `feature/sprint-5-onboarding-home`. Nothing has been pushed.
+Updated: 31 December 2026. Branch: `feature/sprint-9-search` (holds Sprints 9 to 16). Nothing has been pushed.
 
-| Sprint | Done | State |
+81 of 105 tasks are done. The rest needs accounts, keys, phones, a host or approvals; see `PROJECT_TRACKER.md`.
+
+| Sprint | Done | Open |
 |---|---|---|
-| 0 Planning | 6/6 | Completed |
-| 1 Project setup | 5/9 | Waiting for Android SDK and a push to GitHub |
-| 2 Design system | 7/8 | Waiting for artwork (S2-06) |
-| 3 Server and database | 7/7 | Completed |
-| 4 Accounts | 6/8 | Completed except real Google and Apple sign-in, kept for the end (D-41) |
-| 5 Onboarding, Home, Settings | 5/5 | Completed |
-| 6 to 16 | 0 | Sprint 6 is **next**, after approval. Screens 4 to 16 are already drawn as views; see the map |
+| 0, 3, 5, 8, 10, 14 | All | |
+| 1 Setup, 2 Design | 5/9, 7/8 | Android SDK, push to GitHub, artwork |
+| 4 Accounts | 6/8 | Real Google and Apple (D-41) |
+| 6, 7, 9 Capture, AI, Search | 6/7, 7/8, 5/6 | Trying real Groq and Cohere |
+| 11 Reminders | 2/4 | Firebase and the app side of push |
+| 12 Insights, Mentor | 3/4 | Approved crisis wording |
+| 13 Premium | 4/6 | Real store receipts, renewals, refunds: not built |
+| 15 Quality, 16 Deployment | 1/5, 0/5 | Phones, targets, people, a host |
 
-Last test run (Sprint 5): Flutter 379 passed, some comparing images; API 35 unit, 14 endpoint and 46 database passed (PostgreSQL 16). Never run: PostgreSQL 17, Docker, Android build, iOS, GitHub checks.
+Last test run: Flutter 483 passed; API 86 unit, 16 endpoint and 107 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; PostgreSQL 17, Docker, Android, iOS, GitHub checks.
 
 ## Waiting for the owner
 
 - Original high-resolution artwork and font name (OD-04). Until then the app uses pictures cut from the boards, as the owner asked
 - App ID `com.beyonddiary.app` is kept as recommended; confirm before the first store release (OD-29)
 - Right to use the board artwork in a release (D-42)
-- Production SMTP, Google and Apple details, at the end
+- Groq and Cohere keys in `.env`; R2 for a deployed server
+- Production SMTP, Google, Apple and Firebase details, store accounts and product ID, a host
+- Approval of the crisis wording (D-26) and of provisional values (D-46, D-48)
 - Deadline and release target (OD-30)
 - Playbook PDF stays untracked because it may be copyrighted
 - Drive C: is full (see Lessons). Install the Android SDK on S: (`SETUP_GUIDE.md`)
@@ -46,7 +51,7 @@ Last test run (Sprint 5): Flutter 379 passed, some comparing images; API 35 unit
 
 ## Working agreement
 
-- One sprint at a time: explain, build, test, fix, update documents, report, then ask before starting the next.
+- Build, test, fix, update documents, report. The owner approved working through all sprints without asking in between.
 - Never push, delete the owner's files, change the stack or redesign a board screen without permission.
 - Commit locally on the sprint's own `feature/sprint-N-name` branch.
 
@@ -56,7 +61,6 @@ Last test run (Sprint 5): Flutter 379 passed, some comparing images; API 35 unit
 |---|---|
 | `apps/mobile/lib/main.dart` | Start-up: checked settings, preferences, licences |
 | `apps/mobile/lib/app/` | `app.dart`; `router.dart` holds all routes |
-| `apps/mobile/lib/core/config/` | `PublicConfig`, from `--dart-define` |
 | `apps/mobile/lib/core/design/` | Colours, tokens, theme, icons, `theme_controller.dart` |
 | `apps/mobile/lib/core/design/components/` | Shared widgets; list in `UI_IMPLEMENTATION_GUIDE.md` section 5 |
 | `apps/mobile/lib/core/design/app_art.dart` | Pictures cut from the boards, in `assets/art/` |
@@ -64,8 +68,10 @@ Last test run (Sprint 5): Flutter 379 passed, some comparing images; API 35 unit
 | `apps/mobile/lib/features/auth/` | Sign up, log in, email code, password reset |
 | `apps/mobile/lib/features/home/`, `profile/` | Home and Profile, from `GET /v1/me` |
 | `apps/mobile/lib/features/onboarding/`, `settings/` | First start; preferences, pickers, reminder, privacy, help, about |
-| `apps/mobile/lib/features/{capture,journal,book,progress,insights}/*_views.dart` | Board screens 4 to 16, drawn only; data comes as parameters. Connect them in their sprint |
-| `apps/mobile/lib/features/shell/` | Bottom bar; "not built yet" page |
+| `apps/mobile/lib/features/{capture,journal,progress}/` | Recording, preview, saving; journal, calendar, milestones; streak and badges. `*_views.dart` only draw |
+| `apps/mobile/lib/features/book/` | Reader: `page_curl.dart`, `paginator.dart`, `reader.dart`; data in `book.dart` |
+| `apps/mobile/lib/features/{search,insights,premium,magical}/` | Search; insights, mood, mentor; Premium, PDF, data export; time machine, letters, movie, podcast |
+| `apps/mobile/lib/core/device/` | Microphone, photos, files, share sheet, reading voice; fakes in `test/support/fake_device.dart` |
 | `apps/mobile/lib/features/gallery/` | Development-only gallery and sample data |
 | `apps/mobile/lib/l10n/app_en.arb` | All interface text. The Dart files beside it are generated |
 | `apps/mobile/test/support/harness.dart` | `pumpApp`, `pumpThemed`, `setScreen` |
@@ -76,28 +82,27 @@ Last test run (Sprint 5): Flutter 379 passed, some comparing images; API 35 unit
 | `apps/api/src/common/` | `AppError`, error filter, request log, validation, `describeError` |
 | `apps/api/src/modules/auth/`, `users/` | Accounts, sessions, email codes; `/v1/me` |
 | `apps/api/src/modules/jobs/` | `JobQueue.enqueue(trx, job)`, runner, handler interface |
-| `apps/api/src/modules/` | Also `health` (`/health`, `/ready`) and `heartbeat` |
+| `apps/api/src/modules/` | One folder per feature. Also `health` (`/health`, `/health/jobs`, `/ready`) and `heartbeat` |
 | `apps/api/src/adapters/ports.ts` | Interfaces for outside services; fakes in `test/support/fake-adapters.ts` |
 | `apps/api/test/support/` | `createTestApp`, `createTestDatabase`, `expectOwnerOnly` |
 | `infra/start-app.cmd`, `stop-app.cmd` | Low-memory way to open the app in a browser; logs in `S:/dev/logs` |
 | `infra/dev.ps1` | Database, Mailpit, API and worker for development |
-| `infra/docker-compose.yml` | Docker version of the database and Mailpit; untested |
+| `apps/api/src/dev/` | Demo diary for `npm run seed` |
+| `apps/api/Dockerfile`, `infra/docker-compose.production.yml` | Deployment; untested |
+| `infra/backup.sh`, `restore.sh` | Tested locally |
 | `docs/`, folders 00 to 07 | Approved requirements and design |
 | `docs/08-project-management/` | Plan, backlog, tracker, database and API design, UI guide, tests |
-| `docs/09-source-materials/` | Boards and academic files |
 
 ## Decisions
 
 Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/08-project-management/OPEN_DECISIONS.md`. Those most often needed:
 
 - Riverpod, go_router and dio in Flutter; Kysely with numbered SQL migrations; pg-boss; Argon2id
-- Android first; iOS needs a Mac
 - Jobs are added inside the transaction that needs them; exact vector search, no HNSW yet
-- Figtree font and Material icons, with no extra icon package
 - Codes are sent by email. Mailpit (http://localhost:8025) receives them until production SMTP exists
 - Google and Apple use mock accounts until the end of the project
 - In a wide browser the app is shown in a phone frame (`phone_frame.dart`)
-- Board 2 is the main design. Themes are `light` (default), `dark` and `cartoon`; `NightScope` marks the parts that stay navy in Light (D-43). Raw colours only in `app_colors.dart`, enforced by a test
+- Themes: `cartoon` (default, D-47), `light` (board 2) and `dark`. `NightScope` marks the parts that stay navy in Light. Raw colours only in `app_colors.dart`, enforced by a test
 - Preferences are saved on the server; a choice shows only after it is saved (D-44)
 - Onboarding shows once per phone installation, but at every website visit until signed in (D-45)
 - New screens reuse the shared components and meet the ten Playbook points (UI guide section 7)
@@ -108,7 +113,7 @@ Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/0
 # apps/mobile
 flutter analyze
 dart format --output=none --set-exit-if-changed lib test
-flutter test                                # CI adds --exclude-tags golden
+flutter test -j 1                           # more at once runs out of memory; CI adds --exclude-tags golden
 flutter test --update-goldens --tags golden # only after checking the new look
 flutter gen-l10n                            # after editing app_en.arb
 
@@ -116,6 +121,7 @@ flutter gen-l10n                            # after editing app_en.arb
 npm run format:check && npm run lint && npm run typecheck
 npm test && npm run test:api && npm run build
 npm run db:migrate
+npm run build && npm run seed               # demo account, prints a password
 npm run db:types                            # after a new migration
 npm run test:db                             # needs DATABASE_URL
 
@@ -131,15 +137,13 @@ S:/dev/pg/Library/bin/pg_ctl -D S:/dev/pg-data -l S:/dev/pg-data/server.log star
 - Every method that reads private rows takes `userId` first and gets an `expectOwnerOnly` test.
 - Job handlers write through `writeForActiveUser`, and must be safe to run twice.
 - `date` columns are `YYYY-MM-DD` text, not `Date` objects.
-
 - Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`. Material is a separate package in this Flutter version.
 - The API uses ES modules: local imports end in `.js`.
 - `nest-cli.json` keeps `deleteOutDir` off, because the API and worker watch modes share `dist`.
 - In a bottom bar, `Center` and `Column` fill the screen unless given `heightFactor: 1` or `MainAxisSize.min`.
 - Flutter's contrast check can misread thin small text. Use `titleSmall` or `titleMedium`; the palette test has the exact values.
-- Memory is short: never run a Flutter build and the database tests together. PostgreSQL crashed once from this.
+- `psql` on Windows ignores options written after the address.
+- On the website the speech plugin ignores new words until the old ones have ended; `speaker.dart` waits.
+- Memory is short: never run two Flutter compilers together, and never run a Flutter build and the database tests together. PostgreSQL crashed once from this.
 - The preview at `S:/dev/beyond-diary-web-preview` is a copy. After app changes, copy `lib`, `assets`, `pubspec.*` and `l10n.yaml` there and run `flutter build web --profile --no-wasm-dry-run --dart-define=API_BASE_URL=http://localhost:3000`.
-- In PowerShell 5, `Start-Process -Wait` also waits for child processes, so never use it to start a server.
 - Do not pipe the output of `dev.ps1 -Light`; the hidden servers keep the pipe open.
-- Headless Chrome may not start here; Edge does. Drive it from Node through `--remote-debugging-port`.
-- Android builds fail on this computer until the Android SDK is installed.

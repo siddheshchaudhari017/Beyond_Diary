@@ -85,66 +85,66 @@ Priority: **M** = Must, **S** = Should. "Depends" lists tasks or decisions. Modu
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S6-01 | Private file upload and download | M | S3-05 | M11 | API-22, 23 pass; public access refused |
-| [ ] | S6-02 | Daily Prompt and text entry | M | S5-02 | M3 | Blank text refused (TC-06) |
-| [ ] | S6-03 | Voice recording | M | S6-02 | M3 | Timer and stop work; calls and app switching do not lose audio |
-| [ ] | S6-04 | Microphone permission | M | S6-03 | M3 | TC-34 passes |
+| [x] | S6-01 | Private file upload and download | M | S3-05 | M11 | API-22, 23 pass; public access refused |
+| [x] | S6-02 | Daily Prompt and text entry | M | S5-02 | M3 | Blank text refused (TC-06) |
+| [x] | S6-03 | Voice recording | M | S6-02 | M3 | Timer and stop work; calls and app switching do not lose audio |
+| [x] | S6-04 | Microphone permission | M | S6-03 | M3 | TC-34 passes |
 | [ ] | S6-05 | Speech to text | M | S6-01, OD-02, OD-27 | M4 | INT-01 passes; empty result is a failure; language samples recorded |
-| [ ] | S6-06 | Local draft | M | S6-02 | M3 | Text and audio survive app closure and network loss |
-| [ ] | S6-07 | Profile and entry photos | S | S6-01 | M11 | TC-26 and INT-13 pass; photo location data removed |
+| [x] | S6-06 | Local draft | M | S6-02 | M3 | Text and audio survive app closure and network loss |
+| [x] | S6-07 | Profile and entry photos | S | S6-01 | M11 | TC-26 and INT-13 pass; photo location data removed |
 
 ## Sprint 7: AI preview and save
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S7-01 | Extraction prompt and structure check | M | OD-01, OD-21, OD-22 | M4 | Valid, invalid and repaired replies tested |
-| [ ] | S7-02 | Unsupported-fact check | M | S7-01 | M4 | Invented names and events in the test set are not shown as facts |
-| [ ] | S7-03 | Preview endpoint | M | S7-01 | M4 | API-09 to 11 and TC-05 pass; no entry is created |
-| [ ] | S7-04 | Manual path when AI fails | M | S7-03 | M4 | TC-10 and INT-07 pass |
-| [ ] | S7-05 | Preview screen | M | S7-03 | M4 | Edit, save and discard work (TC-07, TC-08) |
-| [ ] | S7-06 | Save transaction | M | S7-03 | M5 | API-12 to 16, API-19 and TC-35 pass; two simultaneous saves make one entry |
-| [ ] | S7-07 | Streak, XP and badges on save | M | S7-06, D-19 | M9 | TC-18 and TC-39 pass, including midnight and timezones |
+| [x] | S7-01 | Extraction prompt and structure check | M | OD-01, OD-21, OD-22 | M4 | Valid, invalid and repaired replies tested |
+| [x] | S7-02 | Unsupported-fact check | M | S7-01 | M4 | Invented names and events in the test set are not shown as facts |
+| [x] | S7-03 | Preview endpoint | M | S7-01 | M4 | API-09 to 11 and TC-05 pass; no entry is created |
+| [x] | S7-04 | Manual path when AI fails | M | S7-03 | M4 | TC-10 and INT-07 pass |
+| [x] | S7-05 | Preview screen | M | S7-03 | M4 | Edit, save and discard work (TC-07, TC-08) |
+| [x] | S7-06 | Save transaction | M | S7-03 | M5 | API-12 to 16, API-19 and TC-35 pass; two simultaneous saves make one entry |
+| [x] | S7-07 | Streak, XP and badges on save | M | S7-06, D-19 | M9 | TC-18 and TC-39 pass, including midnight and timezones |
 | [ ] | S7-08 | AI quality sample | M | S7-02 | M4 | Hand-checked results reported for each launch language |
 
 ## Sprint 8: Journal and progress screens
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S8-01 | Journal list | M | S7-06 | M5 | API-17 passes; no repeats or gaps while paging |
-| [ ] | S8-02 | Entry detail, original text, edit, bookmark | M | S8-01 | M5 | API-15, API-18, TC-09, TC-30, TC-36 pass |
-| [ ] | S8-03 | Calendar | M | S8-01, OD-21 | M5 | TC-11 passes; month edges and leap years tested |
-| [ ] | S8-04 | Milestones | M | S7-06, OD-16 | M5 | TC-12 passes |
-| [ ] | S8-05 | Streaks and Achievements | M | S7-07 | M9 | Progress matches the server |
-| [ ] | S8-06 | Delete an entry | S | OD-24 | M5 | Files, vector and milestone also removed; only if approved |
+| [x] | S8-01 | Journal list | M | S7-06 | M5 | API-17 passes; no repeats or gaps while paging |
+| [x] | S8-02 | Entry detail, original text, edit, bookmark | M | S8-01 | M5 | API-15, API-18, TC-09, TC-30, TC-36 pass |
+| [x] | S8-03 | Calendar | M | S8-01, OD-21 | M5 | TC-11 passes; month edges and leap years tested |
+| [x] | S8-04 | Milestones | M | S7-06, OD-16 | M5 | TC-12 passes |
+| [x] | S8-05 | Streaks and Achievements | M | S7-07 | M9 | Progress matches the server |
+| [x] | S8-06 | Delete an entry | S | OD-24 | M5 | Files, vector and milestone also removed; only if approved |
 
 ## Sprint 9: Search
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S9-01 | Embedding job | M | S7-06 | M6 | INT-02 passes; unchanged text is not sent again |
-| [ ] | S9-02 | Semantic search | M | S9-01 | M6 | TC-13, TC-14, API-20 pass; small diary beside large data still gets results |
-| [ ] | S9-03 | Keyword fallback | M | S9-02 | M6 | TC-37, API-21 pass; `%` is treated as text |
-| [ ] | S9-04 | Search screen | M | S9-02 | M6 | Result opens the entry |
-| [ ] | S9-05 | Missing-embedding sweeper | M | S9-01 | M6 | INT-08 passes |
+| [x] | S9-01 | Embedding job | M | S7-06 | M6 | INT-02 passes; unchanged text is not sent again |
+| [x] | S9-02 | Semantic search | M | S9-01 | M6 | TC-13, TC-14, API-20 pass; small diary beside large data still gets results |
+| [x] | S9-03 | Keyword fallback | M | S9-02 | M6 | TC-37, API-21 pass; `%` is treated as text |
+| [x] | S9-04 | Search screen | M | S9-02 | M6 | Result opens the entry |
+| [x] | S9-05 | Missing-embedding sweeper | M | S9-01 | M6 | INT-08 passes |
 | [ ] | S9-06 | Search quality sample | M | S9-02 | M6 | Results reported on a labelled synthetic diary |
 
 ## Sprint 10: Biography
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S10-01 | Memory selection and chapter planning | M | S9-02, D-23 | M8 | Same input gives the same plan |
-| [ ] | S10-02 | Chapter generation job | M | S10-01 | M8 | INT-03, TC-17 pass; sources stored |
-| [ ] | S10-03 | Chapter support check | M | S10-02 | M8 | Unsupported chapter rejected; previous one kept |
-| [ ] | S10-04 | Protect edited chapters | M | S10-02 | M8 | TC-38, INT-09 pass, including edits made while the job runs |
-| [ ] | S10-05 | Book, Chapter and editor screens | M | S10-02, OD-15, OD-23 | M8 | TC-16, API-24 to 26, TC-42 pass; match boards |
-| [ ] | S10-06 | Regenerate | M | S10-04 | M8 | Overwriting an edit needs confirmation |
+| [x] | S10-01 | Memory selection and chapter planning | M | S9-02, D-23 | M8 | Same input gives the same plan |
+| [x] | S10-02 | Chapter generation job | M | S10-01 | M8 | INT-03, TC-17 pass; sources stored |
+| [x] | S10-03 | Chapter support check | M | S10-02 | M8 | Unsupported chapter rejected; previous one kept |
+| [x] | S10-04 | Protect edited chapters | M | S10-02 | M8 | TC-38, INT-09 pass, including edits made while the job runs |
+| [x] | S10-05 | Book, Chapter and editor screens | M | S10-02, OD-15, OD-23 | M8 | TC-16, API-24 to 26, TC-42 pass; match boards |
+| [x] | S10-06 | Regenerate | M | S10-04 | M8 | Overwriting an edit needs confirmation |
 
 ## Sprint 11: Reminders
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S11-01 | Scheduler | M | S5-03 | M10 | One reminder per channel per local day, including clock changes |
-| [ ] | S11-02 | Email | M | OD-11 | M10 | Contains no diary text; can be turned off |
+| [x] | S11-01 | Scheduler | M | S5-03 | M10 | One reminder per channel per local day, including clock changes |
+| [x] | S11-02 | Email | M | OD-11 | M10 | Contains no diary text; can be turned off |
 | [ ] | S11-03 | Push and device tokens | M | D-18 | M10 | TC-19, INT-04 pass; token removed on logout |
 | [ ] | S11-04 | Notification opens capture | S | S11-03 | M10 | Works from closed, background and signed-out states |
 
@@ -152,9 +152,9 @@ Priority: **M** = Must, **S** = Should. "Depends" lists tasks or decisions. Modu
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S12-01 | Insight figures and screen | M | S8-01, OD-23 | M7 | Figures come from the database; TC-15 passes |
-| [ ] | S12-02 | Mood Tracker | M | OD-21 | M7 | Days without entries are gaps, not guesses |
-| [ ] | S12-03 | AI insight text | M | S12-01 | M7 | Cannot change figures; failure keeps the last text |
+| [x] | S12-01 | Insight figures and screen | M | S8-01, OD-23 | M7 | Figures come from the database; TC-15 passes |
+| [x] | S12-02 | Mood Tracker | M | OD-21 | M7 | Days without entries are gaps, not guesses |
+| [x] | S12-03 | AI insight text | M | S12-01 | M7 | Cannot change figures; failure keeps the last text |
 | [ ] | S12-04 | AI Mentor | S | S9-02, D-26 | M7 | TC-28, API-36 pass; approved crisis response shown |
 
 ## Sprint 13: Premium and privacy
@@ -163,27 +163,27 @@ Priority: **M** = Must, **S** = Should. "Depends" lists tasks or decisions. Modu
 |---|---|---|---|---|---|---|
 | [ ] | S13-01 | Purchase, verify, restore | M | D-28 | M12 | TC-40, API-32 pass in store test mode |
 | [ ] | S13-02 | Renewal, refund and expiry updates | M | S13-01 | M12 | Each changes access correctly |
-| [ ] | S13-03 | Biography PDF | M | S10-02 | M12 | Emoji and launch languages display correctly |
-| [ ] | S13-04 | Premium gate, export and print | M | S13-01, 03, OD-14 | M12 | TC-20, TC-21, API-27, 28, INT-05 pass |
-| [ ] | S13-05 | Free data export | M | S6-01 | M2 | TC-22, API-29, INT-10 pass |
-| [ ] | S13-06 | Account deletion | M | S6-01, D-24 | M2 | TC-23, API-30, 31, INT-06 pass; running jobs stop |
+| [x] | S13-03 | Biography PDF | M | S10-02 | M12 | Emoji and launch languages display correctly |
+| [x] | S13-04 | Premium gate, export and print | M | S13-01, 03, OD-14 | M12 | TC-20, TC-21, API-27, 28, INT-05 pass |
+| [x] | S13-05 | Free data export | M | S6-01 | M2 | TC-22, API-29, INT-10 pass |
+| [x] | S13-06 | Account deletion | M | S6-01, D-24 | M2 | TC-23, API-30, 31, INT-06 pass; running jobs stop |
 
 ## Sprint 14: Magical features
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S14-01 | Memory Time Machine | S | S8-01 | M13 | TC-27, API-34 pass; 29 February handled |
-| [ ] | S14-02 | Future Letter | S | S4-02 | M13 | TC-41, API-35 pass |
-| [ ] | S14-03 | Share Your Story | S | S10-05 | M13 | Shares only what the user selected |
-| [ ] | S14-04 | Voice Podcast | S | OD-26 | M13 | Uses only the owner's memories; failure is shown |
-| [ ] | S14-05 | Biography Movie | S | OD-26 | M13 | As above; or deferred in writing |
+| [x] | S14-01 | Memory Time Machine | S | S8-01 | M13 | TC-27, API-34 pass; 29 February handled |
+| [x] | S14-02 | Future Letter | S | S4-02 | M13 | TC-41, API-35 pass |
+| [x] | S14-03 | Share Your Story | S | S10-05 | M13 | Shares only what the user selected |
+| [x] | S14-04 | Voice Podcast | S | OD-26 | M13 | Uses only the owner's memories; failure is shown |
+| [x] | S14-05 | Biography Movie | S | OD-26 | M13 | As above; or deferred in writing |
 
 ## Sprint 15: Integration and quality
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
 | [ ] | S15-01 | Full regression, API and integration run | M | All | All | Every case has a real result |
-| [ ] | S15-02 | Security review | M | All | All | T2, T3, T6 and T10 pass; logs clean (TC-43) |
+| [x] | S15-02 | Security review | M | All | All | T2, T3, T6 and T10 pass; logs clean (TC-43) |
 | [ ] | S15-03 | Speed and load measurement | M | D-20 | M14 | Results compared with approved targets |
 | [ ] | S15-04 | Accessibility and device check | M | All | All | Both themes, large text, screen reader |
 | [ ] | S15-05 | User acceptance testing | M | S15-01 | All | UAT-01 to 17 signed by team and guide |

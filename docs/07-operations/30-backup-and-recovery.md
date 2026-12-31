@@ -52,11 +52,18 @@ Embeddings can be rebuilt from memories if a backup is older than the last embed
 
 ## 5. Restore procedure
 
+```bash
+DATABASE_URL=... infra/backup.sh <folder>        # one complete, checked file
+DATABASE_URL=<new, empty database> infra/restore.sh <file>
+```
+
+The restore script refuses a database that already has tables, and undoes everything if one step fails. Use PostgreSQL's own tools of the server's version or newer. Prefer the host's point-in-time recovery when it exists.
+
 1. Declare incident and name an owner
 2. Stop writes if corruption is ongoing
 3. Restore DB to a new instance
 4. Point API/worker at restored DB
-5. Verify extensions and HNSW index
+5. Verify extensions
 6. Verify R2 objects for a sample of users
 7. Re-enqueue missing embeddings if needed
 8. Smoke test login, journal, search, book
@@ -102,7 +109,8 @@ This is why migrations must be backward compatible or have a down plan.
 
 | Date | Environment | Restore duration | Data loss observed | Operator |
 |---|---|---|---|---|
-| | | | | |
+| 31 December 2026 | Development, PostgreSQL 16, 65 entries, 38 tables | 8 seconds; backup 4 seconds | None: every table had the same number of rows, and entries the same fingerprint | Project computer |
+| Not run yet | Production-like host | | | |
 
 A drill that was not run is not a pass.
 

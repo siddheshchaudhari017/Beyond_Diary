@@ -2,7 +2,7 @@
 
 Updated: 31 December 2026
 
-**Current stage:** Sprint 5 completed. Sprint 6 waits for approval
+**Current stage:** every sprint is built as far as this computer allows. What is left needs the owner: accounts, keys, phones, a host and approvals
 
 Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.md). Update both files together.
 
@@ -16,18 +16,18 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 | 3 Server and database | 7 | 7 | Completed |
 | 4 Accounts | 6 | 8 | Real Google and Apple sign-in left for the end |
 | 5 Onboarding, Home, Settings | 5 | 5 | Completed |
-| 6 Capture | 0 | 7 | Pending |
-| 7 AI preview and save | 0 | 8 | Pending |
-| 8 Journal and progress | 0 | 6 | Pending |
-| 9 Search | 0 | 6 | Pending |
-| 10 Biography | 0 | 6 | Pending |
-| 11 Reminders | 0 | 4 | Pending |
-| 12 Insights, Mood, Mentor | 0 | 4 | Pending |
-| 13 Premium and privacy | 0 | 6 | Pending |
-| 14 Magical features | 0 | 5 | Pending |
-| 15 Quality | 0 | 5 | Pending |
-| 16 Deployment | 0 | 5 | Pending |
-| **Total** | **36** | **105** | |
+| 6 Capture | 6 | 7 | Real speech to text needs a Groq key |
+| 7 AI preview and save | 7 | 8 | AI quality sample needs a Groq key |
+| 8 Journal and progress | 6 | 6 | Completed |
+| 9 Search | 5 | 6 | Search quality sample needs a Cohere key |
+| 10 Biography | 6 | 6 | Completed |
+| 11 Reminders | 2 | 4 | Email done; phone notifications need Firebase |
+| 12 Insights, Mood, Mentor | 3 | 4 | Crisis wording needs approval |
+| 13 Premium and privacy | 4 | 6 | Real store payments need store accounts |
+| 14 Magical features | 5 | 5 | Completed |
+| 15 Quality | 1 | 5 | Needs phones, targets and people |
+| 16 Deployment | 0 | 5 | Files ready; no host chosen |
+| **Total** | **81** | **105** | |
 
 ## Sprint 1
 
@@ -81,7 +81,27 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 - [x] S5-04 Settings and pickers
 - [x] S5-05 Profile and Edit Profile
 
-The other 13 board screens are drawn as reusable views with sample data. They are visible only in the development gallery. Their tasks in Sprints 6 to 12 stay open until the features work.
+## Sprints 6 to 16: what is still open
+
+A tick means that the automated tests pass here, with stand-ins for outside services. Nothing has run on a phone.
+
+| Task | State | Needed |
+|---|---|---|
+| S6-05 Speech to text | Built; tested with a stand-in | Groq key, real recordings |
+| S7-08 AI quality sample | Not run | Groq key, someone to judge the results |
+| S9-06 Search quality sample | Not run. Without a key, search compares words only and says so | Cohere key |
+| S11-03 Push | The server part is built and tested | Firebase project, then the app part |
+| S11-04 Notification opens capture | Not built | Firebase project, a phone |
+| S12-04 AI mentor | Built and tested | Approval of the crisis wording; a Groq key for real answers |
+| S13-01, 02 Store payments | Only test purchases work. Checking real receipts, renewals and refunds is not built | Play and Apple accounts, product ID |
+| S15-01 Full regression | All automated suites pass; many cases also need a phone | Android SDK, phones |
+| S15-03 Speed | Measured on this computer only | Approved targets, a host |
+| S15-04 Accessibility and devices | Automated checks pass in three themes | Phones with TalkBack and VoiceOver |
+| S15-05 User acceptance | Not started | Team and guide |
+| S16-01 Hosting | Image, example and CI job are written; Docker is not installed here, so **not run** | Host, domain |
+| S16-02 Backup drill | Scripts work, and a local restore succeeded | Repeat on the host |
+| S16-03 Alerts | Addresses to watch exist (Doc 31) | Host, someone to alert |
+| S16-04, 05 Stores and release | Drafts in [STORE_LISTING_DRAFT.md](STORE_LISTING_DRAFT.md) | Store accounts, legal review |
 
 ## Blocked in later sprints
 
