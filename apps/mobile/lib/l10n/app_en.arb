@@ -21,11 +21,108 @@
   "themeCartoon": "Cartoon",
   "themeDark": "Dark",
   "streakDays": "{count, plural, =1{1 day streak} other{{count} day streak}}",
-  "@streakDays": { "placeholders": { "count": { "type": "int" } } },
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "levelNumber": "Level {level}",
-  "@levelNumber": { "placeholders": { "level": { "type": "int" } } },
+  "@levelNumber": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "xpProgress": "{current} / {goal} XP",
-  "@xpProgress": { "placeholders": { "current": { "type": "int" }, "goal": { "type": "int" } } },
+  "@xpProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
   "progressCount": "{current} / {goal}",
-  "@progressCount": { "placeholders": { "current": { "type": "int" }, "goal": { "type": "int" } } }
+  "@progressCount": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "signUpTitle": "Welcome!",
+  "signUpSubtitle": "Create your account",
+  "fieldName": "Your name",
+  "fieldEmail": "Email address",
+  "fieldNewPassword": "Create password",
+  "fieldPassword": "Password",
+  "fieldCode": "6-digit code",
+  "passwordHint": "At least 8 characters",
+  "signUpAction": "Sign up",
+  "logInAction": "Log in",
+  "logOutAction": "Log out",
+  "haveAccount": "Already have an account?",
+  "noAccount": "New here?",
+  "continueWith": "or continue with",
+  "socialGoogle": "Google",
+  "socialApple": "Apple",
+  "socialTestNote": "Opens a test account in this development version.",
+  "logInTitle": "Welcome back",
+  "logInSubtitle": "Log in to open your diary",
+  "forgotPassword": "Forgot password?",
+  "verifyTitle": "Confirm your email",
+  "verifyBody": "Enter the code we sent to {email}. You can also do this later.",
+  "@verifyBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyBodyNoEmail": "Enter the code we sent to your email. You can also do this later.",
+  "verifyAction": "Confirm",
+  "verifyLater": "Later",
+  "verifyDone": "Email confirmed",
+  "sendAgain": "Send a new code",
+  "codeSent": "A new code is on its way",
+  "resetTitle": "Reset password",
+  "resetBody": "Enter your email. If it has a password account, we will send a code.",
+  "resetSendCode": "Send code",
+  "resetCodeBody": "If {email} has a password account, a code is on its way.",
+  "@resetCodeBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "resetNewPassword": "New password",
+  "resetAction": "Save new password",
+  "resetDone": "Password changed. Log in with the new one",
+  "resetOtherEmail": "Use another email",
+  "profileEmailPending": "Email not confirmed yet",
+  "profileConfirmEmail": "Confirm email",
+  "profileLoadError": "Could not load your profile",
+  "errorName": "Enter your name",
+  "errorEmail": "Enter an address like name@example.com",
+  "errorPasswordShort": "Use at least 8 characters",
+  "errorPasswordLong": "Use at most 128 characters",
+  "errorPasswordEmpty": "Enter your password",
+  "errorCode": "Enter the 6 digits from the email",
+  "errorWrongLogin": "Email or password is incorrect",
+  "errorEmailTaken": "An account with this email already exists. Log in instead",
+  "errorEmailOtherMethod": "This email already has an account. Sign in the way you did before",
+  "errorWrongCode": "The code is wrong or has expired",
+  "errorCodeTooSoon": "Wait a little before asking for another code",
+  "errorOffline": "Could not connect. Check your internet and try again",
+  "errorTooMany": "Too many tries. Wait a minute and try again",
+  "errorUnknown": "Something went wrong. Try again"
 }

@@ -16,10 +16,14 @@ class AppButton extends StatefulWidget {
     required this.onPressed,
     this.style = AppButtonStyle.primary,
     this.icon,
+    this.loading = false,
     super.key,
   });
 
   final String label;
+
+  /// Shows progress for work started elsewhere, such as the keyboard's done key.
+  final bool loading;
 
   /// Null disables the button.
   final Future<void>? Function()? onPressed;
@@ -31,17 +35,19 @@ class AppButton extends StatefulWidget {
 }
 
 class _AppButtonState extends State<AppButton> {
-  bool _pending = false;
+  bool _pressed = false;
+
+  bool get _pending => _pressed || widget.loading;
 
   Future<void> _press() async {
     if (_pending) return;
     final work = widget.onPressed?.call();
     if (work == null) return;
-    setState(() => _pending = true);
+    setState(() => _pressed = true);
     try {
       await work;
     } finally {
-      if (mounted) setState(() => _pending = false);
+      if (mounted) setState(() => _pressed = false);
     }
   }
 

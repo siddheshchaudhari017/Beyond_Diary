@@ -1,11 +1,18 @@
 import 'package:beyond_diary/app/app.dart';
+import 'package:beyond_diary/core/config/public_config.dart';
 import 'package:beyond_diary/core/design/app_theme.dart';
 import 'package:beyond_diary/core/design/theme_controller.dart';
+import 'package:beyond_diary/core/network/api_client.dart';
+import 'package:beyond_diary/core/storage/token_store.dart';
+import 'package:beyond_diary/features/auth/data/auth_repository.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'fake_api.dart';
 
 void setScreen(WidgetTester tester, Size size) {
   tester.view.devicePixelRatio = 1;
@@ -14,12 +21,38 @@ void setScreen(WidgetTester tester, Size size) {
 }
 
 /// Starts the whole app with whatever preferences are currently saved.
-Future<void> pumpApp(WidgetTester tester) async {
+///
+/// Someone is signed in unless [signedIn] is false. Null keeps the session
+/// left by the previous start.
+Future<void> pumpApp(
+  WidgetTester tester, {
+  FakeApi? api,
+  bool? signedIn = true,
+}) async {
   final preferences = await SharedPreferences.getInstance();
+  await preferences.setBool('installed', true);
+  if (signedIn != null) {
+    FlutterSecureStorage.setMockInitialValues({
+      if (signedIn) 'session': '{"access":"access-0","refresh":"refresh-0"}',
+    });
+  }
+  final tokens = await TokenStore.load(
+    const FlutterSecureStorage(),
+    preferences,
+  );
   await tester.pumpWidget(
     ProviderScope(
       key: UniqueKey(),
-      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      retry: (_, _) => null,
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        publicConfigProvider.overrideWithValue(
+          PublicConfig.parse(apiBaseUrl: 'http://api.test', isRelease: false),
+        ),
+        tokenStoreProvider.overrideWithValue(tokens),
+        httpAdapterProvider.overrideWithValue(api ?? FakeApi()),
+        timezoneProvider.overrideWithValue(() async => 'Asia/Kolkata'),
+      ],
       child: const BeyondDiaryApp(),
     ),
   );

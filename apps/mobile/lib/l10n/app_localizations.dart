@@ -234,6 +234,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{current} / {goal}'**
   String progressCount(int current, int goal);
+
+  /// No description provided for @signUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome!'**
+  String get signUpTitle;
+
+  /// No description provided for @signUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get signUpSubtitle;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get fieldName;
+
+  /// No description provided for @fieldEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get fieldEmail;
+
+  /// No description provided for @fieldNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Create password'**
+  String get fieldNewPassword;
+
+  /// No description provided for @fieldPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get fieldPassword;
+
+  /// No description provided for @fieldCode.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get fieldCode;
+
+  /// No description provided for @passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get passwordHint;
+
+  /// No description provided for @signUpAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get signUpAction;
+
+  /// No description provided for @logInAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get logInAction;
+
+  /// No description provided for @logOutAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logOutAction;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get haveAccount;
+
+  /// No description provided for @noAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'New here?'**
+  String get noAccount;
+
+  /// No description provided for @continueWith.
+  ///
+  /// In en, this message translates to:
+  /// **'or continue with'**
+  String get continueWith;
+
+  /// No description provided for @socialGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get socialGoogle;
+
+  /// No description provided for @socialApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple'**
+  String get socialApple;
+
+  /// No description provided for @socialTestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a test account in this development version.'**
+  String get socialTestNote;
+
+  /// No description provided for @logInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get logInTitle;
+
+  /// No description provided for @logInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in to open your diary'**
+  String get logInSubtitle;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPassword;
+
+  /// No description provided for @verifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email'**
+  String get verifyTitle;
+
+  /// No description provided for @verifyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code we sent to {email}. You can also do this later.'**
+  String verifyBody(String email);
+
+  /// No description provided for @verifyBodyNoEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code we sent to your email. You can also do this later.'**
+  String get verifyBodyNoEmail;
+
+  /// No description provided for @verifyAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get verifyAction;
+
+  /// No description provided for @verifyLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get verifyLater;
+
+  /// No description provided for @verifyDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Email confirmed'**
+  String get verifyDone;
+
+  /// No description provided for @sendAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get sendAgain;
+
+  /// No description provided for @codeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code is on its way'**
+  String get codeSent;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetTitle;
+
+  /// No description provided for @resetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email. If it has a password account, we will send a code.'**
+  String get resetBody;
+
+  /// No description provided for @resetSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get resetSendCode;
+
+  /// No description provided for @resetCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If {email} has a password account, a code is on its way.'**
+  String resetCodeBody(String email);
+
+  /// No description provided for @resetNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get resetNewPassword;
+
+  /// No description provided for @resetAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save new password'**
+  String get resetAction;
+
+  /// No description provided for @resetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed. Log in with the new one'**
+  String get resetDone;
+
+  /// No description provided for @resetOtherEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another email'**
+  String get resetOtherEmail;
+
+  /// No description provided for @profileEmailPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Email not confirmed yet'**
+  String get profileEmailPending;
+
+  /// No description provided for @profileConfirmEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm email'**
+  String get profileConfirmEmail;
+
+  /// No description provided for @profileLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your profile'**
+  String get profileLoadError;
+
+  /// No description provided for @errorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get errorName;
+
+  /// No description provided for @errorEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an address like name@example.com'**
+  String get errorEmail;
+
+  /// No description provided for @errorPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters'**
+  String get errorPasswordShort;
+
+  /// No description provided for @errorPasswordLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at most 128 characters'**
+  String get errorPasswordLong;
+
+  /// No description provided for @errorPasswordEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get errorPasswordEmpty;
+
+  /// No description provided for @errorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 digits from the email'**
+  String get errorCode;
+
+  /// No description provided for @errorWrongLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password is incorrect'**
+  String get errorWrongLogin;
+
+  /// No description provided for @errorEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email already exists. Log in instead'**
+  String get errorEmailTaken;
+
+  /// No description provided for @errorEmailOtherMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an account. Sign in the way you did before'**
+  String get errorEmailOtherMethod;
+
+  /// No description provided for @errorWrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is wrong or has expired'**
+  String get errorWrongCode;
+
+  /// No description provided for @errorCodeTooSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a little before asking for another code'**
+  String get errorCodeTooSoon;
+
+  /// No description provided for @errorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect. Check your internet and try again'**
+  String get errorOffline;
+
+  /// No description provided for @errorTooMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Wait a minute and try again'**
+  String get errorTooMany;
+
+  /// No description provided for @errorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again'**
+  String get errorUnknown;
 }
 
 class _AppLocalizationsDelegate

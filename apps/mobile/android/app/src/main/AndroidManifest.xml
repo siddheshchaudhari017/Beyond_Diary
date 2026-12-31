@@ -1,5 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- Diaries and sessions must not be copied into phone backups. -->
     <application
+        android:allowBackup="false"
         android:label="Beyond Diary"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

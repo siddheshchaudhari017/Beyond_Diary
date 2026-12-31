@@ -1,5 +1,11 @@
 import 'package:beyond_diary/core/design/app_icons.dart';
+import 'package:beyond_diary/features/auth/application/auth_controller.dart';
+import 'package:beyond_diary/features/auth/presentation/log_in_page.dart';
+import 'package:beyond_diary/features/auth/presentation/reset_password_page.dart';
+import 'package:beyond_diary/features/auth/presentation/sign_up_page.dart';
+import 'package:beyond_diary/features/auth/presentation/verify_email_page.dart';
 import 'package:beyond_diary/features/gallery/gallery_page.dart';
+import 'package:beyond_diary/features/profile/profile_page.dart';
 import 'package:beyond_diary/features/shell/app_shell.dart';
 import 'package:beyond_diary/features/shell/section_pending_page.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
@@ -14,13 +20,36 @@ abstract final class AppRoutes {
   static const profile = '/profile';
   static const capture = '/capture';
 
+  static const signUp = '/sign-up';
+  static const logIn = '/log-in';
+  static const resetPassword = '/reset-password';
+  static const verifyEmail = '/verify-email';
+
+  /// Open to people who are not signed in. Everything else is private.
+  static const _guest = {signUp, logIn, resetPassword};
+
   /// Development builds only.
   static const gallery = '/gallery';
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
+  final auth = ValueNotifier(ref.read(authControllerProvider));
+  ref
+    ..listen(authControllerProvider, (_, next) => auth.value = next)
+    ..onDispose(auth.dispose);
   final router = GoRouter(
     initialLocation: AppRoutes.home,
+    refreshListenable: auth,
+    redirect: (_, state) {
+      final isGuestPage = AppRoutes._guest.contains(state.matchedLocation);
+      return switch (auth.value) {
+        AuthState.guest when !isGuestPage => AppRoutes.signUp,
+        AuthState.signedOut when !isGuestPage => AppRoutes.logIn,
+        AuthState.registered when isGuestPage => AppRoutes.verifyEmail,
+        AuthState.signedIn when isGuestPage => AppRoutes.home,
+        _ => null,
+      };
+    },
     // An unknown link opens Home instead of an error page.
     onException: (_, _, router) => router.go(AppRoutes.home),
     routes: [
@@ -68,10 +97,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.profile,
-                builder: (context, _) => SectionPendingPage(
-                  title: AppLocalizations.of(context).navProfile,
-                  icon: AppIcons.profile,
-                ),
+                builder: (_, _) => const ProfilePage(),
               ),
             ],
           ),
@@ -83,6 +109,16 @@ final routerProvider = Provider<GoRouter>((ref) {
           title: AppLocalizations.of(context).navAdd,
           icon: AppIcons.add,
         ),
+      ),
+      GoRoute(path: AppRoutes.signUp, builder: (_, _) => const SignUpPage()),
+      GoRoute(path: AppRoutes.logIn, builder: (_, _) => const LogInPage()),
+      GoRoute(
+        path: AppRoutes.resetPassword,
+        builder: (_, _) => const ResetPasswordPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.verifyEmail,
+        builder: (_, _) => const VerifyEmailPage(),
       ),
       if (!kReleaseMode)
         GoRoute(
