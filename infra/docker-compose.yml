@@ -1,0 +1,25 @@
+# Local development only. Credentials here are not used anywhere else.
+name: beyonddiary
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: beyond
+      POSTGRES_PASSWORD: beyond
+      POSTGRES_DB: beyonddiary
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U beyond -d beyonddiary']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    ports:
+      - '127.0.0.1:1025:1025'
+      - '127.0.0.1:8025:8025'
+volumes:
+  postgres-data:
