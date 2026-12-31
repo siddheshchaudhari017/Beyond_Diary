@@ -8,10 +8,11 @@ The API and worker open in their own windows. Close those windows to stop them.
 
 -Light is for looking at the app on a computer with little memory. It runs the
 code as it was last built, without watching for changes, and also serves the
-built web preview at http://localhost:5050. infra\start-app.cmd does this with
-a double-click.
+built web preview at http://localhost:5050. It uses no windows; its logs are in
+S:\dev\logs. Double-click infra\start-app.cmd to start or restart it, and
+infra\stop-app.cmd to stop it.
 #>
-param([switch]$Light)
+param([switch]$Light, [switch]$Stop)
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
 $api = Join-Path $repo 'apps\api'
@@ -19,6 +20,19 @@ $postgres = 'S:\dev\pg\Library\bin'
 $data = 'S:\dev\pg-data'
 $mailpit = 'S:\dev\mailpit\mailpit.exe'
 $web = 'S:\dev\beyond-diary-web-preview\build\web'
+$logs = 'S:\dev\logs'
+
+if ($Light -or $Stop) {
+  # Only the processes that -Light starts, recognised by their exact commands.
+  Get-CimInstance Win32_Process -Filter "Name='node.exe'" |
+    Where-Object { $_.CommandLine -match '--enable-source-maps dist/(main|worker)\.js|infra\\serve-web\.mjs' } |
+    ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+  Start-Sleep -Seconds 1
+}
+if ($Stop) {
+  Write-Host 'Beyond Diary is stopped.'
+  exit
+}
 
 if (-not (Test-Path "$repo\.env")) {
   Copy-Item "$repo\.env.example" "$repo\.env"
@@ -63,9 +77,11 @@ elseif ($Light) {
     try { npm run -s build } finally { Pop-Location }
     if ($LASTEXITCODE -ne 0) { throw 'The API could not be built' }
   }
+  New-Item -ItemType Directory -Force $logs | Out-Null
   foreach ($file in 'main', 'worker') {
-    Start-Process node -WorkingDirectory $api -WindowStyle Minimized `
-      -ArgumentList "--enable-source-maps dist/$file.js"
+    Start-Process node -WorkingDirectory $api -WindowStyle Hidden `
+      -ArgumentList "--enable-source-maps dist/$file.js" `
+      -RedirectStandardOutput "$logs\$file.log" -RedirectStandardError "$logs\$file-errors.log"
   }
 }
 else {
@@ -78,9 +94,11 @@ else {
 if ($Light) {
   if (-not (Test-Path "$web\index.html")) { throw "The web preview is not built: $web" }
   if (-not (Test-Port 5050)) {
-    Start-Process node -WindowStyle Minimized `
+    Start-Process node -WindowStyle Hidden `
       -ArgumentList "`"$PSScriptRoot\serve-web.mjs`" `"$web`" 5050"
   }
+  for ($i = 0; -not (Test-Port 3000) -and $i -lt 30; $i++) { Start-Sleep -Seconds 1 }
+  if (-not (Test-Port 3000)) { throw "The API did not start. See $logs" }
   Write-Host 'App:        http://localhost:5050'
 }
 Write-Host 'API:        http://localhost:3000/ready'

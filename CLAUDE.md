@@ -19,7 +19,7 @@ Start here for every task. This file replaces re-reading the whole codebase and 
 
 ## Status
 
-Updated: 31 December 2026. Branch: `feature/sprint-3-server-database`. Nothing has been pushed.
+Updated: 31 December 2026. Branch: `feature/sprint-4-accounts`. Nothing has been pushed.
 
 | Sprint | Done | State |
 |---|---|---|
@@ -27,15 +27,15 @@ Updated: 31 December 2026. Branch: `feature/sprint-3-server-database`. Nothing h
 | 1 Project setup | 5/9 | Waiting for Android SDK and a push to GitHub |
 | 2 Design system | 7/8 | Waiting for artwork (S2-06) |
 | 3 Server and database | 7/7 | Completed |
-| 4 Accounts | 0/8 | **Next.** Needs owner answers below |
+| 4 Accounts | Code built | **In progress.** Left: project documents, report. Google and Apple are mock only |
 | 5 to 16 | 0 | Pending; see `SPRINT_BACKLOG.md` |
 
-Last test run: Flutter 154 passed (Sprint 2); API 30 unit, 14 endpoint and 20 database passed (Sprint 3, PostgreSQL 16). Never run: PostgreSQL 17, Docker, Android build, iOS, GitHub checks.
+Last test run (Sprint 4): Flutter 190 passed, 14 of them images; API 35 unit, 14 endpoint and 42 database passed (PostgreSQL 16). Never run: PostgreSQL 17, Docker, Android build, iOS, GitHub checks.
 
 ## Waiting for the owner
 
-- Original artwork and font name, before Sprint 5 (OD-04)
-- App ID `com.beyonddiary.app`, before Sprint 4 (OD-29); deadline and release target (OD-30)
+- Original high-resolution artwork and font name (OD-04). Until then the app uses pictures cut from the boards, as the owner asked
+- Deadline and release target (OD-30)
 - Playbook PDF stays untracked because it may be copyrighted
 - Drive C: is full (see Lessons). Install the Android SDK on S: (`SETUP_GUIDE.md`)
 - Permission to push
@@ -55,6 +55,10 @@ Last test run: Flutter 154 passed (Sprint 2); API 30 unit, 14 endpoint and 20 da
 | `apps/mobile/lib/core/config/` | `PublicConfig`, from `--dart-define` |
 | `apps/mobile/lib/core/design/` | Colours, tokens, theme, icons, `theme_controller.dart` |
 | `apps/mobile/lib/core/design/components/` | Shared widgets; list in `UI_IMPLEMENTATION_GUIDE.md` section 5 |
+| `apps/mobile/lib/core/design/app_art.dart` | Pictures cut from the boards, in `assets/art/` |
+| `apps/mobile/lib/core/network/`, `core/storage/` | API client with single token refresh; secure token store |
+| `apps/mobile/lib/features/auth/` | Sign up, log in, email code, password reset |
+| `apps/mobile/lib/features/home/`, `profile/` | Home and Profile, from `GET /v1/me` |
 | `apps/mobile/lib/features/shell/` | Bottom bar; "not built yet" page |
 | `apps/mobile/lib/features/gallery/` | Development-only gallery and sample data |
 | `apps/mobile/lib/l10n/app_en.arb` | All interface text. The Dart files beside it are generated |
@@ -64,10 +68,13 @@ Last test run: Flutter 154 passed (Sprint 2); API 30 unit, 14 endpoint and 20 da
 | `apps/api/migrations/` | Numbered SQL; never edit an applied file |
 | `apps/api/src/database/` | Connection, migration runner, generated table types |
 | `apps/api/src/common/` | `AppError`, error filter, request log, validation, `describeError` |
+| `apps/api/src/modules/auth/`, `users/` | Accounts, sessions, email codes; `/v1/me` |
 | `apps/api/src/modules/jobs/` | `JobQueue.enqueue(trx, job)`, runner, handler interface |
 | `apps/api/src/modules/` | Also `health` (`/health`, `/ready`) and `heartbeat` |
 | `apps/api/src/adapters/ports.ts` | Interfaces for outside services; fakes in `test/support/fake-adapters.ts` |
 | `apps/api/test/support/` | `createTestApp`, `createTestDatabase`, `expectOwnerOnly` |
+| `infra/start-app.cmd`, `stop-app.cmd` | Low-memory way to open the app in a browser; logs in `S:/dev/logs` |
+| `infra/dev.ps1` | Database, Mailpit, API and worker for development |
 | `infra/docker-compose.yml` | Docker version of the database and MailHog; untested |
 | `docs/`, folders 00 to 07 | Approved requirements and design |
 | `docs/08-project-management/` | Plan, backlog, tracker, database and API design, UI guide, tests |
@@ -81,6 +88,9 @@ Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/0
 - Android first; iOS needs a Mac
 - Jobs are added inside the transaction that needs them; exact vector search, no HNSW yet
 - Figtree font and Material icons, with no extra icon package
+- Codes are sent by email. Mailpit (http://localhost:8025) receives them until production SMTP exists
+- Google and Apple use mock accounts until the end of the project
+- In a wide browser the app is shown in a phone frame (`phone_frame.dart`)
 - Themes are `cartoon` and `dark`; raw colours only in `app_colors.dart`, enforced by a test
 - New screens reuse the shared components and meet the ten Playbook points (UI guide section 7)
 
@@ -119,4 +129,7 @@ S:/dev/pg/Library/bin/pg_ctl -D S:/dev/pg-data -l S:/dev/pg-data/server.log star
 - `nest-cli.json` keeps `deleteOutDir` off, because the API and worker watch modes share `dist`.
 - In a bottom bar, `Center` and `Column` fill the screen unless given `heightFactor: 1` or `MainAxisSize.min`.
 - Flutter's contrast check can misread thin 13-point text. Use `labelMedium` for small coloured text.
-- `flutter build` fails on this computer until the Android SDK is installed.
+- Memory is short: never run a Flutter build and the database tests together. PostgreSQL crashed once from this.
+- The preview at `S:/dev/beyond-diary-web-preview` is a copy. After app changes, copy `lib`, `assets`, `pubspec.*` and `l10n.yaml` there and run `flutter build web --profile --no-wasm-dry-run --dart-define=API_BASE_URL=http://localhost:3000`.
+- Do not pipe the output of `dev.ps1 -Light`; the hidden servers keep the pipe open.
+- Android builds fail on this computer until the Android SDK is installed.

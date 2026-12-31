@@ -1,6 +1,6 @@
 # UI Implementation Guide
 
-Updated: 31 December 2026 (Sprint 2)
+Updated: 31 December 2026 (Sprint 4)
 
 ## 1. References
 
@@ -79,20 +79,34 @@ In `lib/core/design/components/`:
 |---|---|
 | `app_page.dart` | Page with keyboard-safe action, section |
 | `app_button.dart` | Primary, secondary and text button; icon button |
-| `app_text_field.dart` | Text and password field |
+| `app_text_field.dart` | Text and password field; the label sits inside and moves to the top edge while typing |
 | `app_surfaces.dart` | Card, list row, tag, choice chips |
 | `app_status_view.dart` | Loading, empty, error |
 | `app_progress.dart` | Streak, level, done row, badge, statistic, bar, ring |
 | `entry_card.dart` | Journal entry with date marker |
 | `app_images.dart` | Picture and profile photo, with fallbacks |
+| `app_notice.dart` | Form error and short confirmation |
+| `phone_frame.dart` | Phone-sized frame in a wide browser |
 
 Built with the screen that first needs them: mood picker, calendar, line chart, message card, premium gate, illustration.
 
 To see everything, run a development build and choose **Design gallery** on Home. Reference images are in `test/features/gallery/goldens/` and `test/app/goldens/`.
 
-## 6. Missing artwork
+## 6. Artwork
 
-Mascot, robot, microphone, trophy, book covers and onboarding scene. None has been imitated. The streak flame is currently a Material icon.
+On 31 December 2026 the owner asked for the board images to be used. These were cut from the boards, enlarged four times and given transparent backgrounds. They are in `apps/mobile/assets/art/` and listed in `app_art.dart`:
+
+| File | Source | Used on |
+|---|---|---|
+| `boy_celebrating.png` | Board 1, screen 12 | Sign up, confirm email, level card |
+| `boy_thinking.png` | Board 1, screen 4 | Log in, Add entry |
+| `boy_writing.png` | Board 1, screen 3 | Streak card |
+| `open_book.png` | Board 2, screen 4 | Empty Journal |
+| `book_cover.png` | Board 1, screen 11, with the sample name removed | Empty Book |
+
+The boards are small, so larger pictures would look soft. Replace the files with the originals, keeping the names. Before release, confirm that the project has the right to use the artwork. Still missing: robot, microphone, trophy and onboarding scene.
+
+The Google mark is drawn in code; use Google's official button when real sign-in is added.
 
 ## 7. Playbook
 
