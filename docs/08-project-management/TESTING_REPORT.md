@@ -116,7 +116,7 @@ Same computer, PostgreSQL 16.15. AI, storage, push and store services were repla
 | Speed on this computer, demo diary of 64 entries | Typical request 9 to 12 ms, slowest 30 ms. 200 journal requests, 20 at a time: all answered, 95 % within 178 ms. This says nothing about a real host |
 | Real Groq, Cohere, R2, Firebase, stores, mail | **Not run** |
 | Android, iOS, real microphone and camera, real screen reader | **Not run** |
-| Docker image, GitHub checks, PostgreSQL 17 | **Not run** |
+| First GitHub run, 31 December 2026 | Server: all passed, on PostgreSQL 17. Docker image: built, but the check after it looked for the wrong setting name; corrected, not run again. App on Linux: 406 passed, **4 failed**, names not known yet, so the Android build did not start |
 
 Faults found by using the real app and fixed: tapping another moment while the podcast spoke left it silent; going back from a page opened by its address failed; such a page had no way out.
 

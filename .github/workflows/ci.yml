@@ -63,7 +63,7 @@ jobs:
       - name: Refuses to start without settings
         run: |
           if docker run --rm beyond-diary-api > start.log 2>&1; then exit 1; fi
-          grep -q JWT_ACCESS_SECRET start.log
+          grep -q 'DATABASE_URL: is missing' start.log
 
   mobile:
     runs-on: ubuntu-latest
@@ -85,5 +85,13 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
       # Reference images are drawn on Windows; Linux renders text differently.
-      - run: flutter test --exclude-tags golden
+      - run: flutter test --exclude-tags golden --file-reporter json:results.json
+      - name: Name the failed tests
+        if: failure()
+        run: |
+          jq -r --slurp '
+            (map(select(.type? == "testStart") | {key: (.test.id | tostring), value: .test.name}) | from_entries) as $names
+            | (map(select(.type? == "error")) | group_by(.testID))[] | .[0]
+            | "::error::" + $names[.testID | tostring] + " | " + (.error | gsub("\\s+"; " ") | .[0:300])
+          ' results.json
       - run: flutter build apk --debug --dart-define=API_BASE_URL=http://10.0.2.2:3000

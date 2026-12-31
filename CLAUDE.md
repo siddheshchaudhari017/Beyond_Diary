@@ -19,7 +19,7 @@ Start here for every task. This file replaces re-reading the whole codebase and 
 
 ## Status
 
-Updated: 31 December 2026. Branch: `feature/sprint-9-search` (holds Sprints 9 to 16). Nothing has been pushed.
+Updated: 31 December 2026. Branch: `feature/sprint-9-search` (holds Sprints 9 to 16). Pushed to `main` of the owner's repository (remote `siddhesh`); `origin` is untouched.
 
 81 of 105 tasks are done. The rest needs accounts, keys, phones, a host or approvals; see `PROJECT_TRACKER.md`.
 
@@ -34,7 +34,7 @@ Updated: 31 December 2026. Branch: `feature/sprint-9-search` (holds Sprints 9 to
 | 13 Premium | 4/6 | Real store receipts, renewals, refunds: not built |
 | 15 Quality, 16 Deployment | 1/5, 0/5 | Phones, targets, people, a host |
 
-Last test run: Flutter 483 passed; API 86 unit, 16 endpoint and 107 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; PostgreSQL 17, Docker, Android, iOS, GitHub checks.
+Last test run: Flutter 483 passed; API 86 unit, 16 endpoint and 107 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
 
 ## Waiting for the owner
 
@@ -47,7 +47,6 @@ Last test run: Flutter 483 passed; API 86 unit, 16 endpoint and 107 database pas
 - Deadline and release target (OD-30)
 - Playbook PDF stays untracked because it may be copyrighted
 - Drive C: is full (see Lessons). Install the Android SDK on S: (`SETUP_GUIDE.md`)
-- Permission to push
 
 ## Working agreement
 
