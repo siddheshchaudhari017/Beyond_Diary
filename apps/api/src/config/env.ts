@@ -1,0 +1,101 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { z } from 'zod';
+
+const PLACEHOLDERS = new Set(['tbd', 'change-me', 'changeme']);
+
+const blankToUndefined = (value: unknown): unknown =>
+  typeof value === 'string' && value.trim() === '' ? undefined : value;
+
+const text = z
+  .string()
+  .trim()
+  .refine((value) => !PLACEHOLDERS.has(value.toLowerCase()), {
+    message: 'still has a placeholder value',
+  });
+
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess(blankToUndefined, schema.optional());
+
+const schema = z
+  .object({
+    NODE_ENV: z.enum(['development', 'test', 'staging', 'production']),
+    PORT: z.preprocess(
+      blankToUndefined,
+      z.coerce.number().int().min(1).max(65535).default(3000),
+    ),
+    PUBLIC_API_BASE_URL: z.url({ protocol: /^https?$/ }),
+    DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+    JWT_ACCESS_SECRET: optional(text.min(32, 'must be at least 32 characters')),
+    GROQ_API_KEY: optional(text),
+    COHERE_API_KEY: optional(text),
+    R2_ENDPOINT: optional(z.url({ protocol: /^https?$/ })),
+    R2_ACCESS_KEY_ID: optional(text),
+    R2_SECRET_ACCESS_KEY: optional(text),
+    R2_BUCKET: optional(text),
+    SMTP_HOST: optional(text),
+  })
+  .superRefine((env, ctx) => {
+    if (env.NODE_ENV !== 'staging' && env.NODE_ENV !== 'production') return;
+
+    for (const key of REQUIRED_WHEN_DEPLOYED) {
+      if (env[key] === undefined) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [key],
+          message: `is required in ${env.NODE_ENV}`,
+        });
+      }
+    }
+    const url = new URL(env.PUBLIC_API_BASE_URL);
+    if (url.protocol !== 'https:' || url.hostname === 'localhost') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['PUBLIC_API_BASE_URL'],
+        message: 'must be a public https address',
+      });
+    }
+  });
+
+const REQUIRED_WHEN_DEPLOYED = [
+  'JWT_ACCESS_SECRET',
+  'GROQ_API_KEY',
+  'COHERE_API_KEY',
+  'R2_ENDPOINT',
+  'R2_ACCESS_KEY_ID',
+  'R2_SECRET_ACCESS_KEY',
+  'R2_BUCKET',
+  'SMTP_HOST',
+] as const;
+
+export type Env = Readonly<z.infer<typeof schema>>;
+
+/** Lists setting names and reasons only. It never contains their values. */
+export class ConfigError extends Error {
+  constructor(problems: string[]) {
+    super(
+      `Invalid configuration:\n${problems.map((p) => `  - ${p}`).join('\n')}`,
+    );
+    this.name = 'ConfigError';
+  }
+}
+
+export function parseEnv(source: Record<string, string | undefined>): Env {
+  const result = schema.safeParse(source);
+  if (result.success) return Object.freeze(result.data);
+
+  throw new ConfigError(
+    result.error.issues.map((issue) => {
+      const key = issue.path.join('.');
+      const missing = source[key] === undefined || source[key]?.trim() === '';
+      return `${key}: ${missing && issue.code !== 'custom' ? 'is missing' : issue.message}`;
+    }),
+  );
+}
+
+/** Reads the repository's .env file when present. Real variables take priority. */
+export function loadEnv(): Env {
+  const file = join(import.meta.dirname, '../../../../.env');
+  if (existsSync(file)) process.loadEnvFile(file);
+  return parseEnv(process.env);
+}
