@@ -8,7 +8,10 @@ enum AuthState {
   /// Nobody has signed in since the app opened.
   guest,
 
-  /// Logged out, or the session ended.
+  /// Logged out on purpose, or deleted the account.
+  loggedOut,
+
+  /// The session ended by itself.
   signedOut,
 
   /// Signed in, with an email address that still needs its code.
@@ -67,7 +70,7 @@ class AuthController extends Notifier<AuthState> {
     } on ApiException {
       // The server ends the session by itself when it expires.
     }
-    state = AuthState.signedOut;
+    state = AuthState.loggedOut;
   }
 
   /// Throws `ApiException` and changes nothing when the server refused.
@@ -79,7 +82,7 @@ class AuthController extends Notifier<AuthState> {
       await forgetOnDevice();
     } finally {
       await _repository.forgetSession();
-      state = AuthState.signedOut;
+      state = AuthState.loggedOut;
     }
   }
 }

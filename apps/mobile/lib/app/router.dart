@@ -104,9 +104,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       final isGuestPage = AppRoutes._guest.contains(state.matchedLocation);
       return switch (auth.value) {
         // Also when the address names another page, such as /sign-up.
-        AuthState.guest when !ref.read(onboardingProvider).seen =>
+        AuthState.guest || AuthState.loggedOut
+            when !ref.read(onboardingProvider).seen =>
           state.matchedLocation == AppRoutes.welcome ? null : AppRoutes.welcome,
         AuthState.guest when !isGuestPage => AppRoutes.signUp,
+        AuthState.loggedOut ||
         AuthState.signedOut when !isGuestPage => AppRoutes.logIn,
         AuthState.registered when isGuestPage => AppRoutes.verifyEmail,
         AuthState.signedIn when isGuestPage => AppRoutes.home,

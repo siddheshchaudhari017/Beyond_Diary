@@ -18,6 +18,7 @@
 - Container image, production example, `/health/jobs`, backup and restore scripts, store listing draft.
 
 **Changed**
+- Logging out on the website shows onboarding again (D-45).
 - Cartoon is the default theme (D-47).
 - API answers are never cached, download links stay the same for a while so photos load faster, and proxies must be named in `TRUSTED_PROXIES`.
 

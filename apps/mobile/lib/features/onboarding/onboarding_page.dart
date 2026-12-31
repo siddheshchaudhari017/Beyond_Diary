@@ -5,6 +5,7 @@ import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
 import 'package:beyond_diary/core/design/components/night_scope.dart';
 import 'package:beyond_diary/core/design/theme_controller.dart';
+import 'package:beyond_diary/features/auth/application/auth_controller.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,13 +13,19 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A phone shows onboarding once per installation. The website shows it at
-/// every visit by someone who is not signed in, as the owner asked (D-45).
+/// every visit by someone who is not signed in, and again after logging out, as
+/// the owner asked (D-45).
 final onboardEveryVisitProvider = Provider((_) => kIsWeb);
 
 final onboardingProvider = Provider(Onboarding.new);
 
 class Onboarding {
-  Onboarding(this._ref);
+  Onboarding(this._ref) {
+    // Signing in ends the visit, so logging out later starts a new one.
+    _ref.listen(authControllerProvider, (_, auth) {
+      if (auth.isSignedIn) _seenThisVisit = false;
+    });
+  }
 
   static const key = 'onboarded';
 

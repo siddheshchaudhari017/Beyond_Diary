@@ -104,7 +104,7 @@ Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/0
 - In a wide browser the app is shown in a phone frame (`phone_frame.dart`)
 - Themes: `cartoon` (default, D-47), `light` (board 2) and `dark`. `NightScope` marks the parts that stay navy in Light. Raw colours only in `app_colors.dart`, enforced by a test
 - Preferences are saved on the server; a choice shows only after it is saved (D-44)
-- Onboarding shows once per phone installation, but at every website visit until signed in (D-45)
+- Onboarding shows once per phone installation, but on the website at every visit until signed in and after logging out (D-45)
 - New screens reuse the shared components and meet the ten Playbook points (UI guide section 7)
 
 ## Commands
