@@ -5,13 +5,20 @@ test inbox, API and worker. Run it from anywhere:
   powershell -ExecutionPolicy Bypass -File infra\dev.ps1
 
 The API and worker open in their own windows. Close those windows to stop them.
+
+-Light is for looking at the app on a computer with little memory. It runs the
+code as it was last built, without watching for changes, and also serves the
+built web preview at http://localhost:5050. infra\start-app.cmd does this with
+a double-click.
 #>
+param([switch]$Light)
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot
 $api = Join-Path $repo 'apps\api'
 $postgres = 'S:\dev\pg\Library\bin'
 $data = 'S:\dev\pg-data'
 $mailpit = 'S:\dev\mailpit\mailpit.exe'
+$web = 'S:\dev\beyond-diary-web-preview\build\web'
 
 if (-not (Test-Path "$repo\.env")) {
   Copy-Item "$repo\.env.example" "$repo\.env"
@@ -43,11 +50,39 @@ try {
 }
 finally { Pop-Location }
 
-foreach ($process in 'start:dev', 'start:worker') {
-  Start-Process powershell -WorkingDirectory $api `
-    -ArgumentList "-NoExit -Command npm run $process"
+function Test-Port($port) {
+  [bool](Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue)
 }
 
+if (Test-Port 3000) {
+  Write-Host 'The API is already running. Close its window and the worker window first to restart them.'
+}
+elseif ($Light) {
+  if (-not (Test-Path "$api\dist\main.js")) {
+    Push-Location $api
+    try { npm run -s build } finally { Pop-Location }
+    if ($LASTEXITCODE -ne 0) { throw 'The API could not be built' }
+  }
+  foreach ($file in 'main', 'worker') {
+    Start-Process node -WorkingDirectory $api -WindowStyle Minimized `
+      -ArgumentList "--enable-source-maps dist/$file.js"
+  }
+}
+else {
+  foreach ($process in 'start:dev', 'start:worker') {
+    Start-Process powershell -WorkingDirectory $api `
+      -ArgumentList "-NoExit -Command npm run $process"
+  }
+}
+
+if ($Light) {
+  if (-not (Test-Path "$web\index.html")) { throw "The web preview is not built: $web" }
+  if (-not (Test-Port 5050)) {
+    Start-Process node -WindowStyle Minimized `
+      -ArgumentList "`"$PSScriptRoot\serve-web.mjs`" `"$web`" 5050"
+  }
+  Write-Host 'App:        http://localhost:5050'
+}
 Write-Host 'API:        http://localhost:3000/ready'
 Write-Host 'API pages:  http://localhost:3000/docs'
 Write-Host 'Test inbox: http://localhost:8025'
