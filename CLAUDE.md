@@ -63,7 +63,7 @@ Last test run: Flutter 154 passed (Sprint 2); API 23 unit and 2 endpoint passed 
 | `apps/api/src/config/env.ts` | Environment validation |
 | `apps/api/src/modules/` | `health`, `heartbeat` |
 | `infra/docker-compose.yml` | Local PostgreSQL with pgvector (port 5433), MailHog |
-| `docs/00` to `docs/07` | Approved requirements and design |
+| `docs/`, folders 00 to 07 | Approved requirements and design |
 | `docs/08-project-management/` | Plan, backlog, tracker, database and API design, UI guide, tests |
 | `docs/09-source-materials/` | Boards and academic files |
 
