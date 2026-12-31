@@ -68,5 +68,6 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze
-      - run: flutter test
+      # Reference images are drawn on Windows; Linux renders text differently.
+      - run: flutter test --exclude-tags golden
       - run: flutter build apk --debug --dart-define=API_BASE_URL=http://10.0.2.2:3000

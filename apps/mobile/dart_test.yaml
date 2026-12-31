@@ -1,0 +1,4 @@
+tags:
+  # Reference images are drawn on Windows. Other systems render text slightly
+  # differently, so CI leaves these out: flutter test --exclude-tags golden
+  golden:

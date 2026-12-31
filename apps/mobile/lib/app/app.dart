@@ -1,32 +1,20 @@
+import 'package:beyond_diary/app/router.dart';
+import 'package:beyond_diary/core/design/theme_controller.dart';
+import 'package:beyond_diary/l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Application root. Themes and navigation are added in Sprint 2.
-class BeyondDiaryApp extends StatelessWidget {
+class BeyondDiaryApp extends ConsumerWidget {
   const BeyondDiaryApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      title: 'Beyond Diary',
-      home: Scaffold(
-        body: SafeArea(
-          child: Center(
-            child: Padding(
-              padding: EdgeInsets.all(20),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('Beyond Diary'),
-                  Text(
-                    "Don't Just Record Life. Relive It.",
-                    textAlign: TextAlign.center,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
+    onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+    debugShowCheckedModeBanner: false,
+    theme: ref.watch(themeControllerProvider).data,
+    themeAnimationDuration: Duration.zero,
+    routerConfig: ref.watch(routerProvider),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+  );
 }

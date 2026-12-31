@@ -1,0 +1,162 @@
+import 'package:beyond_diary/app/router.dart';
+import 'package:beyond_diary/core/design/app_colors.dart';
+import 'package:beyond_diary/core/design/app_icons.dart';
+import 'package:beyond_diary/core/design/app_tokens.dart';
+import 'package:beyond_diary/l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Holds the four main tabs and the central add button.
+class AppShell extends StatelessWidget {
+  const AppShell({required this.shell, super.key});
+
+  final StatefulNavigationShell shell;
+
+  /// Tapping the open tab again returns it to its first page.
+  void _open(int index) =>
+      shell.goBranch(index, initialLocation: index == shell.currentIndex);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.colors;
+    Widget tab(int index, String label, IconData icon, IconData selected) =>
+        Expanded(
+          child: _Tab(
+            label: label,
+            icon: index == shell.currentIndex ? selected : icon,
+            selected: index == shell.currentIndex,
+            onTap: () => _open(index),
+          ),
+        );
+
+    return PopScope(
+      // Back goes to Home first, then leaves the app.
+      canPop: shell.currentIndex == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _open(0);
+      },
+      child: Scaffold(
+        body: shell,
+        bottomNavigationBar: Material(
+          color: c.surface,
+          shape: Border(top: BorderSide(color: c.border)),
+          child: SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+              child: Row(
+                children: [
+                  tab(0, l10n.navHome, AppIcons.home, AppIcons.homeSelected),
+                  tab(
+                    1,
+                    l10n.navJournal,
+                    AppIcons.journal,
+                    AppIcons.journalSelected,
+                  ),
+                  Expanded(child: _AddButton(label: l10n.navAdd)),
+                  tab(2, l10n.navBook, AppIcons.book, AppIcons.bookSelected),
+                  tab(
+                    3,
+                    l10n.navProfile,
+                    AppIcons.profile,
+                    AppIcons.profileSelected,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Tab extends StatelessWidget {
+  const _Tab({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = selected
+        ? context.colors.brandText
+        : context.colors.textSecondary;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: selected,
+        child: InkResponse(
+          onTap: onTap,
+          radius: 40,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(icon, color: color),
+                const SizedBox(height: 2),
+                // Five labels share one row, so growth is limited here. The
+                // full label is still read aloud.
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textScaler: MediaQuery.textScalerOf(context)
+                      .clamp(maxScaleFactor: 1.3),
+                  style: context.text.labelSmall?.copyWith(color: color),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _AddButton extends StatelessWidget {
+  const _AddButton({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Center(
+      // Without this the bar would grow to the full screen height.
+      heightFactor: 1,
+      child: Tooltip(
+        message: label,
+        child: Semantics(
+          button: true,
+          child: Material(
+            type: MaterialType.transparency,
+            child: Ink(
+              width: 52,
+              height: 52,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: c.brandGradient,
+              ),
+              child: InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () => context.push(AppRoutes.capture),
+                child: Icon(AppIcons.add, color: c.onBrand, size: 28),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

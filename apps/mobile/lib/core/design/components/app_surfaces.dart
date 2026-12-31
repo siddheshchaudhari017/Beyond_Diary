@@ -1,0 +1,196 @@
+import 'package:beyond_diary/core/design/app_colors.dart';
+import 'package:beyond_diary/core/design/app_icons.dart';
+import 'package:beyond_diary/core/design/app_tokens.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// A card. Use it only for something the user can open, a featured item, or
+/// information that belongs together. Plain content sits on the page.
+class AppCard extends StatelessWidget {
+  const AppCard({
+    required this.child,
+    this.color,
+    this.onTap,
+    this.padding = const EdgeInsets.all(AppSpacing.lg),
+    super.key,
+  });
+
+  final Widget child;
+  final Color? color;
+  final VoidCallback? onTap;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: color ?? context.colors.surface,
+    shape: RoundedRectangleBorder(
+      borderRadius: AppRadii.large,
+      side: BorderSide(color: context.colors.border),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: MergeSemantics(
+      child: Semantics(
+        button: onTap != null,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(padding: padding, child: child),
+        ),
+      ),
+    ),
+  );
+}
+
+/// A flat settings or menu row.
+class AppListRow extends StatelessWidget {
+  const AppListRow({
+    required this.label,
+    required this.onTap,
+    this.icon,
+    this.value,
+    super.key,
+  });
+
+  final String label;
+  final VoidCallback onTap;
+  final IconData? icon;
+  final String? value;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                child: Row(
+                  children: [
+                    if (icon != null) ...[
+                      Icon(icon, color: c.textSecondary),
+                      const SizedBox(width: AppSpacing.lg),
+                    ],
+                    // Wraps the value below the label when text is large.
+                    Expanded(
+                      child: Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: AppSpacing.md,
+                        children: [
+                          Text(label, style: context.text.titleMedium),
+                          if (value != null)
+                            Text(
+                              value!,
+                              style: context.text.bodyMedium?.copyWith(
+                                color: c.textSecondary,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Icon(AppIcons.forward, color: c.textSecondary),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A short category label.
+class AppTag extends StatelessWidget {
+  const AppTag(this.label, {super.key});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: context.colors.successSurface,
+      borderRadius: AppRadii.small,
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
+      child: Text(
+        label,
+        style: context.text.labelSmall?.copyWith(color: context.colors.success),
+      ),
+    ),
+  );
+}
+
+/// One-of-many choice, such as All, Unlocked and Locked.
+class AppChoiceChips<T> extends StatelessWidget {
+  const AppChoiceChips({
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+    super.key,
+  });
+
+  final Map<T, String> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Wrap(
+      spacing: AppSpacing.sm,
+      children: [
+        for (final MapEntry(:key, :value) in options.entries)
+          Semantics(
+            inMutuallyExclusiveGroup: true,
+            button: true,
+            selected: key == selected,
+            child: InkWell(
+              borderRadius: AppRadii.medium,
+              onTap: () => onSelected(key),
+              // The visible chip is smaller than its touch area.
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: AppSizes.touchTarget,
+                  minWidth: AppSizes.touchTarget,
+                ),
+                child: Center(
+                  widthFactor: 1,
+                  heightFactor: 1,
+                  child: AnimatedContainer(
+                    duration: AppMotion.quick(context),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.sm,
+                    ),
+                    decoration: BoxDecoration(
+                      color: key == selected ? c.brandEnd : c.surface,
+                      borderRadius: AppRadii.medium,
+                      border: Border.all(
+                        color: key == selected ? c.brandText : c.controlBorder,
+                      ),
+                    ),
+                    child: Text(
+                      value,
+                      style: context.text.titleSmall?.copyWith(
+                        color: key == selected ? c.onBrand : c.textPrimary,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
