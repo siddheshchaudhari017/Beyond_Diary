@@ -42,9 +42,15 @@ if (-not (Test-Path "$repo\.env")) {
 & "$postgres\pg_isready.exe" -q -h 127.0.0.1 -p 5433
 if ($LASTEXITCODE -ne 0) {
   # A separate process, so the database keeps running after this window closes.
-  Start-Process "$postgres\pg_ctl.exe" -WindowStyle Hidden -Wait `
-    -ArgumentList "-D $data -l $data\server.log -w start"
-  & "$postgres\pg_isready.exe" -q -h 127.0.0.1 -p 5433
+  # Not -Wait: that would also wait for the database, which never ends.
+  Write-Host 'Starting the database. This can take a minute after a restart.'
+  Start-Process "$postgres\pg_ctl.exe" -WindowStyle Hidden `
+    -ArgumentList "-D $data -l $data\server.log start"
+  for ($i = 0; $i -lt 120; $i++) {
+    Start-Sleep -Seconds 1
+    & "$postgres\pg_isready.exe" -q -h 127.0.0.1 -p 5433
+    if ($LASTEXITCODE -eq 0) { break }
+  }
   if ($LASTEXITCODE -ne 0) { throw "The database did not start. See $data\server.log" }
 }
 

@@ -434,7 +434,7 @@ Until those numbers exist, NFR-PERF-01 to NFR-PERF-04 remain the binding perform
 | Flutter SDK | Current stable version selected at project setup |
 | Node.js | Current LTS selected at project setup |
 | PostgreSQL | Version that supports the chosen pgvector release |
-| Local email testing | MailHog remains acceptable for development only |
+| Local email testing | Mailpit remains acceptable for development only |
 
 ### 9.2 Production
 

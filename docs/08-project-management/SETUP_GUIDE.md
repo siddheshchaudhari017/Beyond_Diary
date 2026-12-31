@@ -2,6 +2,31 @@
 
 Updated: 31 December 2026
 
+## Quick start on the project computer
+
+| Goal | Do this |
+|---|---|
+| See the app in a browser | Double-click `infra\start-app.cmd`; stop it with `infra\stop-app.cmd` |
+| Develop the server | `powershell -ExecutionPolicy Bypass -File infra\dev.ps1` |
+
+| Page | Address |
+|---|---|
+| App | http://localhost:5050 |
+| Test inbox, where email codes arrive | http://localhost:8025 |
+| API reference | http://localhost:3000/docs |
+
+`start-app.cmd` uses little memory because it runs the last build. After changing the app, rebuild the copy it shows:
+
+```powershell
+$env:TMP='S:\dev\tmp'; $env:TEMP='S:\dev\tmp'
+cd apps\mobile
+Copy-Item lib,assets,pubspec.yaml,pubspec.lock,l10n.yaml S:\dev\beyond-diary-web-preview -Recurse -Force
+cd S:\dev\beyond-diary-web-preview
+flutter build web --profile --no-wasm-dry-run --dart-define=API_BASE_URL=http://localhost:3000
+```
+
+After changing the server, run `stop-app.cmd`, then `npm run build` in `apps\api`, then `start-app.cmd`. Do not build the app and run the database tests at the same time: this computer runs out of memory.
+
 ## 1. Tools
 
 | Tool | Version | On the project computer |
@@ -50,6 +75,10 @@ S:\dev\pg\Library\bin\pg_ctl.exe -D S:\dev\pg-data -l S:\dev\pg-data\server.log 
 ```
 
 To stop it, replace the end with `stop`. It is PostgreSQL 16, because no ready-made Windows pgvector exists for 17. Avoid SQL that only 17 supports.
+
+### A hosted database such as Neon (untested)
+
+Put its **direct** connection address, not the pooled one, in `DATABASE_URL` in your own `.env`. The job queue needs a direct connection. Never share the address in chat or commit it. The automated tests create and delete databases, so keep them on the local one.
 
 ### Elsewhere: Docker (untested)
 

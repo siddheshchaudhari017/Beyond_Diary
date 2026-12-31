@@ -164,7 +164,7 @@ modules/<name>/
 
 ```text
 infra/
-  docker-compose.yml        local Postgres + pgvector, optional MailHog, optional S3-compatible stub
+  docker-compose.yml        local Postgres + pgvector, optional Mailpit, optional S3-compatible stub
   docker/
     api.Dockerfile
     worker.Dockerfile

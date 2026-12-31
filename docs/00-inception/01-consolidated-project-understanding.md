@@ -266,7 +266,7 @@ These remain the documented backend baseline unless the team changes them.
 | File storage | Cloudflare R2, private buckets, signed URLs. Stage-I MinIO wording is historical for production. |
 | Embeddings | Cohere `embed-v4.0` at 1536 dimensions |
 | Jobs / reminders | pg-boss |
-| Email (dev) | MailHog |
+| Email (dev) | Mailpit |
 | Email (prod) | Nodemailer + Gmail SMTP |
 | Deployment | Render in academic docs; hosted demo is on Google Cloud Run |
 

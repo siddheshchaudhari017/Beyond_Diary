@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+### Sprint 4: 31 December 2026
+
+**Added**
+- Accounts: sign up, log in, log out, email verification and password reset with emailed codes.
+- Sessions that renew themselves, end on logout or password reset, and close if a stolen token is reused.
+- `GET` and `PATCH /v1/me`.
+- App screens for all of these. The session is kept in the phone's secure storage.
+- Home and Profile with the user's real numbers, and a theme switch on Profile.
+- Pictures cut from the approved boards.
+- Mock Google and Apple sign-in, for development only.
+- `infra/start-app.cmd` and `stop-app.cmd` for viewing the app; `infra/dev.ps1` for development. Emails arrive in Mailpit.
+- Packages: `jose`, `nodemailer` in the server; `dio`, `flutter_secure_storage`, `flutter_timezone` in the app.
+
+**Changed**
+- Field labels sit inside the field, as on the boards.
+- In a wide browser the app is shown at phone size.
+- Android no longer backs up the app's data, so sessions do not leave the phone.
+- Mailpit replaces MailHog.
+
 ### Sprint 3: 31 December 2026
 
 **Added**

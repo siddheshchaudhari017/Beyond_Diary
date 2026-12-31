@@ -58,6 +58,9 @@ Links a user to password, Google, or Apple subject. Unique `(provider, provider_
 ### sessions
 Stores hashed refresh tokens. Access tokens are JWTs and are not stored.
 
+### email_codes
+The current code for each user and purpose (`verify_email`, `reset_password`): keyed hash, expiry, tries and request limits. The code itself is never stored.
+
 ### preferences
 One row per user: language, biography style, theme, reminder time/sound, channel flags, backup flag.
 
@@ -148,6 +151,7 @@ The SQL is in `apps/api/migrations/` and is the source of truth. This section us
 |---|---|
 | `0001_initial_schema.sql` | All tables and indexes, with corrections DB-01 to DB-10 |
 | `0002_protect_raw_text.sql` | Refuses any change to `raw_text` in `entries` and `preview_sessions` |
+| `0003_email_codes.sql` | `users.email_verified_at` and the `email_codes` table |
 
 Two rules go beyond the original design:
 

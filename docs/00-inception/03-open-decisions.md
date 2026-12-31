@@ -48,6 +48,11 @@
 | D-35 | Dark theme | Navy on every screen. Figtree and Material icons until original artwork and font arrive | 31 Dec 2026 |
 | D-36 | Adding jobs | Inside the database transaction that needs them | 31 Dec 2026 |
 | D-37 | Search index | Exact search over the user's own rows; HNSW only if measurements show it is needed | 31 Dec 2026 |
+| D-38 | Email verification and password reset | Both use a 6-digit email code: 10 minutes, used once, 5 tries. The app works before verification, but reminder emails wait for it (OD-10, OD-11) | 31 Dec 2026 |
+| D-39 | Same email at a second sign-in method | Refused. Accounts are never joined by email alone (D-25, OD-12) | 31 Dec 2026 |
+| D-40 | Email before production | Local test inbox (Mailpit). Production SMTP details are added later | 31 Dec 2026 |
+| D-41 | Google and Apple sign-in | Mock accounts in development; real sign-in at the end of the project. Staging and production refuse to start with mock | 31 Dec 2026 |
+| D-42 | Pictures | Cut from the approved boards until the originals arrive (OD-04) | 31 Dec 2026 |
 | D-34 | Schema and API corrections | DB-01 to DB-11 and API-G1 to API-G11 in `docs/08-project-management/` | 31 Dec 2026 |
 
 D-13, D-14a and D-29 to D-34 were recommended in the Sprint 0 report and are recorded as accepted by the owner's instruction to start Sprint 1. D-35 to D-37 were recommended and are recorded as accepted by the owner's instruction to use the best suitable answers. The owner can still change any of them.
@@ -74,8 +79,8 @@ These items remain TBD. Implementation must read them from configuration or leav
 |---|---|---|
 | D-07b | Exact v1 launch language list | English is the language shown on current screens. Additional languages are not invented. |
 | D-12 | Cloud host / region | Deferred by the team |
-| D-14 | Password policy | TBD |
-| D-15 | Access and refresh token TTLs | TBD |
+| D-14 | Password policy | 8 to 128 characters while developing. Blocking common passwords is not built. Final policy TBD |
+| D-15 | Access and refresh token TTLs | Configuration. Development uses 15 minutes and 30 days; production TBD |
 | D-16 | Preview TTL and signed URL TTL | TBD |
 | D-17 | Media types and size limits | TBD; server still rejects unbounded input via config |
 | D-18 | Push provider | TBD; email reminders still required |
@@ -85,7 +90,6 @@ These items remain TBD. Implementation must read them from configuration or leav
 | D-22 | Search limits, AI timeouts, job max attempts | TBD |
 | D-23 | Biography recent window, chapter grouping, completion formula | TBD |
 | D-24 | Physical deletion schedule | Access revoked immediately; schedule TBD |
-| D-25 | Identity account-linking policy | Fail closed until decided; do not silently merge diaries |
 | D-26 | Crisis response copy | TBD with guide |
 | D-27 | Age gating if stores require it | TBD |
 | D-28 | Store product IDs | TBD at store setup |

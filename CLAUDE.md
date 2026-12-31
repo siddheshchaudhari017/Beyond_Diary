@@ -27,14 +27,18 @@ Updated: 31 December 2026. Branch: `feature/sprint-4-accounts`. Nothing has been
 | 1 Project setup | 5/9 | Waiting for Android SDK and a push to GitHub |
 | 2 Design system | 7/8 | Waiting for artwork (S2-06) |
 | 3 Server and database | 7/7 | Completed |
-| 4 Accounts | Code built | **In progress.** Left: project documents, report. Google and Apple are mock only |
-| 5 to 16 | 0 | Pending; see `SPRINT_BACKLOG.md` |
+| 4 Accounts | 6/8 | Completed except real Google and Apple sign-in, kept for the end (D-41) |
+| 5 Onboarding, Home, Settings | 0/5 | **Next**, after approval. Home and Profile are partly built |
+| 6 to 16 | 0 | Pending; see `SPRINT_BACKLOG.md` |
 
-Last test run (Sprint 4): Flutter 190 passed, 14 of them images; API 35 unit, 14 endpoint and 42 database passed (PostgreSQL 16). Never run: PostgreSQL 17, Docker, Android build, iOS, GitHub checks.
+Last test run (Sprint 4): Flutter 190 passed, some comparing images; API 35 unit, 14 endpoint and 42 database passed (PostgreSQL 16). Never run: PostgreSQL 17, Docker, Android build, iOS, GitHub checks.
 
 ## Waiting for the owner
 
 - Original high-resolution artwork and font name (OD-04). Until then the app uses pictures cut from the boards, as the owner asked
+- App ID `com.beyonddiary.app` is kept as recommended; confirm before the first store release (OD-29)
+- Right to use the board artwork in a release (D-42)
+- Production SMTP, Google and Apple details, at the end
 - Deadline and release target (OD-30)
 - Playbook PDF stays untracked because it may be copyrighted
 - Drive C: is full (see Lessons). Install the Android SDK on S: (`SETUP_GUIDE.md`)
@@ -75,7 +79,7 @@ Last test run (Sprint 4): Flutter 190 passed, 14 of them images; API 35 unit, 14
 | `apps/api/test/support/` | `createTestApp`, `createTestDatabase`, `expectOwnerOnly` |
 | `infra/start-app.cmd`, `stop-app.cmd` | Low-memory way to open the app in a browser; logs in `S:/dev/logs` |
 | `infra/dev.ps1` | Database, Mailpit, API and worker for development |
-| `infra/docker-compose.yml` | Docker version of the database and MailHog; untested |
+| `infra/docker-compose.yml` | Docker version of the database and Mailpit; untested |
 | `docs/`, folders 00 to 07 | Approved requirements and design |
 | `docs/08-project-management/` | Plan, backlog, tracker, database and API design, UI guide, tests |
 | `docs/09-source-materials/` | Boards and academic files |
@@ -131,5 +135,6 @@ S:/dev/pg/Library/bin/pg_ctl -D S:/dev/pg-data -l S:/dev/pg-data/server.log star
 - Flutter's contrast check can misread thin 13-point text. Use `labelMedium` for small coloured text.
 - Memory is short: never run a Flutter build and the database tests together. PostgreSQL crashed once from this.
 - The preview at `S:/dev/beyond-diary-web-preview` is a copy. After app changes, copy `lib`, `assets`, `pubspec.*` and `l10n.yaml` there and run `flutter build web --profile --no-wasm-dry-run --dart-define=API_BASE_URL=http://localhost:3000`.
+- In PowerShell 5, `Start-Process -Wait` also waits for child processes, so never use it to start a server.
 - Do not pipe the output of `dev.ps1 -Light`; the hidden servers keep the pipe open.
 - Android builds fail on this computer until the Android SDK is installed.

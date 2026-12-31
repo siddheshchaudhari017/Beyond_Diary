@@ -63,7 +63,7 @@ Request:
 
 ```json
 {
-  "user": { "id": "uuid", "email": "aanya@example.com", "displayName": "Aanya" },
+  "user": { "id": "uuid", "email": "aanya@example.com", "displayName": "Aanya", "emailVerified": false },
   "accessToken": "jwt",
   "refreshToken": "opaque"
 }
@@ -102,6 +102,22 @@ Errors: `VALIDATION_ERROR`, `CONFLICT`.
 ### POST `/v1/auth/logout`
 
 Revokes current refresh session. 204.
+
+### POST `/v1/auth/verify-email`
+
+Body: `{ "code": "123456" }`. `204`. A wrong, old or used code gives `VALIDATION_ERROR` on `code`.
+
+### POST `/v1/auth/verify-email/resend`
+
+`202`. `RATE_LIMITED` within 60 seconds of the last code, or after 5 in an hour.
+
+### POST `/v1/auth/forgot-password` — public
+
+Body: `{ "email": "aanya@example.com" }`. Always `202`, so it never reveals whether an account exists.
+
+### POST `/v1/auth/reset-password` — public
+
+Body: `{ "email", "code", "newPassword" }`. `204`, and every session of the user ends. A wrong, old or used code gives `VALIDATION_ERROR` on `code`.
 
 ---
 

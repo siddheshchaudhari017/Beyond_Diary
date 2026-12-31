@@ -60,7 +60,7 @@ Request
   -> error filter mapping to standard error object
 ```
 
-Public routes: register, login, google, apple, refresh, health, ready.
+Public routes: register, login, google, apple, refresh, forgot-password, reset-password, health, ready.
 
 ---
 
@@ -73,8 +73,9 @@ validate DTO
 if email exists -> CONFLICT
 hash password
 tx: insert user, identity(password), preferences, gamification, biography
-create refresh session hash
-sign access JWT { sub: userId }
+    add job send_email_code(verify_email)
+    create refresh session hash
+sign access JWT { sub: userId, sid: session family }
 return tokens
 ```
 
@@ -86,6 +87,7 @@ Passwords are hashed with Argon2id (D-14a).
 verify provider token with Google/Apple
 extract subject + email
 find identity
+if missing and the email is already used -> CONFLICT
 if missing: create user + identity
 if user deleted: reject
 issue session
@@ -99,8 +101,20 @@ find session where hash matches, not revoked, not expired
 revoke old session
 insert new session
 return new tokens
-if hash not found: UNAUTHENTICATED
+if the token was already used: revoke every session in its family
+otherwise: UNAUTHENTICATED
 ```
+
+### Email codes
+
+```text
+request: refuse within 60 seconds or after 5 in an hour; add job in the same transaction
+job:     create the code, store its keyed hash and expiry, send the email
+use:     count the try, then compare; a correct code is cleared
+reset:   save the new password hash, mark the email verified, revoke all sessions
+```
+
+Forgot-password always answers 202, whether or not the address has an account.
 
 ---
 

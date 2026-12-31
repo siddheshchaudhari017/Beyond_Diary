@@ -48,15 +48,16 @@ Premium, ownership, and provider keys are never enforced only in the UI.
 | Password storage | Argon2id (D-14a) |
 | Password policy | TBD; reject empty/weak according to configured policy once set |
 | Social login | Verify Google/Apple ID tokens server-side; bind `provider_subject` |
-| Access token | Short-lived JWT; TTL TBD; `sub` = user id |
+| Access token | Short-lived JWT; TTL TBD; `sub` = user id, `sid` = sign-in. Every request checks that the sign-in and the user are still active |
 | Refresh token | Opaque, hashed at rest, rotated on use |
 | Refresh reuse | Reuse of a revoked refresh token revokes the session family |
 | Device storage | Flutter secure storage only |
+| Email codes | 6 digits, 10 minutes, one use, 5 tries, one per minute and 5 per hour. Stored as a keyed hash |
 | Logout | Revoke current refresh session; clear local tokens |
 | Deleted user | All auth fails closed |
 | Transport | Tokens never in query strings |
 
-Public routes: register, login, google, apple, refresh, health, ready.
+Public routes: register, login, google, apple, refresh, forgot-password, reset-password, health, ready.
 
 Brute-force protection uses rate limits on auth endpoints. Numeric limits TBD.
 
@@ -65,11 +66,11 @@ Brute-force protection uses rate limits on auth endpoints. Numeric limits TBD.
 1. Access token expiry triggers one client refresh attempt.
 2. Failed refresh clears local session and routes to login.
 3. Logout on one device revokes that refresh session. A later "logout all" may revoke all sessions for the user.
-4. Password change, if added later, must revoke sessions. Password change is not a current Must story; do not invent it as required UI.
+4. A password reset revokes every session of the user (D-38). Changing a password while signed in is not a current story.
 
 ### 3.2 Social account linking
 
-If a Google/Apple subject is new, create the user. If it exists, issue a session. If the email already belongs to a password account, linking policy TBD. Until decided, do not silently merge accounts in a way that could transfer a diary to the wrong person. Fail closed or require an explicit documented link flow once chosen.
+If a Google/Apple subject is new, create the user. If it exists, issue a session. If the email already belongs to another account, refuse with `CONFLICT` and ask the user to sign in the way they did before (D-39). Accounts are never joined by email alone, because that could open one person's diary to another.
 
 ---
 

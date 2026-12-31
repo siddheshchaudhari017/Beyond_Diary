@@ -30,7 +30,7 @@ If a Stage-I artefact conflicts with these docs, the docs win.
 | Flutter stable | Android and iOS apps |
 | Node.js LTS | NestJS API and worker |
 | PostgreSQL with pgvector | Source of truth |
-| Docker optional | Local Postgres, MailHog, S3 stub |
+| Docker optional | Local Postgres, Mailpit, S3 stub |
 | Android Studio and/or Xcode | Device builds |
 | Real Android or iOS device | Mic, push, billing, local file save |
 

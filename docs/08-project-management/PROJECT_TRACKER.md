@@ -2,7 +2,7 @@
 
 Updated: 31 December 2026
 
-**Current stage:** Sprint 3 completed. Sprint 4 needs answers first
+**Current stage:** Sprint 4 completed, except real Google and Apple sign-in. Sprint 5 waits for approval
 
 Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.md). Update both files together.
 
@@ -14,8 +14,8 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 | 1 Project setup | 5 | 9 | In Progress |
 | 2 Design system | 7 | 8 | Artwork missing |
 | 3 Server and database | 7 | 7 | Completed |
-| 4 Accounts | 0 | 8 | Pending |
-| 5 Onboarding, Home, Settings | 0 | 5 | Pending |
+| 4 Accounts | 6 | 8 | Real Google and Apple sign-in left for the end |
+| 5 Onboarding, Home, Settings | 0 | 5 | Home and Profile partly built |
 | 6 Capture | 0 | 7 | Pending |
 | 7 AI preview and save | 0 | 8 | Pending |
 | 8 Journal and progress | 0 | 6 | Pending |
@@ -27,7 +27,7 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 | 14 Magical features | 0 | 5 | Pending |
 | 15 Quality | 0 | 5 | Pending |
 | 16 Deployment | 0 | 5 | Pending |
-| **Total** | **25** | **105** | |
+| **Total** | **31** | **105** | |
 
 ## Sprint 1
 
@@ -61,6 +61,17 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 - [x] S3-05 Interfaces and fakes for outside services
 - [x] S3-06 Two-user ownership test kit
 - [x] S3-07 `/ready`, rate limit, API reference page
+
+## Sprint 4
+
+- [x] S4-01 Register and log in
+- [x] S4-02 Token refresh, reuse detection, logout
+- [ ] S4-03 Google sign-in: mock only (D-41)
+- [ ] S4-04 Apple sign-in: mock only (D-41); also needs iOS
+- [x] S4-05 Sign Up and Login screens
+- [x] S4-06 Secure token storage and route guards
+- [x] S4-07 `GET` and `PATCH /me`
+- [x] S4-08 Password reset and email verification
 
 ## Blocked in later sprints
 

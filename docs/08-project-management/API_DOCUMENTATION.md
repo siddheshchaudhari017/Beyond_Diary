@@ -1,6 +1,6 @@
 # API Documentation
 
-Updated: 31 December 2026 (Sprint 3). Only the health endpoints are implemented.
+Updated: 31 December 2026 (Sprint 4). Health, accounts and `/me` are implemented.
 
 Request and response formats are defined in [08-api-documentation.md](../02-design/08-api-documentation.md), which remains the contract. This file tracks implementation status and lists corrections. The interactive reference is at `/docs`, outside production only.
 
@@ -16,8 +16,9 @@ Request and response formats are defined in [08-api-documentation.md](../02-desi
 | Area | Endpoints | Sprint | Status |
 |---|---|---|---|
 | Health | `GET /health`, `GET /ready` | 1, 3 | Completed |
-| Auth | `POST /auth/register`, `/login`, `/google`, `/apple`, `/refresh`, `/logout` | 4 | Pending |
-| User | `GET`, `PATCH /me`; `GET`, `PATCH /me/preferences` | 4, 5 | Pending |
+| Auth | `POST /auth/register`, `/login`, `/google`, `/apple`, `/refresh`, `/logout`, `/verify-email`, `/verify-email/resend`, `/forgot-password`, `/reset-password` | 4 | Completed; Google and Apple with mock accounts only |
+| User | `GET`, `PATCH /me` | 4 | Completed |
+| User | `GET`, `PATCH /me/preferences` | 5 | Pending |
 | Media | `POST /media/sign-upload`, `/media/confirm`; `GET /media/{id}/sign-download` | 6 | Pending |
 | Capture | `POST /entries/preview`, `POST /entries` | 6, 7 | Pending |
 | Journal | `GET /entries`, `/entries/calendar`, `/entries/{id}`; `PATCH /entries/{id}`; `GET /milestones` | 8 | Pending |
@@ -36,7 +37,7 @@ Request and response formats are defined in [08-api-documentation.md](../02-desi
 
 | ID | Gap | Correction |
 |---|---|---|
-| API-G1 | Test API-06 expects an access token to fail straight after logout, but the design's JWT holds only the user ID and cannot be cancelled | Add a session ID to the token and check session and user status on each request |
+| API-G1 | Test API-06 expects an access token to fail straight after logout, but the design's JWT holds only the user ID and cannot be cancelled | Done in Sprint 4 |
 | API-G2 | Free data export has no way to check progress or download the file | Add `GET /me/export-data/{requestId}` |
 | API-G3 | Movie and podcast start a job, but the result cannot be fetched | Add `GET /magical/outputs/{id}` |
 | API-G4 | Photos can be uploaded but not attached to an entry | Add `mediaIds` on save, and `media` on entry detail |
@@ -48,8 +49,8 @@ Request and response formats are defined in [08-api-documentation.md](../02-desi
 | API-G10 | Retrying an upload or save on a weak network is only partly covered | A repeated save of the user's own used preview returns 409 with the existing entry ID |
 | API-G11 | `achievements`, `emotions`, `learnings` and `challenges` are missing from the preview response | Add them |
 
-Dependent on owner decisions: password reset and email verification (OD-10, OD-11), entry deletion (OD-24), entry date (OD-25).
+Dependent on owner decisions: entry deletion (OD-24), entry date (OD-25).
 
 ## 4. Limits
 
-Sign-in, preview, search and mentor are rate limited. Limits will be proposed with test evidence in Sprints 4 and 7, and kept in configuration.
+Sign-in, preview, search and mentor are rate limited. Limits are configuration. Development allows 10 account requests a minute from one address. Production values need test evidence (D-22).

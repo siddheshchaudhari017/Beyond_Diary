@@ -79,9 +79,12 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 | Variable | Notes |
 |---|---|
 | `JWT_ACCESS_SECRET` | Required |
-| `JWT_REFRESH_SECRET` | Required if refresh is signed; opaque tokens still need a server secret strategy |
-| `JWT_ACCESS_TTL` | TBD |
-| `JWT_REFRESH_TTL` | TBD |
+| `JWT_REFRESH_SECRET` | Not used: refresh tokens are random and stored hashed |
+| `JWT_ACCESS_TTL` | Seconds; 900 in development, production TBD |
+| `JWT_REFRESH_TTL` | Seconds; 30 days in development, production TBD |
+| `EMAIL_CODE_TTL` | Seconds; 600 in development |
+| `SOCIAL_LOGIN` | `mock` or `off`. `mock` is refused in staging and production |
+| `AUTH_RATE_LIMIT_PER_MINUTE` | 10 in development |
 | `PASSWORD_HASHER` | Argon2id (D-14a) |
 
 ### 4.4 Preview, media, search, jobs
@@ -130,7 +133,7 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 | `APPLE_TEAM_ID` | |
 | `APPLE_KEY_ID` | |
 | `APPLE_PRIVATE_KEY` | Secret |
-| `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `SMTP_FROM` | |
+| `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `SMTP_FROM` | Blank in development, which sends to the local test inbox |
 | `PUSH_PROVIDER` | TBD |
 | `PUSH_CREDENTIALS` | TBD with provider |
 | `GOOGLE_PLAY_PACKAGE` / service credentials | Store verify |
@@ -157,6 +160,8 @@ DATABASE_URL=postgres://beyond:beyond@localhost:5432/beyonddiary
 JWT_ACCESS_SECRET=change-me
 JWT_REFRESH_SECRET=change-me
 JWT_ACCESS_TTL=TBD
+EMAIL_CODE_TTL=600
+SOCIAL_LOGIN=off
 JWT_REFRESH_TTL=TBD
 PREVIEW_TTL=TBD
 SIGNED_URL_TTL=TBD

@@ -55,6 +55,29 @@ PostgreSQL 16.15 with pgvector 0.8.6 on this computer. The project's target is P
 | Crash recovery | Passed by simulating a silent worker; **not run** by killing a worker in mid-job |
 | PostgreSQL 17, Docker, GitHub checks | **Not run** |
 
+## Sprint 4 results
+
+Same computer, PostgreSQL 16.15.
+
+| Check | Result |
+|---|---|
+| Server: unit, API and database tests | 35, 14 and 42 passed |
+| Server: types, lint, formatting, package audit, table types | Passed |
+| App tests, both themes, 14 of them comparing reference images | 190 passed |
+| App analyser and formatting | Passed |
+| Real app client with the real API, worker and test inbox: sign up, email code, one refresh for parallel requests, reset, log in, mock Google | Passed once by a temporary test, before the visual redesign |
+| Emails, passwords, codes and tokens in the logs of a real run | None found |
+| Deliberate faults | 6 of 6 server faults caught. 5 of 6 app faults caught at first; a test was then added for the sixth, a second sign-in started during the first. That fault was not planted again |
+| Sign Up screen in Chrome | Checked by screenshot |
+| Start after the database was stopped | Passed: ready in 32 seconds |
+| Real Google and Apple sign-in (TC-03, TC-32) | **Not run:** mock only |
+| Android, iOS, real keyboard, secure storage on a phone | **Not run** |
+| Production mail, Neon, PostgreSQL 17, Docker, GitHub checks | **Not run** |
+
+Faults found and fixed: submitting with the keyboard showed no progress; failures inside the phone showed no message; the start script waited for ever when the database was off.
+
+During one run the computer ran out of memory and the database restarted by itself. The affected checks were repeated alone and passed.
+
 ## Product test cases
 
 None has been run on a device yet. TC-25 has an automated widget test and still needs a phone.
@@ -84,8 +107,6 @@ None has been run on a device yet. TC-25 has an automated widget test and still 
 
 | Case | Sprint |
 |---|---|
-| Parallel requests with an expired token cause one refresh | 4 |
-| Password reset and verification links work once and expire, if approved | 4 |
 | Two simultaneous saves of one preview create one entry | 7 |
 | Streak across midnight, timezone change and month end | 7 |
 | Small diary still gets search results beside a very large one | 9 |

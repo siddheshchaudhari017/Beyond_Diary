@@ -62,24 +62,24 @@ Priority: **M** = Must, **S** = Should. "Depends" lists tasks or decisions. Modu
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S4-01 | Register and log in with email | M | S3-01, OD-08 | M1 | API-01 to 03, TC-02, TC-31 pass; login error does not reveal whether an email exists |
-| [ ] | S4-02 | Token refresh, reuse detection, logout | M | S4-01 | M1 | API-04 to 06, TC-33 pass |
-| [ ] | S4-03 | Google sign-in | M | OD-12 | M1 | TC-03 passes; false tokens rejected |
-| [ ] | S4-04 | Apple sign-in | M | OD-07 | M1 | TC-32 passes on iPhone |
-| [ ] | S4-05 | Sign Up and Login screens | M | S2-03, S4-01 | M1 | Match board 2; keyboard does not cover fields |
-| [ ] | S4-06 | Secure token storage and route guards | M | S4-02 | M1 | TC-04, INT-12 pass; parallel requests cause one refresh |
-| [ ] | S4-07 | `GET` and `PATCH /me` | M | S4-02 | M2 | API-08 passes |
-| [ ] | S4-08 | Password reset and email verification | M | OD-10, OD-11 | M1 | Single-use expiring links; only if approved |
+| [x] | S4-01 | Register and log in with email | M | S3-01, OD-08 | M1 | API-01 to 03, TC-02, TC-31 pass; login error does not reveal whether an email exists |
+| [x] | S4-02 | Token refresh, reuse detection, logout | M | S4-01 | M1 | API-04 to 06, TC-33 pass |
+| [ ] | S4-03 | Google sign-in | M | OD-12 | M1 | TC-03 passes; false tokens rejected. **Mock only so far (D-41)** |
+| [ ] | S4-04 | Apple sign-in | M | OD-07 | M1 | TC-32 passes on iPhone. **Mock only so far (D-41)** |
+| [x] | S4-05 | Sign Up and Login screens | M | S2-03, S4-01 | M1 | Match board 2; keyboard does not cover fields |
+| [x] | S4-06 | Secure token storage and route guards | M | S4-02 | M1 | TC-04, INT-12 pass; parallel requests cause one refresh |
+| [x] | S4-07 | `GET` and `PATCH /me` | M | S4-02 | M2 | API-08 passes |
+| [x] | S4-08 | Password reset and email verification | M | OD-10, OD-11 | M1 | Single-use expiring codes (D-38) |
 
 ## Sprint 5: Onboarding, Home, Settings, Profile
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
 | [ ] | S5-01 | Onboarding, with AI processing notice | M | S2-05 | M1 | Shown on first install only (TC-01) |
-| [ ] | S5-02 | Home | M | S4-07, OD-20, OD-28 | M2 | Matches board; new user sees true zero values (TC-29) |
+| [ ] | S5-02 | Home | M | S4-07, OD-20, OD-28 | M2 | Matches board; new user sees true zero values (TC-29). **Partly built in Sprint 4** |
 | [ ] | S5-03 | Preferences API | M | S4-07 | M2 | Values validated and saved |
 | [ ] | S5-04 | Settings and pickers | M | S5-03, OD-13, OD-19 | M2 | Every visible row works (TC-24, TC-25) |
-| [ ] | S5-05 | Profile and Edit Profile | M | S4-07, OD-17, OD-18 | M2 | Changes remain after restart |
+| [ ] | S5-05 | Profile and Edit Profile | M | S4-07, OD-17, OD-18 | M2 | Changes remain after restart. **Profile partly built in Sprint 4** |
 
 ## Sprint 6: Capture
 

@@ -1,6 +1,6 @@
 # Open Decisions
 
-Updated: 31 December 2026 (Sprint 0)
+Updated: 31 December 2026 (Sprint 4)
 
 This file lists what the project owner must decide. It extends the decision log in [03-open-decisions.md](../00-inception/03-open-decisions.md), which stays the record of approved decisions. When an item here is approved, record it there and update the affected documents.
 
@@ -12,11 +12,13 @@ Every recommendation below is a **proposal, not an approved value**.
 |---|---|
 | OD-01, 02, 06, 07, 08 and the section 4 corrections | Recommendation accepted; see D-13, D-14a, D-29 to D-34 in the decision log |
 | OD-03 dark theme | Closed: navy on every screen (D-35) |
-| OD-04 artwork and font | **Open.** Figtree stands in for the unnamed font. Original artwork is needed before the Sprint 5 screens |
+| OD-04 artwork and font | **Partly open.** The owner asked for the board images to be used, so pictures are cut from them (D-42). Original files are still wanted, and the right to use the artwork must be confirmed before release. Figtree stands in for the unnamed font |
+| OD-10, 11, 12 account questions | Closed: D-38 and D-39 |
+| Database for shared testing and production (new) | Recommendation: Neon, using its direct connection address. Tests stay on the local database. Not set up yet; decided with hosting (D-12) |
 | OD-05 Playbook | Closed. PDF received and applied in Sprint 2 |
 | Section 2 items and section 3 values | Open. Asked in the sprint that needs them |
 | Request limit behind a proxy (new) | The limit counts per address in each server's memory. Before deployment, trust the host's proxy and share the counts if there are several servers. Sprint 16 |
-| OD-29 (new): app ID | `com.beyonddiary.app` is in use. It can never change after the first store release, so confirm it before Sprint 4 |
+| OD-29 (new): app ID | `com.beyonddiary.app` is in use. It can never change after the first store release, so confirm it before then |
 | OD-30 (new): deadline and release target | Open. No document gives a submission date or says whether both stores are required |
 
 ## 1. Raised before Sprint 1
@@ -122,7 +124,7 @@ All are configuration, not constants in code. Approve or change them.
 | Setting | Proposal | Decision |
 |---|---|---|
 | Access / refresh token life | 15 minutes / 30 days | D-15 |
-| Password policy | At least 10 characters; block common passwords | D-14 |
+| Password policy | At least 10 characters; block common passwords. Development uses 8 characters without the common-password check | D-14 |
 | Preview life / signed URL life | 24 hours / 10 minutes | D-16 |
 | Audio | m4a, up to 10 minutes, 25 MB | D-17 |
 | Photos | JPEG, PNG, WebP; 10 MB; 5 per entry | D-17 |
