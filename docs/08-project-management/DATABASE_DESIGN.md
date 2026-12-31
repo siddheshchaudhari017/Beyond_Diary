@@ -1,0 +1,71 @@
+# Database Design
+
+Updated: 31 December 2026 (Sprint 0). Nothing has been implemented.
+
+The full schema, SQL and indexes are in [07-database-schema.md](../02-design/07-database-schema.md). That document remains the contract. This file maps features to tables and lists corrections to make before the first migration.
+
+## 1. Feature to table map
+
+| Feature | Tables |
+|---|---|
+| Sign-up, login, tokens | `users`, `identities`, `sessions` |
+| Settings | `preferences` |
+| Preview before save | `preview_sessions` |
+| Journal, calendar | `entries` |
+| Structured memory | `memories` |
+| Semantic search | `memory_embeddings` (`vector(1536)`) |
+| Audio, photos, files | `media_objects` |
+| Milestones | `milestones` |
+| Biography | `biographies`, `chapters` |
+| Insights | `insights`; counts come from `entries` |
+| Streak, XP, badges | `gamification`, `badges`, `user_badges` |
+| Reminders | `reminders`, `device_tokens` |
+| Premium | `subscriptions`, `biography_exports` |
+| Privacy export | `data_export_requests` |
+| Future Letter | `future_letters` |
+| Background work | `jobs`, plus pg-boss's own tables |
+
+## 2. Rules
+
+- Every private table has `user_id`, and every private query filters by it.
+- `raw_text` never changes after insert. A database trigger will enforce this as well as the code.
+- Schema changes are numbered SQL migrations. Applied migrations are never edited.
+- One embedding model per index.
+
+## 3. Corrections proposed for the first migration
+
+| ID | Gap | Correction |
+|---|---|---|
+| DB-01 | Reused refresh tokens must revoke the "session family", but `sessions` cannot identify a family | Add `family_id` and an index on `refresh_token_hash` |
+| DB-02 | FR-AI-02 requires achievements to be extracted, but `memories` and `extract_v1` have no such field | Add `achievements jsonb`, and the matching prompt field |
+| DB-03 | Documents say the prompt version is stored on the preview; there is no column | Add `prompt_version` to `preview_sessions` and `memories` |
+| DB-04 | Two scheduler runs could send the same reminder twice | Add `local_date` and a unique key on user, date and channel |
+| DB-05 | `entries_user_bookmark_idx` is listed but missing from the SQL | Add it |
+| DB-06 | Nothing in the database prevents two entries from one preview | Make `entries.preview_id` unique |
+| DB-07 | A deleted user's email stays unique, so that person cannot register again until physical deletion | Unique email for active users only |
+| DB-08 | `users.timezone` defaults to UTC and sign-up does not send one, so streak days would be wrong in India | Accept a timezone at sign-up |
+| DB-09 | `badges` has no goal or rule, but the screens show "12 / 30" | Add rule type and goal; values wait for D-19 |
+| DB-10 | A repeated insight refresh would create duplicates | Unique key on user, period and type |
+| DB-11 | Movie and podcast results have nowhere to be stored | Add `magical_outputs` in Sprint 14 |
+
+Dependent on owner decisions: tagline (OD-18), goals (OD-16), password-reset and verification tokens (OD-10, OD-11), chapter favourite (OD-15), mood and category lists (OD-21, OD-22).
+
+## 4. Search index warning
+
+With an HNSW index, PostgreSQL can find the nearest vectors across all users first and then remove other users' rows. That never leaks data, but a user could get few or no results. One person's diary is small, so the plan is:
+
+1. Start with an exact search over the user's own rows, using the `user_id` index.
+2. Add HNSW with pgvector's iterative scan only if measurements show it is needed.
+3. Test with one small diary beside a much larger one.
+
+This needs approval because doc 07 creates the HNSW index in the first migration.
+
+## 5. Migration plan
+
+| Migration | Sprint | Content |
+|---|---|---|
+| 0001 | 3 | Extensions and the doc 07 schema with the approved corrections |
+| 0002 | 3 | `raw_text` protection trigger |
+| 0003 | 4 | Reset and verification tokens, if approved |
+| 0004 | 7 | Badge catalogue, once values are approved |
+| Later | As needed | One migration per change |

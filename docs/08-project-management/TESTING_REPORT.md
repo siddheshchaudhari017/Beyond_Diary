@@ -1,0 +1,54 @@
+# Testing Report
+
+Updated: 31 December 2026
+
+**No tests have been run, because no application code exists.**
+
+| Suite | Source | Cases | Pass | Fail | Blocked | Not run |
+|---|---|---|---|---|---|---|
+| Functional and security | [Doc 24](../06-testing/24-test-cases.md) | 43 | 0 | 0 | 0 | 43 |
+| API | [Doc 25](../06-testing/25-api-testing.md) | 37 | 0 | 0 | 0 | 37 |
+| Integration | [Doc 26](../06-testing/26-integration-testing.md) | 14 | 0 | 0 | 0 | 14 |
+| User acceptance | [Doc 28](../06-testing/28-uat.md) | 17 | 0 | 0 | 0 | 17 |
+
+## Rules
+
+- Record a result only after running the test. If it cannot run, mark it Blocked and say why.
+- Automated tests use fake AI services. Live AI quality is measured separately with synthetic diaries.
+- Every private endpoint is tested with two users.
+- Every fixed bug gets a test.
+
+## Release blockers
+
+- [ ] T2: a user cannot read another user's entry or chapter
+- [ ] T3: a user cannot reach another user's files
+- [ ] T6: Premium export cannot be bypassed
+- [ ] T10: search never returns another user's memory
+
+## Cases to add
+
+| Case | Sprint |
+|---|---|
+| Parallel requests with an expired token cause one refresh | 4 |
+| Password reset and verification links work once and expire, if approved | 4 |
+| Two simultaneous saves of one preview create one entry | 7 |
+| Streak across midnight, timezone change and month end | 7 |
+| Small diary still gets search results beside a very large one | 9 |
+| Chapter edited while generation is running is not overwritten | 10 |
+| Subscription renewal, refund and expiry | 13 |
+
+## Sprint result template
+
+```text
+Sprint / build / date:
+Environment and devices:
+Commands run:
+Passed / failed / blocked / not run:
+Defects:
+Known issues accepted by owner:
+Evidence:
+```
+
+## Known issues
+
+None recorded for the application. Design gaps are in [OPEN_DECISIONS.md](OPEN_DECISIONS.md).
