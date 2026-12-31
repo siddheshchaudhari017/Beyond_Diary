@@ -634,7 +634,7 @@ abstract class AppLocalizations {
   /// No description provided for @bookEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Your entries will grow into chapters here. The book is not built yet.'**
+  /// **'Your entries grow into chapters here. Write the first one.'**
   String get bookEmptyBody;
 
   /// No description provided for @themeLight.
@@ -712,7 +712,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderNotSentYet.
   ///
   /// In en, this message translates to:
-  /// **'Your choices are saved now. Sending reminders is not built yet.'**
+  /// **'Email reminders work now. Phone notifications are not connected yet.'**
   String get reminderNotSentYet;
 
   /// No description provided for @soundTitle.
@@ -1926,6 +1926,984 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get actionClose;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @pageCream.
+  ///
+  /// In en, this message translates to:
+  /// **'Cream'**
+  String get pageCream;
+
+  /// No description provided for @pageWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get pageWhite;
+
+  /// No description provided for @pageSepia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sepia'**
+  String get pageSepia;
+
+  /// No description provided for @pageNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get pageNight;
+
+  /// No description provided for @readerPage.
+  ///
+  /// In en, this message translates to:
+  /// **'{page} of {total}'**
+  String readerPage(int page, int total);
+
+  /// No description provided for @readerContents.
+  ///
+  /// In en, this message translates to:
+  /// **'Contents'**
+  String get readerContents;
+
+  /// No description provided for @readerText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text and page colour'**
+  String get readerText;
+
+  /// No description provided for @readerMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get readerMore;
+
+  /// No description provided for @readerPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous page'**
+  String get readerPrevious;
+
+  /// No description provided for @readerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next page'**
+  String get readerNext;
+
+  /// No description provided for @readerMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks'**
+  String get readerMarks;
+
+  /// No description provided for @readerNoMarks.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a page and tap the bookmark to find it here.'**
+  String get readerNoMarks;
+
+  /// No description provided for @readerSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get readerSize;
+
+  /// No description provided for @readerSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller text'**
+  String get readerSmaller;
+
+  /// No description provided for @readerLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get readerLarger;
+
+  /// No description provided for @readerColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Page colour'**
+  String get readerColor;
+
+  /// No description provided for @bookLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open your book'**
+  String get bookLoadError;
+
+  /// No description provided for @bookSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as PDF'**
+  String get bookSave;
+
+  /// No description provided for @bookUpdating.
+  ///
+  /// In en, this message translates to:
+  /// **'New pages are being written'**
+  String get bookUpdating;
+
+  /// No description provided for @bookCompletionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How much of the last year your diary covers.'**
+  String get bookCompletionHint;
+
+  /// No description provided for @chapterLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this chapter'**
+  String get chapterLoadError;
+
+  /// No description provided for @chapterEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit chapter'**
+  String get chapterEdit;
+
+  /// No description provided for @chapterEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your version is never changed by itself. New days get a chapter of their own.'**
+  String get chapterEditHint;
+
+  /// No description provided for @chapterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get chapterTitle;
+
+  /// No description provided for @chapterText.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get chapterText;
+
+  /// No description provided for @chapterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a title and some text first'**
+  String get chapterEmpty;
+
+  /// No description provided for @chapterSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter saved'**
+  String get chapterSaved;
+
+  /// No description provided for @chapterAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Write again'**
+  String get chapterAgain;
+
+  /// No description provided for @chapterAgainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write this chapter again?'**
+  String get chapterAgainTitle;
+
+  /// No description provided for @chapterAgainBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapter is written again from your entries. The present text is replaced.'**
+  String get chapterAgainBody;
+
+  /// No description provided for @chapterAgainEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'You changed this chapter yourself. Your version is replaced by a new one from your entries.'**
+  String get chapterAgainEdited;
+
+  /// No description provided for @chapterAgainStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'The chapter is being written again'**
+  String get chapterAgainStarted;
+
+  /// No description provided for @chapterShareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share this chapter?'**
+  String get chapterShareTitle;
+
+  /// No description provided for @chapterShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its full text goes to the app or person you choose next.'**
+  String get chapterShareBody;
+
+  /// No description provided for @searchField.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you looking for?'**
+  String get searchField;
+
+  /// No description provided for @searchGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Start search'**
+  String get searchGo;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask in your own words, for example:'**
+  String get searchHint;
+
+  /// No description provided for @searchExampleProud.
+  ///
+  /// In en, this message translates to:
+  /// **'When did I feel proud?'**
+  String get searchExampleProud;
+
+  /// No description provided for @searchExampleFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Time with my family'**
+  String get searchExampleFamily;
+
+  /// No description provided for @searchExampleLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'Something new I learned'**
+  String get searchExampleLearned;
+
+  /// No description provided for @searchError.
+  ///
+  /// In en, this message translates to:
+  /// **'The search did not work'**
+  String get searchError;
+
+  /// No description provided for @searchNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get searchNothing;
+
+  /// No description provided for @searchNothingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words, or fewer of them.'**
+  String get searchNothingBody;
+
+  /// No description provided for @searchFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry found} other{{count} entries found}}'**
+  String searchFound(int count);
+
+  /// No description provided for @searchWordsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only exact words were compared, because search by meaning is not available right now.'**
+  String get searchWordsOnly;
+
+  /// No description provided for @periodThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get periodThisWeek;
+
+  /// No description provided for @periodThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get periodThisMonth;
+
+  /// No description provided for @periodLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get periodLastMonth;
+
+  /// No description provided for @periodThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get periodThisYear;
+
+  /// No description provided for @insightsGlance.
+  ///
+  /// In en, this message translates to:
+  /// **'At a glance'**
+  String get insightsGlance;
+
+  /// No description provided for @insightsRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Days recorded'**
+  String get insightsRecorded;
+
+  /// No description provided for @insightsMostly.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly {feeling}'**
+  String insightsMostly(String feeling);
+
+  /// No description provided for @insightsProductive.
+  ///
+  /// In en, this message translates to:
+  /// **'Productive days'**
+  String get insightsProductive;
+
+  /// No description provided for @insightsLearnings.
+  ///
+  /// In en, this message translates to:
+  /// **'New learnings'**
+  String get insightsLearnings;
+
+  /// No description provided for @insightsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{entries, plural, =1{You wrote 1 entry} other{You wrote {entries} entries}} on {days, plural, =1{1 day} other{{days} days}}.'**
+  String insightsSummary(int entries, int days);
+
+  /// No description provided for @insightsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your insights'**
+  String get insightsLoadError;
+
+  /// No description provided for @insightsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show yet'**
+  String get insightsEmpty;
+
+  /// No description provided for @insightsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an entry in this period and its numbers appear here.'**
+  String get insightsEmptyBody;
+
+  /// No description provided for @dayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String dayCount(int count);
+
+  /// No description provided for @thingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing} other{{count} things}}'**
+  String thingCount(int count);
+
+  /// No description provided for @moodLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your moods'**
+  String get moodLoadError;
+
+  /// No description provided for @moodEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No moods in this month'**
+  String get moodEmpty;
+
+  /// No description provided for @moodEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The mood of every entry you save appears here.'**
+  String get moodEmptyBody;
+
+  /// No description provided for @moodBetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mood is better than last month.'**
+  String get moodBetter;
+
+  /// No description provided for @moodHarder.
+  ///
+  /// In en, this message translates to:
+  /// **'This month feels harder than the last one. Be kind to yourself.'**
+  String get moodHarder;
+
+  /// No description provided for @moodSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mood is about the same as last month.'**
+  String get moodSame;
+
+  /// No description provided for @mentorHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello! Here\'s what I noticed this week.'**
+  String get mentorHello;
+
+  /// No description provided for @mentorGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey {name}! Here\'s what I noticed this week.'**
+  String mentorGreeting(String name);
+
+  /// No description provided for @mentorQuietWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not written anything this week yet.'**
+  String get mentorQuietWeek;
+
+  /// No description provided for @mentorRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'You wrote on {done} of {total} days.'**
+  String mentorRecorded(int done, int total);
+
+  /// No description provided for @mentorLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You learned something new once.} other{You learned something new {count} times.}}'**
+  String mentorLearned(int count);
+
+  /// No description provided for @mentorAchieved.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You reached 1 goal.} other{You reached {count} goals.}}'**
+  String mentorAchieved(int count);
+
+  /// No description provided for @mentorMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Most days felt {feeling}.'**
+  String mentorMood(String feeling);
+
+  /// No description provided for @mentorHard.
+  ///
+  /// In en, this message translates to:
+  /// **'It was a hard week. Try to take more breaks.'**
+  String get mentorHard;
+
+  /// No description provided for @mentorImproveQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What could I do better next week?'**
+  String get mentorImproveQuestion;
+
+  /// No description provided for @mentorUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The mentor is not available right now. Try again later'**
+  String get mentorUnavailable;
+
+  /// No description provided for @mentorTooLittle.
+  ///
+  /// In en, this message translates to:
+  /// **'I know too little about you yet. Write a few entries first, then ask me again.'**
+  String get mentorTooLittle;
+
+  /// No description provided for @mentorSources.
+  ///
+  /// In en, this message translates to:
+  /// **'From your diary'**
+  String get mentorSources;
+
+  /// No description provided for @mentorEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry {number}'**
+  String mentorEntry(int number);
+
+  /// No description provided for @mentorAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your mentor'**
+  String get mentorAsk;
+
+  /// No description provided for @mentorSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get mentorSend;
+
+  /// No description provided for @mentorNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers come from an AI that reads your entries. It can be wrong, and it does not replace a doctor or therapist. This talk is not saved.'**
+  String get mentorNote;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your plan'**
+  String get premiumLoadError;
+
+  /// No description provided for @premiumActive.
+  ///
+  /// In en, this message translates to:
+  /// **'You have Premium'**
+  String get premiumActive;
+
+  /// No description provided for @premiumUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date}'**
+  String premiumUntil(String date);
+
+  /// No description provided for @premiumForever.
+  ///
+  /// In en, this message translates to:
+  /// **'Without an end date'**
+  String get premiumForever;
+
+  /// No description provided for @premiumOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold your life story in your hands'**
+  String get premiumOffer;
+
+  /// No description provided for @premiumPointFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save your whole book as a PDF'**
+  String get premiumPointFile;
+
+  /// No description provided for @premiumPointPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'With your photos in it'**
+  String get premiumPointPhotos;
+
+  /// No description provided for @premiumPointPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to print or give away'**
+  String get premiumPointPrint;
+
+  /// No description provided for @premiumFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing, reading your book and downloading your own data stay free.'**
+  String get premiumFree;
+
+  /// No description provided for @premiumTestBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a test purchase'**
+  String get premiumTestBuy;
+
+  /// No description provided for @premiumTestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This development version does not charge any money.'**
+  String get premiumTestNote;
+
+  /// No description provided for @premiumSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium cannot be bought yet'**
+  String get premiumSoon;
+
+  /// No description provided for @premiumSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app stores are not connected yet.'**
+  String get premiumSoonBody;
+
+  /// No description provided for @premiumOtherAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase belongs to another Beyond Diary account'**
+  String get premiumOtherAccount;
+
+  /// No description provided for @premiumNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your book needs Premium'**
+  String get premiumNeeded;
+
+  /// No description provided for @bookFileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your book as a PDF'**
+  String get bookFileTitle;
+
+  /// No description provided for @bookFileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All chapters with their photos, ready to print.'**
+  String get bookFileBody;
+
+  /// No description provided for @bookFileMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make my PDF'**
+  String get bookFileMake;
+
+  /// No description provided for @exportWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take a minute. Keep this page open.'**
+  String get exportWorking;
+
+  /// No description provided for @exportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your file is ready'**
+  String get exportReady;
+
+  /// No description provided for @exportSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or share'**
+  String get exportSave;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be made. Try again'**
+  String get exportFailed;
+
+  /// No description provided for @exportSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file could not be saved'**
+  String get exportSaveFailed;
+
+  /// No description provided for @dataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Download my data'**
+  String get dataTitle;
+
+  /// No description provided for @dataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One file with all your entries, your original words, milestones, book, photos and recordings.'**
+  String get dataBody;
+
+  /// No description provided for @dataWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone who has the file can read your diary. Keep it in a safe place.'**
+  String get dataWarning;
+
+  /// No description provided for @dataMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare my file'**
+  String get dataMake;
+
+  /// No description provided for @dataBook.
+  ///
+  /// In en, this message translates to:
+  /// **'I want my book as a PDF'**
+  String get dataBook;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes your account for good. Nobody can bring it back.'**
+  String get deleteBody;
+
+  /// No description provided for @deletePointDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'All entries, recordings, photos and letters are deleted.'**
+  String get deletePointDiary;
+
+  /// No description provided for @deletePointBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Your book, badges and streak are deleted.'**
+  String get deletePointBook;
+
+  /// No description provided for @deletePointStore.
+  ///
+  /// In en, this message translates to:
+  /// **'A paid subscription does not end by itself. Cancel it in the app store.'**
+  String get deletePointStore;
+
+  /// No description provided for @deleteUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that everything is deleted'**
+  String get deleteUnderstood;
+
+  /// No description provided for @deleteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAction;
+
+  /// No description provided for @deleteConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything?'**
+  String get deleteConfirmTitle;
+
+  /// No description provided for @deleteConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the last step. It cannot be undone.'**
+  String get deleteConfirmBody;
+
+  /// No description provided for @homeExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore your story'**
+  String get homeExplore;
+
+  /// No description provided for @timeMachineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time machine'**
+  String get timeMachineTitle;
+
+  /// No description provided for @timeMachineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what you wrote on the same day in other years.'**
+  String get timeMachineBody;
+
+  /// No description provided for @timeMachineDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get timeMachineDay;
+
+  /// No description provided for @timeMachineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on this day yet'**
+  String get timeMachineEmpty;
+
+  /// No description provided for @timeMachineEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write today, and next year this page remembers it.'**
+  String get timeMachineEmptyBody;
+
+  /// No description provided for @lettersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Future letters'**
+  String get lettersTitle;
+
+  /// No description provided for @lettersLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your letters'**
+  String get lettersLoadError;
+
+  /// No description provided for @lettersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write to your future self'**
+  String get lettersEmpty;
+
+  /// No description provided for @lettersEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the day on which the letter opens.'**
+  String get lettersEmptyBody;
+
+  /// No description provided for @letterWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a letter'**
+  String get letterWrite;
+
+  /// No description provided for @letterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter'**
+  String get letterTitle;
+
+  /// No description provided for @letterReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to open'**
+  String get letterReady;
+
+  /// No description provided for @letterOpens.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens on {date}'**
+  String letterOpens(String date);
+
+  /// No description provided for @letterWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'Written on {date}'**
+  String letterWritten(String date);
+
+  /// No description provided for @letterEarlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open it early?'**
+  String get letterEarlyTitle;
+
+  /// No description provided for @letterEarlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You wanted to read this letter on {date}.'**
+  String letterEarlyBody(String date);
+
+  /// No description provided for @letterEarlyOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get letterEarlyOpen;
+
+  /// No description provided for @letterLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this letter'**
+  String get letterLoadError;
+
+  /// No description provided for @letterDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this letter?'**
+  String get letterDeleteTitle;
+
+  /// No description provided for @letterDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody can bring it back.'**
+  String get letterDeleteBody;
+
+  /// No description provided for @letterField.
+  ///
+  /// In en, this message translates to:
+  /// **'Dear future me'**
+  String get letterField;
+
+  /// No description provided for @letterDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens on'**
+  String get letterDate;
+
+  /// No description provided for @letterSeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Seal the letter'**
+  String get letterSeal;
+
+  /// No description provided for @letterSealed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your letter is waiting for you'**
+  String get letterSealed;
+
+  /// No description provided for @letterFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day in the future'**
+  String get letterFuture;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share highlights'**
+  String get shareTitle;
+
+  /// No description provided for @shareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the moments you want to share. Only the first sentence of each is used.'**
+  String get shareBody;
+
+  /// No description provided for @shareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Share} =1{Share 1 moment} other{Share {count} moments}}'**
+  String shareAction(int count);
+
+  /// No description provided for @shareLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can share {count} at once'**
+  String shareLimit(int count);
+
+  /// No description provided for @recapLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your moments'**
+  String get recapLoadError;
+
+  /// No description provided for @recapEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your story is just starting'**
+  String get recapEmpty;
+
+  /// No description provided for @recapEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a few entries first. Your best moments then appear here.'**
+  String get recapEmptyBody;
+
+  /// No description provided for @movieTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Life movie'**
+  String get movieTitle;
+
+  /// No description provided for @moviePrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous scene'**
+  String get moviePrevious;
+
+  /// No description provided for @movieNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next scene'**
+  String get movieNext;
+
+  /// No description provided for @movieEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'To be continued'**
+  String get movieEnd;
+
+  /// No description provided for @movieEndBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day you write adds a scene.'**
+  String get movieEndBody;
+
+  /// No description provided for @movieAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch again'**
+  String get movieAgain;
+
+  /// No description provided for @podcastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My podcast'**
+  String get podcastTitle;
+
+  /// No description provided for @podcastBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone reads your moments aloud. Tap one to start there.'**
+  String get podcastBody;
+
+  /// No description provided for @podcastNoVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no voice for reading aloud'**
+  String get podcastNoVoice;
 }
 
 class _AppLocalizationsDelegate

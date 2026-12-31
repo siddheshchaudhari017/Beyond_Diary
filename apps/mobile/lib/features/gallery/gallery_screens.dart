@@ -1,19 +1,22 @@
-import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/mood.dart';
-import 'package:beyond_diary/features/book/book_views.dart';
+import 'package:beyond_diary/features/book/book.dart';
+import 'package:beyond_diary/features/book/book_pages.dart';
+import 'package:beyond_diary/features/book/reader.dart';
+import 'package:beyond_diary/features/book/reading_settings.dart';
 import 'package:beyond_diary/features/capture/capture_views.dart';
+import 'package:beyond_diary/features/insights/insights.dart';
 import 'package:beyond_diary/features/insights/insights_views.dart';
 import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/features/journal/journal_views.dart';
 import 'package:beyond_diary/features/progress/progress_views.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Board screens whose features are not built yet, filled with the board's
-/// own example content.
+/// The board's screens, filled with the board's own example content.
 enum SampleScreen {
   prompt('Daily prompt'),
   recording('Voice recording'),
@@ -45,7 +48,14 @@ class SampleScreenPage extends StatefulWidget {
 }
 
 class _SampleScreenPageState extends State<SampleScreenPage> {
-  static const _periods = ['This week', 'This month', 'This year'];
+  static final _chapter = ChapterInfo.fromJson({
+    'id': '23',
+    'number': 23,
+    'title': 'The day I cracked the interview',
+    'period': '2026-05',
+    'userEdited': false,
+    'updatedAt': '',
+  });
   static const _moods = {
     1: Mood.good,
     3: Mood.okay,
@@ -92,7 +102,7 @@ class _SampleScreenPageState extends State<SampleScreenPage> {
         'walk with my friend. Felt so relaxed and happy.',
   );
 
-  String _period = _periods[1];
+  Period _period = Period.thisMonth;
   Feeling _feeling = Feeling.happy;
   Category _category = Category.achievement;
   bool _milestone = true;
@@ -106,7 +116,7 @@ class _SampleScreenPageState extends State<SampleScreenPage> {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text('$what: sample only')));
 
-  void _setPeriod(String value) => setState(() => _period = value);
+  void _setPeriod(Period value) => setState(() => _period = value);
 
   @override
   Widget build(BuildContext context) => Material(
@@ -219,7 +229,7 @@ class _SampleScreenPageState extends State<SampleScreenPage> {
       onOpen: (item) => _tapped(item.title),
     ),
     SampleScreen.insights => InsightsView(
-      periods: _periods,
+      periods: Period.values,
       period: _period,
       onPeriod: _setPeriod,
       facts: const [
@@ -248,27 +258,33 @@ class _SampleScreenPageState extends State<SampleScreenPage> {
           percent: null,
         ),
       ],
-      insight:
-          'You were super productive this month! Keep pushing your limits.',
+      insight: (
+        text: 'You were super productive this month! Keep pushing your limits.',
+        byAi: true,
+      ),
     ),
     SampleScreen.book => BookView(
-      chapters: 56,
-      pages: 248,
-      completion: 32,
+      facts: (chapters: 56, pages: 248, completion: 32, updating: false),
       onRead: () => _tapped('Read my book'),
+      onSave: () => _tapped('Save as PDF'),
     ),
-    SampleScreen.chapter => ChapterView(
-      number: 23,
-      title: 'The day I cracked the interview',
-      date: DateTime(2026, 5, 25),
-      art: AppArt.boyCelebrating,
-      text:
-          'It was one of the most important days of my life. All my hard '
-          'work, late nights and sacrifices paid off. I walked out of that '
-          'interview room with a smile that I will never forget.',
-      bookmarked: _bookmarked,
-      onShare: () => _tapped('Share'),
-      onBookmark: () => setState(() => _bookmarked = !_bookmarked),
+    SampleScreen.chapter => ReaderView(
+      chapters: [_chapter],
+      textOf: (_) => const AsyncData((
+        content:
+            'It was one of the most important days of my life. All my hard '
+            'work, late nights and sacrifices paid off. I walked out of that '
+            'interview room with a smile that I will never forget.',
+        photos: [],
+      )),
+      settings: (size: 1, color: PageColor.cream),
+      marks: [if (_bookmarked) (chapterId: '23', offset: 0)],
+      onPlace: (_) {},
+      onMark: (_, _) => setState(() => _bookmarked = !_bookmarked),
+      onContents: () async => null,
+      onText: () => _tapped('Text and page colour'),
+      onMore: (_) => _tapped('More'),
+      onRetry: (_) {},
     ),
     SampleScreen.streak => StreakView(
       days: 12,
@@ -332,7 +348,7 @@ class _SampleScreenPageState extends State<SampleScreenPage> {
       ],
     ),
     SampleScreen.mood => MoodView(
-      periods: _periods,
+      periods: Period.values,
       period: _period,
       onPeriod: _setPeriod,
       month: DateTime(2026, 5),

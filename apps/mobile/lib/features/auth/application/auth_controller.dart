@@ -69,4 +69,17 @@ class AuthController extends Notifier<AuthState> {
     }
     state = AuthState.signedOut;
   }
+
+  /// Throws `ApiException` and changes nothing when the server refused.
+  Future<void> deleteAccount({
+    required Future<void> Function() forgetOnDevice,
+  }) async {
+    await _repository.deleteAccount();
+    try {
+      await forgetOnDevice();
+    } finally {
+      await _repository.forgetSession();
+      state = AuthState.signedOut;
+    }
+  }
 }

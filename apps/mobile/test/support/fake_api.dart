@@ -96,9 +96,91 @@ class FakeApi implements HttpClientAdapter {
     'badges': <Object?>[],
   };
 
+  /// The biography, oldest chapter first.
+  final chapters = <Map<String, Object?>>[];
+  bool writing = false;
+
+  void addChapter(
+    String id, {
+    String title = 'A new start',
+    String content = 'I began something new.',
+    String period = '2026-05',
+    bool edited = false,
+  }) => chapters.add({
+    'id': id,
+    'number': chapters.length + 1,
+    'title': title,
+    'content': content,
+    'sortOrder': chapters.length,
+    'period': period,
+    'userEdited': edited,
+    'updatedAt': 'v1',
+    'photos': <Object?>[],
+  });
+
+  FakeReply? _book(FakeRequest request) {
+    switch ((request.method, request.path)) {
+      case ('GET', 'biography'):
+        return (
+          200,
+          {
+            'chapters': chapters.length,
+            'pages': chapters.length * 2,
+            'completionPct': 12,
+            'updating': writing,
+          },
+        );
+      case ('GET', 'biography/chapters'):
+        return (200, {'items': chapters});
+      case ('POST', 'biography/regenerate'):
+        return (202, {'queued': 1});
+    }
+    const start = 'biography/chapters/';
+    if (!request.path.startsWith(start)) return null;
+    final id = request.path.substring(start.length);
+    final chapter = chapters.where((item) => item['id'] == id).firstOrNull;
+    if (chapter == null) return failure(404, 'NOT_FOUND');
+    if (request.body case final Map<String, Object?> changes) {
+      chapter
+        ..addAll(changes)
+        ..addAll({'userEdited': true, 'updatedAt': 'v2'});
+    }
+    return (200, chapter);
+  }
+
+  Map<String, Object?> insights = {
+    'days': 7,
+    'entries': 0,
+    'recordedDays': 0,
+    'productiveDays': 0,
+    'newLearnings': 0,
+    'achievements': 0,
+    'mood': null,
+    'summary': null,
+  };
+
+  Map<String, Object?> entitlement = {
+    'premium': false,
+    'expiresAt': null,
+    'store': null,
+    'productId': 'premium_export',
+    'available': true,
+    'test': true,
+  };
+
   FakeReply? _diary(FakeRequest request) {
     final body = request.body;
     switch ((request.method, request.path)) {
+      case ('GET', 'insights'):
+        return (200, insights);
+      case ('GET', 'mood'):
+        return (200, {'points': <Object?>[], 'summary': <String, Object?>{}});
+      case ('GET', 'magical/recap'):
+        return (200, {'scenes': <Object?>[]});
+      case ('GET', 'magical/time-machine') || ('GET', 'future-letters'):
+        return (200, {'items': <Object?>[]});
+      case ('GET', 'billing/entitlement'):
+        return (200, entitlement);
       case ('GET', 'entries'):
         final found = [
           for (final entry in entries)
@@ -178,7 +260,7 @@ class FakeApi implements HttpClientAdapter {
 
   /// Saves changes the way the server does.
   FakeReply _default(FakeRequest request) {
-    if (_diary(request) case final reply?) return reply;
+    if (_diary(request) ?? _book(request) case final reply?) return reply;
     final record = switch (request.path) {
       'me' => user,
       'me/preferences' => preferences,
@@ -249,6 +331,7 @@ class FakeApi implements HttpClientAdapter {
     final (status, body) = reply != null
         ? await reply(request)
         : _default(request);
+    if (body is Uint8List) return ResponseBody.fromBytes(body, status);
     return ResponseBody.fromString(
       body == null ? '' : jsonEncode(body),
       status,

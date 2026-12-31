@@ -161,7 +161,7 @@ describe('biography', () => {
 
     await addEntry(db, user.id, { date: '2026-05-04', text: 'I slept well.' });
     llm.replies.add(
-      chapterOf('I sang with Priya in Paris.'),
+      chapterOf('I sang a song with Priya. I slept well.'),
       chapterOf('I won 500 rupees at a lottery and became a pilot.'),
     );
     const jobs = await update(ai, user);

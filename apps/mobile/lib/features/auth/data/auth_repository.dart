@@ -63,6 +63,11 @@ class AuthRepository {
     }
   }
 
+  /// The server ends every session at once and erases the diary afterwards.
+  Future<void> deleteAccount() => _api.delete('me', {'confirm': true});
+
+  Future<void> forgetSession() => _store.clear();
+
   Future<void> verifyEmail(String code) =>
       _api.post('auth/verify-email', {'code': code});
 

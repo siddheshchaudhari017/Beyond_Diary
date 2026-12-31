@@ -161,6 +161,24 @@ class AppColors extends ThemeExtension<AppColors> {
   static const gold = Color(0xFFFBBB4F);
   static const onGold = Color(0xFF231A05);
 
+  /// Paper, print and accent of the pages in the book reader.
+  static const paperCream = Color(0xFFFDF8EC);
+  static const inkCream = Color(0xFF241F33);
+  static const accentCream = Color(0xFF5B3DB8);
+  static const paperWhite = Color(0xFFFFFFFF);
+  static const inkWhite = Color(0xFF1B1B22);
+  static const accentWhite = Color(0xFF3F3A8C);
+  static const paperSepia = Color(0xFFF3E4C8);
+  static const inkSepia = Color(0xFF3B2A17);
+  static const accentSepia = Color(0xFF7A3E12);
+  static const paperNight = Color(0xFF17161F);
+  static const inkNight = Color(0xFFDDD8E8);
+  static const accentNight = Color(0xFFB9A6FF);
+
+  /// Shadows of a bent page.
+  static const pageShade = Color(0xFF20160A);
+  static const pageLight = Color(0xFFFFFFFF);
+
   /// Behind onboarding. The last colour matches the edge of the picture.
   LinearGradient get nightSky => const LinearGradient(
     begin: Alignment.topCenter,

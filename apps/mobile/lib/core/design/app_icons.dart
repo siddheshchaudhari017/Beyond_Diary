@@ -78,4 +78,22 @@ abstract final class AppIcons {
   static const recording = Icons.mic_rounded;
   static const bookmark = Icons.bookmark_border_rounded;
   static const bookmarkSelected = Icons.bookmark_rounded;
+  static const contents = Icons.toc_rounded;
+  static const textSize = Icons.format_size_rounded;
+  static const smaller = Icons.text_decrease_rounded;
+  static const larger = Icons.text_increase_rounded;
+  static const more = Icons.more_vert_rounded;
+  static const again = Icons.refresh_rounded;
+  static const download = Icons.download_rounded;
+  static const mood = Icons.mood_rounded;
+  static const chart = Icons.insights_rounded;
+  static const mentor = Icons.smart_toy_outlined;
+  static const history = Icons.history_rounded;
+  static const letter = Icons.drafts_outlined;
+  static const movie = Icons.movie_outlined;
+  static const podcast = Icons.podcasts_rounded;
+  static const send = Icons.send_rounded;
+  static const premium = Icons.workspace_premium_outlined;
+  static const chosen = Icons.check_box_rounded;
+  static const notChosen = Icons.check_box_outline_blank_rounded;
 }

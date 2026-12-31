@@ -97,7 +97,7 @@ void main() {
   ) async {
     await pumpApp(tester, api: api);
     await press(tester, find.byTooltip('Daily reminder'));
-    expect(find.textContaining('not built yet'), findsOneWidget);
+    expect(find.textContaining('not connected yet'), findsOneWidget);
     expect(find.text('Email'), findsNothing);
 
     await press(tester, find.text('Remind me every day'));

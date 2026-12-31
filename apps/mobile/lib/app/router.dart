@@ -1,10 +1,9 @@
-import 'package:beyond_diary/core/design/app_art.dart';
-import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/features/auth/application/auth_controller.dart';
 import 'package:beyond_diary/features/auth/presentation/log_in_page.dart';
 import 'package:beyond_diary/features/auth/presentation/reset_password_page.dart';
 import 'package:beyond_diary/features/auth/presentation/sign_up_page.dart';
 import 'package:beyond_diary/features/auth/presentation/verify_email_page.dart';
+import 'package:beyond_diary/features/book/book_pages.dart';
 import 'package:beyond_diary/features/capture/capture.dart';
 import 'package:beyond_diary/features/capture/capture_page.dart';
 import 'package:beyond_diary/features/capture/preview_page.dart';
@@ -12,19 +11,24 @@ import 'package:beyond_diary/features/capture/voice_page.dart';
 import 'package:beyond_diary/features/capture/write_page.dart';
 import 'package:beyond_diary/features/gallery/gallery_page.dart';
 import 'package:beyond_diary/features/home/home_page.dart';
+import 'package:beyond_diary/features/insights/insights_pages.dart';
 import 'package:beyond_diary/features/journal/entry_page.dart';
 import 'package:beyond_diary/features/journal/journal_pages.dart';
+import 'package:beyond_diary/features/magical/magical_pages.dart';
+import 'package:beyond_diary/features/magical/recap_pages.dart';
 import 'package:beyond_diary/features/onboarding/onboarding_page.dart';
+import 'package:beyond_diary/features/premium/premium_page.dart';
 import 'package:beyond_diary/features/profile/edit_profile_page.dart';
 import 'package:beyond_diary/features/profile/profile_page.dart';
 import 'package:beyond_diary/features/progress/progress_pages.dart';
+import 'package:beyond_diary/features/search/search_page.dart';
+import 'package:beyond_diary/features/settings/delete_account_page.dart';
 import 'package:beyond_diary/features/settings/info_pages.dart';
 import 'package:beyond_diary/features/settings/reminder_page.dart';
 import 'package:beyond_diary/features/settings/settings_page.dart';
 import 'package:beyond_diary/features/shell/app_shell.dart';
-import 'package:beyond_diary/features/shell/section_pending_page.dart';
-import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -46,6 +50,23 @@ abstract final class AppRoutes {
   static const streak = '/streak';
   static const achievements = '/achievements';
 
+  static const search = '/search';
+  static const reader = '/read';
+  static String chapterEdit(String id) => '/chapter/$id/edit';
+  static const insights = '/insights';
+  static const mood = '/mood';
+  static const mentor = '/mentor';
+  static const premium = '/premium';
+  static const exportData = '/settings/export';
+  static const deleteAccount = '/settings/delete-account';
+  static const timeMachine = '/time-machine';
+  static const letters = '/letters';
+  static const letterNew = '/letters/new';
+  static String letter(String id) => '/letters/$id';
+  static const movie = '/movie';
+  static const podcast = '/podcast';
+  static const shareHighlights = '/share';
+
   static const signUp = '/sign-up';
   static const logIn = '/log-in';
   static const resetPassword = '/reset-password';
@@ -66,6 +87,10 @@ abstract final class AppRoutes {
   /// Development builds only.
   static const gallery = '/gallery';
 }
+
+/// Goes back, or to [home] when the page was opened by its address.
+void leave(BuildContext context, String home) =>
+    context.canPop() ? context.pop() : context.go(home);
 
 final routerProvider = Provider<GoRouter>((ref) {
   final auth = ValueNotifier(ref.read(authControllerProvider));
@@ -114,14 +139,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.book,
-                builder: (context, _) => SectionPendingPage(
-                  title: AppLocalizations.of(context).navBook,
-                  art: context.colors.nightAccents
-                      ? AppArt.bookCoverDark
-                      : AppArt.bookCover,
-                  heading: AppLocalizations.of(context).bookEmptyTitle,
-                  body: AppLocalizations.of(context).bookEmptyBody,
-                ),
+                builder: (_, _) => const BookPage(),
               ),
             ],
           ),
@@ -180,6 +198,46 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.achievements,
         builder: (_, _) => const AchievementsPage(),
+      ),
+      GoRoute(path: AppRoutes.search, builder: (_, _) => const SearchPage()),
+      GoRoute(path: AppRoutes.reader, builder: (_, _) => const ReaderPage()),
+      GoRoute(
+        path: AppRoutes.insights,
+        builder: (_, _) => const InsightsPage(),
+      ),
+      GoRoute(path: AppRoutes.mood, builder: (_, _) => const MoodPage()),
+      GoRoute(path: AppRoutes.mentor, builder: (_, _) => const MentorPage()),
+      GoRoute(path: AppRoutes.premium, builder: (_, _) => const PremiumPage()),
+      GoRoute(
+        path: AppRoutes.exportData,
+        builder: (_, _) => const ExportDataPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.deleteAccount,
+        builder: (_, _) => const DeleteAccountPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.timeMachine,
+        builder: (_, _) => const TimeMachinePage(),
+      ),
+      GoRoute(path: AppRoutes.letters, builder: (_, _) => const LettersPage()),
+      GoRoute(
+        path: AppRoutes.letterNew,
+        builder: (_, _) => const WriteLetterPage(),
+      ),
+      GoRoute(path: AppRoutes.movie, builder: (_, _) => const MoviePage()),
+      GoRoute(path: AppRoutes.podcast, builder: (_, _) => const PodcastPage()),
+      GoRoute(
+        path: AppRoutes.shareHighlights,
+        builder: (_, _) => const ShareHighlightsPage(),
+      ),
+      GoRoute(
+        path: '/letters/:id',
+        builder: (_, state) => LetterPage(state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/chapter/:id/edit',
+        builder: (_, state) => EditChapterPage(state.pathParameters['id']!),
       ),
       GoRoute(
         path: AppRoutes.welcome,

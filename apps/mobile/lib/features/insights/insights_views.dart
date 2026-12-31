@@ -9,26 +9,40 @@ import 'package:beyond_diary/core/design/components/app_select.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/core/design/components/mood.dart';
 import 'package:beyond_diary/core/design/components/night_scope.dart';
+import 'package:beyond_diary/features/insights/insights.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Board screen 10. Drawn only; connected in Sprint 12.
+/// What the numbers say in words, and whether the AI wrote it.
+typedef InsightNote = ({String text, bool byAi});
+typedef InsightFact = ({
+  IconData icon,
+  String name,
+  String value,
+  int? percent,
+});
+
+/// Board screen 10.
 class InsightsView extends StatelessWidget {
   const InsightsView({
     required this.periods,
     required this.period,
     required this.onPeriod,
-    required this.facts,
-    required this.insight,
+    this.facts,
+    this.insight,
+    this.status,
     super.key,
   });
 
-  final List<String> periods;
-  final String period;
-  final ValueChanged<String> onPeriod;
-  final List<({IconData icon, String name, String value, int? percent})> facts;
-  final String insight;
+  final List<Period> periods;
+  final Period period;
+  final ValueChanged<Period> onPeriod;
+
+  /// Null while the numbers load, with [status] in their place.
+  final List<InsightFact>? facts;
+  final InsightNote? insight;
+  final Widget? status;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +52,7 @@ class InsightsView extends StatelessWidget {
       children: [
         _PeriodSelect(periods, period, onPeriod),
         const SizedBox(height: AppSpacing.md),
-        for (final fact in facts)
+        for (final fact in facts ?? const <InsightFact>[])
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
             child: IconCard(
@@ -50,18 +64,20 @@ class InsightsView extends StatelessWidget {
                   : AppProgressRing(percent: fact.percent!),
             ),
           ),
-        _Note(
-          title: l10n.insightsAi,
-          text: insight,
-          art: AppArt.robot,
-          color: context.colors.levelSurface,
-        ),
+        if (insight case final note?)
+          _Note(
+            title: note.byAi ? l10n.insightsAi : l10n.insightsGlance,
+            text: note.text,
+            art: AppArt.robot,
+            color: context.colors.levelSurface,
+          ),
+        ?status,
       ],
     );
   }
 }
 
-/// Board screen 15. Drawn only; connected in Sprint 12.
+/// Board screen 15.
 class MoodView extends StatelessWidget {
   const MoodView({
     required this.periods,
@@ -69,18 +85,22 @@ class MoodView extends StatelessWidget {
     required this.onPeriod,
     required this.month,
     required this.moods,
-    required this.note,
+    this.note,
+    this.status,
     super.key,
   });
 
-  final List<String> periods;
-  final String period;
-  final ValueChanged<String> onPeriod;
+  final List<Period> periods;
+  final Period period;
+  final ValueChanged<Period> onPeriod;
   final DateTime month;
 
   /// By day of the month. Days without an entry are missing.
   final Map<int, Mood> moods;
-  final String note;
+  final String? note;
+
+  /// Shown instead of the chart while loading, or when that failed.
+  final Widget? status;
 
   @override
   Widget build(BuildContext context) {
@@ -90,35 +110,41 @@ class MoodView extends StatelessWidget {
       children: [
         _PeriodSelect(periods, period, onPeriod),
         const SizedBox(height: AppSpacing.lg),
-        MoodChart(month: month, moods: moods),
-        AppSection(
-          title: l10n.moodSummary,
-          children: [
-            Row(
-              children: [
-                for (final mood in Mood.values)
-                  Expanded(
-                    child: Column(
-                      children: [
-                        MoodIcon(mood, size: 32),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          '${moods.values.where((m) => m == mood).length}',
-                          style: context.text.titleMedium,
-                        ),
-                      ],
+        if (status case final status?)
+          status
+        else ...[
+          MoodChart(month: month, moods: moods),
+          AppSection(
+            title: l10n.moodSummary,
+            children: [
+              Row(
+                children: [
+                  for (final mood in Mood.values)
+                    Expanded(
+                      child: Column(
+                        children: [
+                          MoodIcon(mood, size: 32),
+                          const SizedBox(height: AppSpacing.xs),
+                          Text(
+                            '${moods.values.where((m) => m == mood).length}',
+                            style: context.text.titleMedium,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-              ],
+                ],
+              ),
+            ],
+          ),
+          if (note case final note?) ...[
+            const SizedBox(height: AppSpacing.xl),
+            _Note(
+              text: note,
+              art: AppArt.boyPortrait,
+              color: context.colors.successSurface,
             ),
           ],
-        ),
-        const SizedBox(height: AppSpacing.xl),
-        _Note(
-          text: note,
-          art: AppArt.boyPortrait,
-          color: context.colors.successSurface,
-        ),
+        ],
       ],
     );
   }
@@ -295,18 +321,24 @@ class _MoodPainter extends CustomPainter {
       old.surface != surface;
 }
 
-/// Board screen 16. Drawn only; connected in Sprint 12.
+/// Board screen 16.
 class MentorView extends StatelessWidget {
   const MentorView({
     required this.greeting,
     required this.observations,
     required this.onImprove,
+    this.conversation = const [],
     super.key,
   });
 
   final String greeting;
   final List<String> observations;
-  final VoidCallback onImprove;
+
+  /// Null hides the button, once the conversation has started.
+  final VoidCallback? onImprove;
+
+  /// What was asked and answered, and the field to ask more.
+  final List<Widget> conversation;
 
   @override
   Widget build(BuildContext context) =>
@@ -317,13 +349,15 @@ class MentorView extends StatelessWidget {
     final c = context.colors;
     return AppPage(
       title: l10n.mentorTitle,
-      action: AppButton(
-        label: l10n.mentorImprove,
-        onPressed: () {
-          onImprove();
-          return null;
-        },
-      ),
+      action: onImprove == null
+          ? null
+          : AppButton(
+              label: l10n.mentorImprove,
+              onPressed: () {
+                onImprove!();
+                return null;
+              },
+            ),
       children: [
         const AppArtwork(AppArt.robot, height: 170),
         const SizedBox(height: AppSpacing.md),
@@ -344,6 +378,7 @@ class MentorView extends StatelessWidget {
               ],
             ),
           ),
+        ...conversation,
       ],
     );
   }
@@ -352,14 +387,17 @@ class MentorView extends StatelessWidget {
 class _PeriodSelect extends StatelessWidget {
   const _PeriodSelect(this.periods, this.period, this.onPeriod);
 
-  final List<String> periods;
-  final String period;
-  final ValueChanged<String> onPeriod;
+  final List<Period> periods;
+  final Period period;
+  final ValueChanged<Period> onPeriod;
 
   @override
   Widget build(BuildContext context) => AppSelect(
     label: AppLocalizations.of(context).periodLabel,
-    options: {for (final name in periods) name: name},
+    options: {
+      for (final period in periods)
+        period: period.label(AppLocalizations.of(context)),
+    },
     selected: period,
     onSelected: onPeriod,
   );

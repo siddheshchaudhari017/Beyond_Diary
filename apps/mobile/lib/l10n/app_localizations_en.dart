@@ -310,7 +310,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookEmptyBody =>
-      'Your entries will grow into chapters here. The book is not built yet.';
+      'Your entries grow into chapters here. Write the first one.';
 
   @override
   String get themeLight => 'Light';
@@ -358,7 +358,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderNotSentYet =>
-      'Your choices are saved now. Sending reminders is not built yet.';
+      'Email reminders work now. Phone notifications are not connected yet.';
 
   @override
   String get soundTitle => 'Reminder sound';
@@ -1017,4 +1017,603 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionClose => 'Close';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get pageCream => 'Cream';
+
+  @override
+  String get pageWhite => 'White';
+
+  @override
+  String get pageSepia => 'Sepia';
+
+  @override
+  String get pageNight => 'Night';
+
+  @override
+  String readerPage(int page, int total) {
+    return '$page of $total';
+  }
+
+  @override
+  String get readerContents => 'Contents';
+
+  @override
+  String get readerText => 'Text and page colour';
+
+  @override
+  String get readerMore => 'More';
+
+  @override
+  String get readerPrevious => 'Previous page';
+
+  @override
+  String get readerNext => 'Next page';
+
+  @override
+  String get readerMarks => 'Bookmarks';
+
+  @override
+  String get readerNoMarks =>
+      'Open a page and tap the bookmark to find it here.';
+
+  @override
+  String get readerSize => 'Text size';
+
+  @override
+  String get readerSmaller => 'Smaller text';
+
+  @override
+  String get readerLarger => 'Larger text';
+
+  @override
+  String get readerColor => 'Page colour';
+
+  @override
+  String get bookLoadError => 'Could not open your book';
+
+  @override
+  String get bookSave => 'Save as PDF';
+
+  @override
+  String get bookUpdating => 'New pages are being written';
+
+  @override
+  String get bookCompletionHint =>
+      'How much of the last year your diary covers.';
+
+  @override
+  String get chapterLoadError => 'Could not open this chapter';
+
+  @override
+  String get chapterEdit => 'Edit chapter';
+
+  @override
+  String get chapterEditHint =>
+      'Your version is never changed by itself. New days get a chapter of their own.';
+
+  @override
+  String get chapterTitle => 'Title';
+
+  @override
+  String get chapterText => 'Text';
+
+  @override
+  String get chapterEmpty => 'Write a title and some text first';
+
+  @override
+  String get chapterSaved => 'Chapter saved';
+
+  @override
+  String get chapterAgain => 'Write again';
+
+  @override
+  String get chapterAgainTitle => 'Write this chapter again?';
+
+  @override
+  String get chapterAgainBody =>
+      'The chapter is written again from your entries. The present text is replaced.';
+
+  @override
+  String get chapterAgainEdited =>
+      'You changed this chapter yourself. Your version is replaced by a new one from your entries.';
+
+  @override
+  String get chapterAgainStarted => 'The chapter is being written again';
+
+  @override
+  String get chapterShareTitle => 'Share this chapter?';
+
+  @override
+  String get chapterShareBody =>
+      'Its full text goes to the app or person you choose next.';
+
+  @override
+  String get searchField => 'What are you looking for?';
+
+  @override
+  String get searchGo => 'Start search';
+
+  @override
+  String get searchHint => 'Ask in your own words, for example:';
+
+  @override
+  String get searchExampleProud => 'When did I feel proud?';
+
+  @override
+  String get searchExampleFamily => 'Time with my family';
+
+  @override
+  String get searchExampleLearned => 'Something new I learned';
+
+  @override
+  String get searchError => 'The search did not work';
+
+  @override
+  String get searchNothing => 'Nothing found';
+
+  @override
+  String get searchNothingBody => 'Try other words, or fewer of them.';
+
+  @override
+  String searchFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries found',
+      one: '1 entry found',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get searchWordsOnly =>
+      'Only exact words were compared, because search by meaning is not available right now.';
+
+  @override
+  String get periodThisWeek => 'This week';
+
+  @override
+  String get periodThisMonth => 'This month';
+
+  @override
+  String get periodLastMonth => 'Last month';
+
+  @override
+  String get periodThisYear => 'This year';
+
+  @override
+  String get insightsGlance => 'At a glance';
+
+  @override
+  String get insightsRecorded => 'Days recorded';
+
+  @override
+  String insightsMostly(String feeling) {
+    return 'Mostly $feeling';
+  }
+
+  @override
+  String get insightsProductive => 'Productive days';
+
+  @override
+  String get insightsLearnings => 'New learnings';
+
+  @override
+  String insightsSummary(int entries, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other: 'You wrote $entries entries',
+      one: 'You wrote 1 entry',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0 on $_temp1.';
+  }
+
+  @override
+  String get insightsLoadError => 'Could not load your insights';
+
+  @override
+  String get insightsEmpty => 'Nothing to show yet';
+
+  @override
+  String get insightsEmptyBody =>
+      'Write an entry in this period and its numbers appear here.';
+
+  @override
+  String dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String thingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things',
+      one: '1 thing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moodLoadError => 'Could not load your moods';
+
+  @override
+  String get moodEmpty => 'No moods in this month';
+
+  @override
+  String get moodEmptyBody => 'The mood of every entry you save appears here.';
+
+  @override
+  String get moodBetter => 'Your mood is better than last month.';
+
+  @override
+  String get moodHarder =>
+      'This month feels harder than the last one. Be kind to yourself.';
+
+  @override
+  String get moodSame => 'Your mood is about the same as last month.';
+
+  @override
+  String get mentorHello => 'Hello! Here\'s what I noticed this week.';
+
+  @override
+  String mentorGreeting(String name) {
+    return 'Hey $name! Here\'s what I noticed this week.';
+  }
+
+  @override
+  String get mentorQuietWeek => 'You have not written anything this week yet.';
+
+  @override
+  String mentorRecorded(int done, int total) {
+    return 'You wrote on $done of $total days.';
+  }
+
+  @override
+  String mentorLearned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You learned something new $count times.',
+      one: 'You learned something new once.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mentorAchieved(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You reached $count goals.',
+      one: 'You reached 1 goal.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mentorMood(String feeling) {
+    return 'Most days felt $feeling.';
+  }
+
+  @override
+  String get mentorHard => 'It was a hard week. Try to take more breaks.';
+
+  @override
+  String get mentorImproveQuestion => 'What could I do better next week?';
+
+  @override
+  String get mentorUnavailable =>
+      'The mentor is not available right now. Try again later';
+
+  @override
+  String get mentorTooLittle =>
+      'I know too little about you yet. Write a few entries first, then ask me again.';
+
+  @override
+  String get mentorSources => 'From your diary';
+
+  @override
+  String mentorEntry(int number) {
+    return 'Entry $number';
+  }
+
+  @override
+  String get mentorAsk => 'Ask your mentor';
+
+  @override
+  String get mentorSend => 'Send';
+
+  @override
+  String get mentorNote =>
+      'Answers come from an AI that reads your entries. It can be wrong, and it does not replace a doctor or therapist. This talk is not saved.';
+
+  @override
+  String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumLoadError => 'Could not load your plan';
+
+  @override
+  String get premiumActive => 'You have Premium';
+
+  @override
+  String premiumUntil(String date) {
+    return 'Until $date';
+  }
+
+  @override
+  String get premiumForever => 'Without an end date';
+
+  @override
+  String get premiumOffer => 'Hold your life story in your hands';
+
+  @override
+  String get premiumPointFile => 'Save your whole book as a PDF';
+
+  @override
+  String get premiumPointPhotos => 'With your photos in it';
+
+  @override
+  String get premiumPointPrint => 'Ready to print or give away';
+
+  @override
+  String get premiumFree =>
+      'Writing, reading your book and downloading your own data stay free.';
+
+  @override
+  String get premiumTestBuy => 'Try a test purchase';
+
+  @override
+  String get premiumTestNote =>
+      'This development version does not charge any money.';
+
+  @override
+  String get premiumSoon => 'Premium cannot be bought yet';
+
+  @override
+  String get premiumSoonBody => 'The app stores are not connected yet.';
+
+  @override
+  String get premiumOtherAccount =>
+      'This purchase belongs to another Beyond Diary account';
+
+  @override
+  String get premiumNeeded => 'Saving your book needs Premium';
+
+  @override
+  String get bookFileTitle => 'Your book as a PDF';
+
+  @override
+  String get bookFileBody => 'All chapters with their photos, ready to print.';
+
+  @override
+  String get bookFileMake => 'Make my PDF';
+
+  @override
+  String get exportWorking => 'This can take a minute. Keep this page open.';
+
+  @override
+  String get exportReady => 'Your file is ready';
+
+  @override
+  String get exportSave => 'Save or share';
+
+  @override
+  String get exportFailed => 'The file could not be made. Try again';
+
+  @override
+  String get exportSaveFailed => 'The file could not be saved';
+
+  @override
+  String get dataTitle => 'Download my data';
+
+  @override
+  String get dataBody =>
+      'One file with all your entries, your original words, milestones, book, photos and recordings.';
+
+  @override
+  String get dataWarning =>
+      'Anyone who has the file can read your diary. Keep it in a safe place.';
+
+  @override
+  String get dataMake => 'Prepare my file';
+
+  @override
+  String get dataBook => 'I want my book as a PDF';
+
+  @override
+  String get deleteTitle => 'Delete account';
+
+  @override
+  String get deleteBody =>
+      'This deletes your account for good. Nobody can bring it back.';
+
+  @override
+  String get deletePointDiary =>
+      'All entries, recordings, photos and letters are deleted.';
+
+  @override
+  String get deletePointBook => 'Your book, badges and streak are deleted.';
+
+  @override
+  String get deletePointStore =>
+      'A paid subscription does not end by itself. Cancel it in the app store.';
+
+  @override
+  String get deleteUnderstood => 'I understand that everything is deleted';
+
+  @override
+  String get deleteAction => 'Delete my account';
+
+  @override
+  String get deleteConfirmTitle => 'Delete everything?';
+
+  @override
+  String get deleteConfirmBody => 'This is the last step. It cannot be undone.';
+
+  @override
+  String get homeExplore => 'Explore your story';
+
+  @override
+  String get timeMachineTitle => 'Time machine';
+
+  @override
+  String get timeMachineBody =>
+      'See what you wrote on the same day in other years.';
+
+  @override
+  String get timeMachineDay => 'Day';
+
+  @override
+  String get timeMachineEmpty => 'Nothing on this day yet';
+
+  @override
+  String get timeMachineEmptyBody =>
+      'Write today, and next year this page remembers it.';
+
+  @override
+  String get lettersTitle => 'Future letters';
+
+  @override
+  String get lettersLoadError => 'Could not load your letters';
+
+  @override
+  String get lettersEmpty => 'Write to your future self';
+
+  @override
+  String get lettersEmptyBody => 'Choose the day on which the letter opens.';
+
+  @override
+  String get letterWrite => 'Write a letter';
+
+  @override
+  String get letterTitle => 'Letter';
+
+  @override
+  String get letterReady => 'Ready to open';
+
+  @override
+  String letterOpens(String date) {
+    return 'Opens on $date';
+  }
+
+  @override
+  String letterWritten(String date) {
+    return 'Written on $date';
+  }
+
+  @override
+  String get letterEarlyTitle => 'Open it early?';
+
+  @override
+  String letterEarlyBody(String date) {
+    return 'You wanted to read this letter on $date.';
+  }
+
+  @override
+  String get letterEarlyOpen => 'Open now';
+
+  @override
+  String get letterLoadError => 'Could not open this letter';
+
+  @override
+  String get letterDeleteTitle => 'Delete this letter?';
+
+  @override
+  String get letterDeleteBody => 'Nobody can bring it back.';
+
+  @override
+  String get letterField => 'Dear future me';
+
+  @override
+  String get letterDate => 'Opens on';
+
+  @override
+  String get letterSeal => 'Seal the letter';
+
+  @override
+  String get letterSealed => 'Your letter is waiting for you';
+
+  @override
+  String get letterFuture => 'Choose a day in the future';
+
+  @override
+  String get shareTitle => 'Share highlights';
+
+  @override
+  String get shareBody =>
+      'Choose the moments you want to share. Only the first sentence of each is used.';
+
+  @override
+  String shareAction(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Share $count moments',
+      one: 'Share 1 moment',
+      zero: 'Share',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String shareLimit(int count) {
+    return 'You can share $count at once';
+  }
+
+  @override
+  String get recapLoadError => 'Could not load your moments';
+
+  @override
+  String get recapEmpty => 'Your story is just starting';
+
+  @override
+  String get recapEmptyBody =>
+      'Save a few entries first. Your best moments then appear here.';
+
+  @override
+  String get movieTitle => 'Life movie';
+
+  @override
+  String get moviePrevious => 'Previous scene';
+
+  @override
+  String get movieNext => 'Next scene';
+
+  @override
+  String get movieEnd => 'To be continued';
+
+  @override
+  String get movieEndBody => 'Every day you write adds a scene.';
+
+  @override
+  String get movieAgain => 'Watch again';
+
+  @override
+  String get podcastTitle => 'My podcast';
+
+  @override
+  String get podcastBody =>
+      'Your phone reads your moments aloud. Tap one to start there.';
+
+  @override
+  String get podcastNoVoice => 'This device has no voice for reading aloud';
 }

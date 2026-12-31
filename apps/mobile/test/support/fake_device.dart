@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:beyond_diary/core/device/device_files.dart';
+import 'package:beyond_diary/core/device/speaker.dart';
 import 'package:beyond_diary/core/device/voice_recorder.dart';
 
 /// A real 1 x 1 pixel PNG.
@@ -32,6 +33,40 @@ class FakeDevice extends DeviceFiles {
 
   @override
   Future<Uint8List?> pickPhoto({required bool camera}) async => photo;
+
+  final shared = <String>[];
+  final saved = <({String name, String type, Uint8List bytes})>[];
+  final speaker = FakeSpeaker();
+
+  @override
+  Future<void> shareText(String text) async => shared.add(text);
+
+  @override
+  Future<void> saveFile(Uint8List bytes, String name, String type) async =>
+      saved.add((name: name, type: type, bytes: bytes));
+}
+
+/// Says a line when the test calls [finish].
+class FakeSpeaker implements Speaker {
+  final said = <String>[];
+  bool works = true;
+  Completer<bool>? _saying;
+
+  void finish({bool done = true}) {
+    final saying = _saying;
+    _saying = null;
+    saying?.complete(done);
+  }
+
+  @override
+  Future<bool> say(String text, String language) async {
+    said.add(text);
+    if (!works) return false;
+    return (_saying = Completer<bool>()).future;
+  }
+
+  @override
+  Future<void> stop() async => finish(done: false);
 }
 
 class FakeRecorder implements VoiceRecorder {

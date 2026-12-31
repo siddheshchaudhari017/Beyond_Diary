@@ -4,7 +4,9 @@ import 'package:beyond_diary/core/device/files_web.dart'
     if (dart.library.io) 'package:beyond_diary/core/device/files_io.dart'
     as platform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/widgets.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// Where the next recording is written. Browsers keep it in memory instead.
 Future<String> newVoicePath() => platform.newVoicePath();
@@ -30,6 +32,26 @@ class DeviceFiles {
       requestFullMetadata: false,
     );
     return photo?.readAsBytes();
+  }
+
+  /// Opens the phone's share sheet. The user chooses who receives it.
+  Future<void> shareText(String text) => SharePlus.instance.share(
+    ShareParams(text: text, sharePositionOrigin: _middle),
+  );
+
+  /// Saves a file with the share sheet, or as a download in a browser.
+  Future<void> saveFile(Uint8List bytes, String name, String type) =>
+      platform.saveFile(bytes, name, type, _middle);
+
+  /// The iPad draws its share sheet beside this place.
+  Rect get _middle {
+    final view = WidgetsBinding.instance.platformDispatcher.views.first;
+    final size = view.physicalSize / view.devicePixelRatio;
+    return Rect.fromCenter(
+      center: size.center(Offset.zero),
+      width: 1,
+      height: 1,
+    );
   }
 }
 

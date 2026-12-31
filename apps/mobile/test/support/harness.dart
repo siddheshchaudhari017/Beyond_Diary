@@ -4,6 +4,7 @@ import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_theme.dart';
 import 'package:beyond_diary/core/design/theme_controller.dart';
 import 'package:beyond_diary/core/device/device_files.dart';
+import 'package:beyond_diary/core/device/speaker.dart';
 import 'package:beyond_diary/core/device/voice_recorder.dart';
 import 'package:beyond_diary/core/network/api_client.dart';
 import 'package:beyond_diary/core/storage/token_store.dart';
@@ -73,6 +74,7 @@ Future<void> pumpApp(
         tokenStoreProvider.overrideWithValue(tokens),
         voiceRecorderProvider.overrideWithValue(() => phone.newRecorder()),
         deviceFilesProvider.overrideWithValue(phone),
+        speakerProvider.overrideWithValue(phone.speaker),
         httpAdapterProvider.overrideWithValue(api ?? FakeApi()),
         timezoneProvider.overrideWithValue(() async => 'Asia/Kolkata'),
       ],

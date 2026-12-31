@@ -6,14 +6,14 @@ import 'package:beyond_diary/core/design/components/app_button.dart';
 import 'package:beyond_diary/core/design/components/app_images.dart';
 import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_progress.dart';
+import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/features/profile/profile_view.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Board screen 3. The bell opens the reminder settings (D-44). Search joins
-/// it when it works, in Sprint 9.
+/// Board screen 3. The bell opens the reminder settings (D-44).
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -38,6 +38,11 @@ class _Dashboard extends StatelessWidget {
           children: [
             AppAvatar(name: profile.name, image: profile.photo),
             const Spacer(),
+            AppIconButton(
+              icon: AppIcons.search,
+              label: l10n.actionSearch,
+              onPressed: () => context.push(AppRoutes.search),
+            ),
             AppIconButton(
               icon: AppIcons.notifications,
               label: l10n.reminderTitle,
@@ -107,7 +112,60 @@ class _Dashboard extends StatelessWidget {
             ),
           ],
         ),
+        AppSection(title: l10n.homeExplore, children: const [_Explore()]),
       ],
+    );
+  }
+}
+
+/// The way to everything that grows out of the diary.
+class _Explore extends StatelessWidget {
+  const _Explore();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final items = [
+      (AppIcons.chart, l10n.insightsTitle, AppRoutes.insights),
+      (AppIcons.mood, l10n.moodTitle, AppRoutes.mood),
+      (AppIcons.mentor, l10n.mentorTitle, AppRoutes.mentor),
+      (AppIcons.history, l10n.timeMachineTitle, AppRoutes.timeMachine),
+      (AppIcons.letter, l10n.lettersTitle, AppRoutes.letters),
+      (AppIcons.movie, l10n.movieTitle, AppRoutes.movie),
+      (AppIcons.podcast, l10n.podcastTitle, AppRoutes.podcast),
+      (AppIcons.share, l10n.shareTitle, AppRoutes.shareHighlights),
+    ];
+    return LayoutBuilder(
+      builder: (context, space) {
+        final large = MediaQuery.textScalerOf(context).scale(1) >= 1.5;
+        final columns = large ? 1 : (space.maxWidth >= 480 ? 4 : 2);
+        final width =
+            (space.maxWidth - (columns - 1) * AppSpacing.md) / columns;
+        return Wrap(
+          spacing: AppSpacing.md,
+          runSpacing: AppSpacing.md,
+          children: [
+            for (final (icon, label, path) in items)
+              SizedBox(
+                width: width,
+                child: AppCard(
+                  onTap: () => context.push(path),
+                  child: Column(
+                    children: [
+                      Icon(icon, size: 32, color: context.colors.brandText),
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: context.text.titleSmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

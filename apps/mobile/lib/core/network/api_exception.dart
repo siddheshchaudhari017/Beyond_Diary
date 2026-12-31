@@ -12,6 +12,8 @@ class ApiException implements Exception {
   static const rateLimited = 'RATE_LIMITED';
   static const notFound = 'NOT_FOUND';
   static const aiUnavailable = 'AI_UNAVAILABLE';
+  static const premiumRequired = 'PREMIUM_REQUIRED';
+  static const unavailable = 'SERVICE_UNAVAILABLE';
   static const unknown = 'INTERNAL_ERROR';
 
   final String code;

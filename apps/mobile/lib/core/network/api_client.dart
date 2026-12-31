@@ -46,7 +46,11 @@ class ApiClient {
   Future<Map<String, dynamic>> patch(String path, Object body) =>
       _private('PATCH', path, body);
 
-  Future<void> delete(String path) => _private('DELETE', path);
+  Future<Map<String, dynamic>> put(String path, Object body) =>
+      _private('PUT', path, body);
+
+  Future<void> delete(String path, [Object? body]) =>
+      _private('DELETE', path, body);
 
   /// For answers that take a while, such as speech and AI text.
   Future<Map<String, dynamic>> postSlow(String path, Object body) =>
@@ -65,6 +69,22 @@ class ApiClient {
           receiveTimeout: const Duration(minutes: 1),
         ),
       );
+    } on DioException catch (error) {
+      throw _describe(error);
+    }
+  }
+
+  /// Fetches a file with a link the server signed.
+  Future<Uint8List> download(String url) async {
+    try {
+      final response = await _dio.get<List<int>>(
+        url,
+        options: Options(
+          responseType: ResponseType.bytes,
+          receiveTimeout: const Duration(minutes: 5),
+        ),
+      );
+      return Uint8List.fromList(response.data!);
     } on DioException catch (error) {
       throw _describe(error);
     }

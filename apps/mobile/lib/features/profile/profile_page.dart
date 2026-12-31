@@ -13,8 +13,7 @@ import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Board screen 18. Subscription and Invite friends arrive with the features
-/// they open.
+/// Board screen 18. Invite friends is not part of the documents.
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
@@ -105,6 +104,7 @@ class _Details extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.xl),
         AppCard(
+          onTap: () => context.push(AppRoutes.premium),
           child: Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,

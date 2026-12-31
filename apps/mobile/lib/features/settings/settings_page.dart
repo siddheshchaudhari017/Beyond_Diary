@@ -71,8 +71,8 @@ class PreferencesView extends ConsumerWidget {
   }
 }
 
-/// Board screen 17. Export data arrives with Sprint 13. Backup and sync has no
-/// row, because everything is already stored on the server (D-44).
+/// Board screen 17. Backup and sync has no row, because everything is
+/// already stored on the server (D-44).
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
@@ -162,6 +162,10 @@ class SettingsPage extends ConsumerWidget {
           },
         ),
         const Divider(),
+        open(AppIcons.premium, l10n.premiumTitle, AppRoutes.premium),
+        const Divider(),
+        open(AppIcons.download, l10n.dataTitle, AppRoutes.exportData),
+        const Divider(),
         open(AppIcons.privacy, l10n.privacyTitle, AppRoutes.privacy),
         const Divider(),
         open(AppIcons.help, l10n.helpTitle, AppRoutes.help),
@@ -177,6 +181,13 @@ class SettingsPage extends ConsumerWidget {
           label: l10n.logOutAction,
           danger: true,
           onTap: ref.read(authControllerProvider.notifier).logOut,
+        ),
+        const Divider(),
+        AppListRow(
+          icon: AppIcons.delete,
+          label: l10n.deleteTitle,
+          danger: true,
+          onTap: () => context.push(AppRoutes.deleteAccount),
         ),
       ],
     );

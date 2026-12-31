@@ -152,7 +152,7 @@
   "accountPremium": "Premium",
   "journalEmptyTitle": "Your journey starts here",
   "bookEmptyTitle": "Your life story",
-  "bookEmptyBody": "Your entries will grow into chapters here. The book is not built yet.",
+  "bookEmptyBody": "Your entries grow into chapters here. Write the first one.",
   "themeLight": "Light",
   "stateOff": "Off",
   "homeToday": "Today's progress",
@@ -172,7 +172,7 @@
   "reminderTime": "Time",
   "reminderPush": "Phone notification",
   "reminderEmail": "Email",
-  "reminderNotSentYet": "Your choices are saved now. Sending reminders is not built yet.",
+  "reminderNotSentYet": "Email reminders work now. Phone notifications are not connected yet.",
   "soundTitle": "Reminder sound",
   "soundChime": "Chime",
   "soundDefault": "Phone default",
@@ -454,5 +454,303 @@
         "type": "int"
       }
     }
-  }
+  },
+  "actionSave": "Save",
+  "pageCream": "Cream",
+  "pageWhite": "White",
+  "pageSepia": "Sepia",
+  "pageNight": "Night",
+  "readerPage": "{page} of {total}",
+  "@readerPage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "readerContents": "Contents",
+  "readerText": "Text and page colour",
+  "readerMore": "More",
+  "readerPrevious": "Previous page",
+  "readerNext": "Next page",
+  "readerMarks": "Bookmarks",
+  "readerNoMarks": "Open a page and tap the bookmark to find it here.",
+  "readerSize": "Text size",
+  "readerSmaller": "Smaller text",
+  "readerLarger": "Larger text",
+  "readerColor": "Page colour",
+  "bookLoadError": "Could not open your book",
+  "bookSave": "Save as PDF",
+  "bookUpdating": "New pages are being written",
+  "bookCompletionHint": "How much of the last year your diary covers.",
+  "chapterLoadError": "Could not open this chapter",
+  "chapterEdit": "Edit chapter",
+  "chapterEditHint": "Your version is never changed by itself. New days get a chapter of their own.",
+  "chapterTitle": "Title",
+  "chapterText": "Text",
+  "chapterEmpty": "Write a title and some text first",
+  "chapterSaved": "Chapter saved",
+  "chapterAgain": "Write again",
+  "chapterAgainTitle": "Write this chapter again?",
+  "chapterAgainBody": "The chapter is written again from your entries. The present text is replaced.",
+  "chapterAgainEdited": "You changed this chapter yourself. Your version is replaced by a new one from your entries.",
+  "chapterAgainStarted": "The chapter is being written again",
+  "chapterShareTitle": "Share this chapter?",
+  "chapterShareBody": "Its full text goes to the app or person you choose next.",
+  "searchField": "What are you looking for?",
+  "searchGo": "Start search",
+  "searchHint": "Ask in your own words, for example:",
+  "searchExampleProud": "When did I feel proud?",
+  "searchExampleFamily": "Time with my family",
+  "searchExampleLearned": "Something new I learned",
+  "searchError": "The search did not work",
+  "searchNothing": "Nothing found",
+  "searchNothingBody": "Try other words, or fewer of them.",
+  "searchFound": "{count, plural, =1{1 entry found} other{{count} entries found}}",
+  "@searchFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchWordsOnly": "Only exact words were compared, because search by meaning is not available right now.",
+  "periodThisWeek": "This week",
+  "periodThisMonth": "This month",
+  "periodLastMonth": "Last month",
+  "periodThisYear": "This year",
+  "insightsGlance": "At a glance",
+  "insightsRecorded": "Days recorded",
+  "insightsMostly": "Mostly {feeling}",
+  "@insightsMostly": {
+    "placeholders": {
+      "feeling": {
+        "type": "String"
+      }
+    }
+  },
+  "insightsProductive": "Productive days",
+  "insightsLearnings": "New learnings",
+  "insightsSummary": "{entries, plural, =1{You wrote 1 entry} other{You wrote {entries} entries}} on {days, plural, =1{1 day} other{{days} days}}.",
+  "@insightsSummary": {
+    "placeholders": {
+      "entries": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "insightsLoadError": "Could not load your insights",
+  "insightsEmpty": "Nothing to show yet",
+  "insightsEmptyBody": "Write an entry in this period and its numbers appear here.",
+  "dayCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@dayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "thingCount": "{count, plural, =1{1 thing} other{{count} things}}",
+  "@thingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moodLoadError": "Could not load your moods",
+  "moodEmpty": "No moods in this month",
+  "moodEmptyBody": "The mood of every entry you save appears here.",
+  "moodBetter": "Your mood is better than last month.",
+  "moodHarder": "This month feels harder than the last one. Be kind to yourself.",
+  "moodSame": "Your mood is about the same as last month.",
+  "mentorHello": "Hello! Here's what I noticed this week.",
+  "mentorGreeting": "Hey {name}! Here's what I noticed this week.",
+  "@mentorGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mentorQuietWeek": "You have not written anything this week yet.",
+  "mentorRecorded": "You wrote on {done} of {total} days.",
+  "@mentorRecorded": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mentorLearned": "{count, plural, =1{You learned something new once.} other{You learned something new {count} times.}}",
+  "@mentorLearned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mentorAchieved": "{count, plural, =1{You reached 1 goal.} other{You reached {count} goals.}}",
+  "@mentorAchieved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mentorMood": "Most days felt {feeling}.",
+  "@mentorMood": {
+    "placeholders": {
+      "feeling": {
+        "type": "String"
+      }
+    }
+  },
+  "mentorHard": "It was a hard week. Try to take more breaks.",
+  "mentorImproveQuestion": "What could I do better next week?",
+  "mentorUnavailable": "The mentor is not available right now. Try again later",
+  "mentorTooLittle": "I know too little about you yet. Write a few entries first, then ask me again.",
+  "mentorSources": "From your diary",
+  "mentorEntry": "Entry {number}",
+  "@mentorEntry": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "mentorAsk": "Ask your mentor",
+  "mentorSend": "Send",
+  "mentorNote": "Answers come from an AI that reads your entries. It can be wrong, and it does not replace a doctor or therapist. This talk is not saved.",
+  "premiumTitle": "Premium",
+  "premiumLoadError": "Could not load your plan",
+  "premiumActive": "You have Premium",
+  "premiumUntil": "Until {date}",
+  "@premiumUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumForever": "Without an end date",
+  "premiumOffer": "Hold your life story in your hands",
+  "premiumPointFile": "Save your whole book as a PDF",
+  "premiumPointPhotos": "With your photos in it",
+  "premiumPointPrint": "Ready to print or give away",
+  "premiumFree": "Writing, reading your book and downloading your own data stay free.",
+  "premiumTestBuy": "Try a test purchase",
+  "premiumTestNote": "This development version does not charge any money.",
+  "premiumSoon": "Premium cannot be bought yet",
+  "premiumSoonBody": "The app stores are not connected yet.",
+  "premiumOtherAccount": "This purchase belongs to another Beyond Diary account",
+  "premiumNeeded": "Saving your book needs Premium",
+  "bookFileTitle": "Your book as a PDF",
+  "bookFileBody": "All chapters with their photos, ready to print.",
+  "bookFileMake": "Make my PDF",
+  "exportWorking": "This can take a minute. Keep this page open.",
+  "exportReady": "Your file is ready",
+  "exportSave": "Save or share",
+  "exportFailed": "The file could not be made. Try again",
+  "exportSaveFailed": "The file could not be saved",
+  "dataTitle": "Download my data",
+  "dataBody": "One file with all your entries, your original words, milestones, book, photos and recordings.",
+  "dataWarning": "Anyone who has the file can read your diary. Keep it in a safe place.",
+  "dataMake": "Prepare my file",
+  "dataBook": "I want my book as a PDF",
+  "deleteTitle": "Delete account",
+  "deleteBody": "This deletes your account for good. Nobody can bring it back.",
+  "deletePointDiary": "All entries, recordings, photos and letters are deleted.",
+  "deletePointBook": "Your book, badges and streak are deleted.",
+  "deletePointStore": "A paid subscription does not end by itself. Cancel it in the app store.",
+  "deleteUnderstood": "I understand that everything is deleted",
+  "deleteAction": "Delete my account",
+  "deleteConfirmTitle": "Delete everything?",
+  "deleteConfirmBody": "This is the last step. It cannot be undone.",
+  "homeExplore": "Explore your story",
+  "timeMachineTitle": "Time machine",
+  "timeMachineBody": "See what you wrote on the same day in other years.",
+  "timeMachineDay": "Day",
+  "timeMachineEmpty": "Nothing on this day yet",
+  "timeMachineEmptyBody": "Write today, and next year this page remembers it.",
+  "lettersTitle": "Future letters",
+  "lettersLoadError": "Could not load your letters",
+  "lettersEmpty": "Write to your future self",
+  "lettersEmptyBody": "Choose the day on which the letter opens.",
+  "letterWrite": "Write a letter",
+  "letterTitle": "Letter",
+  "letterReady": "Ready to open",
+  "letterOpens": "Opens on {date}",
+  "@letterOpens": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "letterWritten": "Written on {date}",
+  "@letterWritten": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "letterEarlyTitle": "Open it early?",
+  "letterEarlyBody": "You wanted to read this letter on {date}.",
+  "@letterEarlyBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "letterEarlyOpen": "Open now",
+  "letterLoadError": "Could not open this letter",
+  "letterDeleteTitle": "Delete this letter?",
+  "letterDeleteBody": "Nobody can bring it back.",
+  "letterField": "Dear future me",
+  "letterDate": "Opens on",
+  "letterSeal": "Seal the letter",
+  "letterSealed": "Your letter is waiting for you",
+  "letterFuture": "Choose a day in the future",
+  "shareTitle": "Share highlights",
+  "shareBody": "Choose the moments you want to share. Only the first sentence of each is used.",
+  "shareAction": "{count, plural, =0{Share} =1{Share 1 moment} other{Share {count} moments}}",
+  "@shareAction": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareLimit": "You can share {count} at once",
+  "@shareLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recapLoadError": "Could not load your moments",
+  "recapEmpty": "Your story is just starting",
+  "recapEmptyBody": "Save a few entries first. Your best moments then appear here.",
+  "movieTitle": "Life movie",
+  "moviePrevious": "Previous scene",
+  "movieNext": "Next scene",
+  "movieEnd": "To be continued",
+  "movieEndBody": "Every day you write adds a scene.",
+  "movieAgain": "Watch again",
+  "podcastTitle": "My podcast",
+  "podcastBody": "Your phone reads your moments aloud. Tap one to start there.",
+  "podcastNoVoice": "This device has no voice for reading aloud"
 }

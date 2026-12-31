@@ -34,6 +34,7 @@ class _JournalPageState extends ConsumerState<JournalPage> {
     return TimelineView(
       entries: pages?.entries ?? const [],
       onEntry: (entry) => context.push(AppRoutes.entry(entry.id)),
+      onSearch: () => context.push(AppRoutes.search),
       onCalendar: () => context.push(AppRoutes.calendar),
       bookmarksOnly: _bookmarksOnly,
       onBookmarksOnly: (value) => setState(() => _bookmarksOnly = value),
