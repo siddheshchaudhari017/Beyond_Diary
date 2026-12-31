@@ -68,7 +68,7 @@ These remain TBD and must not be invented in code:
 | D-07b | Launch language list |
 | D-12 | Cloud host and region |
 | — | Push provider |
-| — | Password hashing algorithm and password policy |
+| — | Password policy |
 | — | Access/refresh TTLs |
 | — | Preview TTL |
 | — | Signed URL TTL |

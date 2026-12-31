@@ -78,7 +78,7 @@ sign access JWT { sub: userId }
 return tokens
 ```
 
-Password hashing algorithm TBD in security design; the LLD requires an adaptive salted hash.
+Passwords are hashed with Argon2id (D-14a).
 
 ### Social login
 

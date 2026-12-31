@@ -29,11 +29,11 @@ This report does **not** invent missing requirements. Items that are implied, co
 
 | # | Source | File / artefact | What it contributes |
 |---|---|---|---|
-| 1 | Project synopsis | `synopsis_beyonddiary_final2.0.pdf` | Objectives, scope, methodology, architecture, flowchart, use cases, stack, algorithms, data needs, 20 references |
-| 2 | Research paper | `beyond-diary-ai-powered-personal-biography-generator (1).pdf` | Literature review, gap, feasibility, requirements, 7-stage methodology, layered architecture, DFD, UML, security notes, limitations, planned evaluation |
-| 3 | Stage-I PPT | `Project_stage-1_FinalPPT.pptx` | Review narrative, 20-paper survey tables, UML, prototype URL, demo video, publication certificates |
-| 4 | UI board — light | `WhatsApp Image 2026-12-30 at 1.25.23 PM.jpeg` | 18 mobile screens + 6 extra feature concepts |
-| 5 | UI board — dark | `WhatsApp Image 2026-12-30 at 1.25.24 PM.jpeg` | Same screens in dark theme |
+| 1 | Project synopsis | `docs/09-source-materials/academic/synopsis.pdf` | Objectives, scope, methodology, architecture, flowchart, use cases, stack, algorithms, data needs, 20 references |
+| 2 | Research paper | `docs/09-source-materials/academic/research-paper.pdf` | Literature review, gap, feasibility, requirements, 7-stage methodology, layered architecture, DFD, UML, security notes, limitations, planned evaluation |
+| 3 | Stage-I PPT | `docs/09-source-materials/academic/stage-1-presentation.pptx` | Review narrative, 20-paper survey tables, UML, prototype URL, demo video, publication certificates |
+| 4 | UI board — light | `docs/09-source-materials/ui-boards/board-1-cartoon.jpeg` | 18 mobile screens + 6 extra feature concepts |
+| 5 | UI board — dark | `docs/09-source-materials/ui-boards/board-2-dark.jpeg` | Same screens in dark theme |
 | 6 | Architecture / DFD / UML | Inside synopsis, paper, and PPT | System structure and interaction design |
 | 7 | Prototype | PPT slide 29 URL and demo video | Hosted demo currently branded **LifeStory** |
 | 8 | Team clarification (30 Dec 2026) | Conversation decision | **Flutter is the mobile frontend. Mobile is the priority. React web is a possible later phase.** |

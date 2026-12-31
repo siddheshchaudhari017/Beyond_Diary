@@ -6,8 +6,8 @@ Updated: 31 December 2026 (Sprint 0)
 
 | Reference | File | Notes |
 |---|---|---|
-| Board 1: Cartoon (light) | `WhatsApp Image 2026-12-30 at 1.25.23 PM.jpeg` | 1024 x 1536; cream and purple |
-| Board 2: Dark | `WhatsApp Image 2026-12-30 at 1.25.24 PM.jpeg` | 1600 x 800; navy and blue, mostly white screens (OD-03) |
+| Board 1: Cartoon (light) | `docs/09-source-materials/ui-boards/board-1-cartoon.jpeg` | 1024 x 1536; cream and purple |
+| Board 2: Dark | `docs/09-source-materials/ui-boards/board-2-dark.jpeg` | 1600 x 800; navy and blue, mostly white screens (OD-03) |
 | App Design Playbook | Not provided | OD-05; not read |
 
 Settings on board 1 shows Theme "Cartoon Theme" and board 2 shows "Dark", so these are treated as the two theme choices.

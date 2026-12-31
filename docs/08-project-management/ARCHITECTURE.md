@@ -1,6 +1,6 @@
 # Architecture
 
-Updated: 31 December 2026 (Sprint 0). Proposed for approval.
+Updated: 31 December 2026 (Sprint 0). Approved as the basis for Sprint 1.
 
 This is the summary. The detailed contracts are the [HLD](../02-design/05-hld.md), [LLD](../02-design/06-lld.md), [workflows](../02-design/09-workflows-and-interactions.md) and [AI design](../03-ai/10-ai-integration-and-processing.md).
 
@@ -32,11 +32,11 @@ Versions are the latest published on 31 December 2026. Exact versions will be lo
 | Server | Node.js 24 LTS line (24.12.0 installed), NestJS 12 | Approved |
 | Database | PostgreSQL 17 + pgvector | Approved |
 | Jobs | pg-boss 12; needs Node 22.12 or later | Approved |
-| Language model | Groq; LLaMA 3 unavailable | **OD-01** |
-| Speech to text | Whisper; OpenAI endpoint closes February 2027 | **OD-02** |
+| Language model | `openai/gpt-oss-120b` on Groq | D-29 |
+| Speech to text | `whisper-large-v3` on Groq | D-30 |
 | Embeddings | Cohere `embed-v4.0`, 1536 dimensions | Approved; not listed as deprecated. A newer v5 exists, but no change is proposed |
 | Files | Cloudflare R2 | Approved |
-| State, routing, HTTP, SQL, hashing | Riverpod, go_router, dio, Kysely, Argon2id | **OD-08** |
+| State, routing, HTTP, SQL, hashing | Riverpod, go_router, dio, Kysely, Argon2id | D-13, D-14a, D-33 |
 | Push / hosting | Firebase proposed / undecided | D-18 / D-12 |
 
 ## 3. Mobile app

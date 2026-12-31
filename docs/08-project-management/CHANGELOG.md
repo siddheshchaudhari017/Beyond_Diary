@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### Sprint 1: 31 December 2026 (in progress)
+
+**Added**
+- Flutter app foundation, with checked public settings.
+- NestJS API with `GET /health`, and a separate worker with a heartbeat.
+- Configuration check that stops start-up on bad settings and never prints their values.
+- Local database definition, automated checks for GitHub, `.gitignore` and `.env.example`.
+
+**Changed**
+- Original project files moved to `docs/09-source-materials/`. Code is in `apps/`.
+- Decisions D-13, D-14a and D-29 to D-34 recorded; retired AI models replaced in the affected documents.
+
+**Technical choices**
+- Left out NestJS's bundled `@nestjs/observe`, because it sends telemetry to an outside service.
+- TypeScript 6.0, the version NestJS 12 generates.
+- Pinned `minimatch` to a patched version, because the one used by the Nest build tool had known vulnerabilities.
+
 ### Sprint 0: 31 December 2026
 
 **Added**

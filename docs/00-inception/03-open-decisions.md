@@ -38,6 +38,16 @@
 | AD-08 | Jobs | Durable database-backed queue; pg-boss default unless later changed | 30 Dec 2026 |
 | AD-09 | Owner mismatch | Return not found | 30 Dec 2026 |
 | AD-10 | Raw text | Immutable; save copies it from the preview session | 30 Dec 2026 |
+| D-29 | Language model | `openai/gpt-oss-120b` on Groq. Replaces LLaMA 3, which Groq retired for normal accounts in August 2026. | 31 Dec 2026 |
+| D-30 | Speech to text | Whisper `whisper-large-v3` on Groq. OpenAI's `whisper-1` closes on 26 February 2027. | 31 Dec 2026 |
+| D-31 | Local database | Docker with pgvector | 31 Dec 2026 |
+| D-32 | iOS | Android first. iOS builds need a Mac or cloud Mac before Sprint 4. | 31 Dec 2026 |
+| D-13 | Flutter libraries | Riverpod, go_router, dio | 31 Dec 2026 |
+| D-14a | Password hashing | Argon2id. The password policy is still open. | 31 Dec 2026 |
+| D-33 | Database access | Kysely with numbered SQL migrations | 31 Dec 2026 |
+| D-34 | Schema and API corrections | DB-01 to DB-11 and API-G1 to API-G11 in `docs/08-project-management/` | 31 Dec 2026 |
+
+D-13, D-14a and D-29 to D-34 were recommended in the Sprint 0 report and are recorded as accepted by the owner's instruction to start Sprint 1. The owner can still change any of them.
 
 `yes proceed` on 30 December 2026 is recorded as acceptance of the revised embedding recommendation and Cloudflare R2.
 
@@ -61,8 +71,7 @@ These items remain TBD. Implementation must read them from configuration or leav
 |---|---|---|
 | D-07b | Exact v1 launch language list | English is the language shown on current screens. Additional languages are not invented. |
 | D-12 | Cloud host / region | Deferred by the team |
-| D-13 | Flutter state-management library | Layering is mandatory; library TBD |
-| D-14 | Password hashing algorithm and password policy | Adaptive salted hash required; algorithm TBD |
+| D-14 | Password policy | TBD |
 | D-15 | Access and refresh token TTLs | TBD |
 | D-16 | Preview TTL and signed URL TTL | TBD |
 | D-17 | Media types and size limits | TBD; server still rejects unbounded input via config |

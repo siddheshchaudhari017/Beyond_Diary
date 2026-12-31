@@ -22,6 +22,13 @@ Quality bar: production, not localhost. MVP follows the screen boards, not the L
 
 Root AI instructions: [`../AGENTS.md`](../AGENTS.md)
 
+## Documents and code are separate
+
+All documents live in `docs/`. Code lives in `apps/`.
+
+- [Project management: plan, tracker, backlog, setup](08-project-management/)
+- [Source materials: synopsis, paper, presentation, screen boards](09-source-materials/)
+
 ## Hard product rules
 
 - Preview before save is mandatory

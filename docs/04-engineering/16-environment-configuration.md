@@ -82,7 +82,7 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 | `JWT_REFRESH_SECRET` | Required if refresh is signed; opaque tokens still need a server secret strategy |
 | `JWT_ACCESS_TTL` | TBD |
 | `JWT_REFRESH_TTL` | TBD |
-| `PASSWORD_HASHER` | Algorithm TBD; must be adaptive salted hash |
+| `PASSWORD_HASHER` | Argon2id (D-14a) |
 
 ### 4.4 Preview, media, search, jobs
 
@@ -103,9 +103,9 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 
 | Variable | Notes |
 |---|---|
-| `WHISPER_API_KEY` | Required in staging/production |
-| `GROQ_API_KEY` | Required |
-| `GROQ_MODEL` | `llama-3` family as approved |
+| `GROQ_API_KEY` | Required; used for speech and text |
+| `GROQ_STT_MODEL` | `whisper-large-v3` (D-30) |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` (D-29) |
 | `COHERE_API_KEY` | Required |
 | `COHERE_EMBED_MODEL` | `embed-v4.0` |
 | `COHERE_EMBED_DIMENSIONS` | `1536` |
@@ -160,9 +160,9 @@ JWT_REFRESH_TTL=TBD
 PREVIEW_TTL=TBD
 SIGNED_URL_TTL=TBD
 
-WHISPER_API_KEY=
 GROQ_API_KEY=
-GROQ_MODEL=llama-3
+GROQ_MODEL=openai/gpt-oss-120b
+GROQ_STT_MODEL=whisper-large-v3
 COHERE_API_KEY=
 COHERE_EMBED_MODEL=embed-v4.0
 COHERE_EMBED_DIMENSIONS=1536
@@ -217,7 +217,7 @@ In staging and production, API and worker refuse to start if required secrets ar
 - `DATABASE_URL`
 - JWT secrets
 - R2 credentials
-- Whisper, Groq, Cohere keys
+- Groq and Cohere keys
 - Email credentials
 
 Push may start degraded only if email reminders still send; device reminders cannot silently pretend to be configured when `PUSH_PROVIDER` is TBD. Until the provider is chosen, staging documents that push is unavailable.

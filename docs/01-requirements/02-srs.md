@@ -29,7 +29,7 @@ The software comprises:
 3. PostgreSQL with pgvector
 4. Cloudflare R2 private object storage
 5. Background jobs for reminders, biography updates, and other asynchronous work
-6. Integrations with Whisper, Groq/LLaMA 3, Cohere embeddings, email delivery, and mobile store billing
+6. Integrations with Whisper and a language model on Groq (D-29, D-30), Cohere embeddings, email delivery, and mobile store billing
 
 ### 1.3 Definitions
 
@@ -358,8 +358,8 @@ Stage-I required processing "within a reasonable time." Exact budgets are **TBD*
 | NestJS HTTPS API | App ↔ backend | All product operations |
 | PostgreSQL + pgvector | Backend ↔ database | Records, jobs metadata, embeddings |
 | Cloudflare R2 | App ↔ R2 via signed URL; backend signs | Private media and export files |
-| OpenAI Whisper | Backend → Whisper | Speech-to-text |
-| Groq LLaMA 3 | Backend → Groq | Extraction, refinement, generation, insights, mentor |
+| Whisper on Groq (D-30) | Backend → Groq | Speech-to-text |
+| Groq language model (D-29) | Backend → Groq | Extraction, refinement, generation, insights, mentor |
 | Cohere embed-v4.0 | Backend → Cohere | Memory and query embeddings |
 | Email provider | Backend → email | Reminder and account email |
 | Google / Apple identity | App ↔ identity provider; backend verifies | Social login |

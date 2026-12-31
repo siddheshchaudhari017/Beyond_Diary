@@ -29,7 +29,7 @@ If Stage-I materials conflict with these docs, the docs win. MVP follows the scr
 - PostgreSQL + pgvector
 - Durable DB-backed jobs
 - Cloudflare R2 private buckets and signed URLs
-- Whisper STT, Groq LLaMA 3, Cohere `embed-v4.0` at 1536 dimensions
+- Whisper `whisper-large-v3` and `openai/gpt-oss-120b`, both on Groq (D-29, D-30); Cohere `embed-v4.0` at 1536 dimensions
 - JWT access + refresh in Flutter secure storage
 - Auth: email/password, Google, Apple
 - Google Play and Apple billing for Premium local biography export/print
@@ -41,7 +41,7 @@ If Stage-I materials conflict with these docs, the docs win. MVP follows the scr
 3. `raw_text` is immutable and is never taken from the save or edit client as authority.
 4. Every private query filters by authenticated `user_id`. Owner mismatch returns not found.
 5. Premium export/print is verified on the server. Reading the book is free. Settings data export is free.
-6. Do not invent TBD values: languages, TTLs, media limits, XP, SLOs, push provider, cloud host, password algorithm, completion formula.
+6. Do not invent TBD values: languages, TTLs, media limits, XP, SLOs, push provider, cloud host, completion formula.
 7. No LifeStory branding or prototype demo tools.
 8. Schema changes use numbered migrations. Do not edit applied migrations. Do not mix embedding models in one index.
 9. Do not log tokens, passwords, raw or refined diary text, audio, receipts, or signed URLs.

@@ -45,7 +45,7 @@ Premium, ownership, and provider keys are never enforced only in the UI.
 
 | Control | Design |
 |---|---|
-| Password storage | Adaptive salted hash; algorithm TBD |
+| Password storage | Argon2id (D-14a) |
 | Password policy | TBD; reject empty/weak according to configured policy once set |
 | Social login | Verify Google/Apple ID tokens server-side; bind `provider_subject` |
 | Access token | Short-lived JWT; TTL TBD; `sub` = user id |

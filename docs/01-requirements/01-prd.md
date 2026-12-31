@@ -431,7 +431,7 @@ Exact latency, retention, and password rules will be specified in the SRS and se
 | Flutter is the mobile client | All user-facing flows are designed as mobile screens |
 | NestJS is the backend | Business rules, AI keys, billing checks, and storage signing live on the server |
 | Whisper | Voice entries depend on speech-to-text |
-| Groq / LLaMA 3 | Extraction, refinement, insights, and generation depend on the LLM service |
+| Groq language model (D-29) | Extraction, refinement, insights, and generation depend on the LLM service |
 | Cohere `embed-v4.0` | Semantic search depends on multilingual embeddings |
 | PostgreSQL + pgvector | Memories and vectors live together |
 | Cloudflare R2 | Audio, photos, and export files are stored privately |

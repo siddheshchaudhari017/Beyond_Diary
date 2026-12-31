@@ -2,51 +2,82 @@
 
 Updated: 31 December 2026
 
-**There is no application to run yet.** Section 1 can be prepared now. Section 3 describes the intended commands and will be corrected and tested in Sprint 1.
-
 ## 1. Tools
 
-Checked on the project computer (Windows 11, i5-12450HX, 11.7 GB RAM):
-
-| Tool | Found | Action |
+| Tool | Version | On the project computer |
 |---|---|---|
-| Git, GitHub CLI | Yes | None |
-| Node.js | 24.12.0 | None |
-| Flutter | 3.50.3 | None |
-| Java | 17.0.13 | Confirm with the Android build |
-| Android SDK | **Missing** | Install to `S:\dev\android-sdk`, where `ANDROID_HOME` already points |
-| PostgreSQL | 17.12, running on port 5432 | pgvector is **missing** (OD-06) |
-| Docker | **Missing** | Install if OD-06 option A is approved |
-| Mac / Xcode | Not available on Windows | OD-07 |
+| Node.js | 24.15 or later in the 24 line recommended | 24.12.0 works, but one build tool prints a version warning |
+| Flutter | 3.50.3 | Installed |
+| Java | 17 | Installed |
+| Docker Desktop | Current | **Not installed** |
+| Android SDK | Current | **Not installed** |
 
-Drive C: has about 6 GB free and S: about 105 GB. Keep the Android SDK, emulators, Gradle cache and Docker data on S:. Free some space on C: first.
+Drive C: is nearly full. Keep large tools on S:.
 
-A Docker database must use a port other than 5432 while the existing PostgreSQL is running.
+### Docker (administrator needed)
 
-## 2. Secrets
+1. Free some space on C:.
+2. In an administrator PowerShell, run `wsl --install --no-distribution`, then restart.
+3. Install Docker Desktop, start it and accept its terms.
+4. In Docker's settings, under Resources, move the disk image to S:.
 
-- Copy `.env.example` to `.env` (from Sprint 1). Never commit `.env`.
-- The Flutter app receives only public values, such as the API address.
-- If a key is exposed, replace it immediately.
+### Android SDK
 
-The variable list is in [16-environment-configuration.md](../04-engineering/16-environment-configuration.md). If OD-01 and OD-02 are approved, speech and text will use the same Groq key.
+1. Download "Command line tools only" for Windows from the [Android Studio page](https://developer.android.com/studio#command-line-tools-only).
+2. Extract it so that `S:\dev\android-sdk\cmdline-tools\latest\bin\sdkmanager.bat` exists. `ANDROID_HOME` already points to `S:\dev\android-sdk`.
+3. Run `S:\dev\android-sdk\cmdline-tools\latest\bin\sdkmanager.bat "platform-tools"`.
+4. Run `flutter doctor --android-licenses`, and read and accept the licences.
+5. Run `flutter doctor`. It names any other package to install.
 
-## 3. Intended commands (not yet available)
+## 2. Configuration
 
-```text
+From the repository folder:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+The development defaults work without any keys. Never commit `.env`. The Flutter app receives only public values.
+
+## 3. Database
+
+```powershell
 docker compose -f infra/docker-compose.yml up -d
-
 cd apps/api
-npm install
-npm run migrate
-npm run start:dev       # API
-npm run start:worker    # worker, in a second terminal
-npm test
+$env:DATABASE_URL = "postgres://beyond:beyond@localhost:5433/beyonddiary"
+npm run test:db
+```
 
+It uses port 5433, because PostgreSQL already uses 5432 on the project computer. Test emails will appear at http://localhost:8025.
+
+This section has not been tested yet, because Docker is not installed.
+
+## 4. Server
+
+```powershell
+cd apps/api
+npm ci
+npm run start:dev       # API: http://localhost:3000/health
+npm run start:worker    # second terminal
+```
+
+| Check | Command |
+|---|---|
+| Unit tests | `npm test` |
+| API tests | `npm run test:api` |
+| Lint, types, formatting | `npm run lint`, `npm run typecheck`, `npm run format:check` |
+| Build | `npm run build` |
+
+`npm run format` fixes formatting. Stop the watch commands before `npm run build`, because both use the `dist` folder.
+
+## 5. Mobile app
+
+```powershell
 cd apps/mobile
 flutter pub get
+flutter analyze
 flutter test
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000
 ```
 
-`10.0.2.2` is the computer's address as seen from the Android emulator. A real phone needs the computer's network address.
+`10.0.2.2` is this computer as seen from the Android emulator. A real phone needs the computer's network address. `flutter run` is untested until the Android SDK is installed.

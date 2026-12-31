@@ -2,7 +2,28 @@
 
 Updated: 31 December 2026
 
-**No tests have been run, because no application code exists.**
+## Sprint 1 results
+
+Windows 11, Node 24.12.0, Flutter 3.50.3.
+
+| Check | Result |
+|---|---|
+| API unit tests | 23 passed |
+| API endpoint tests | 2 passed |
+| API types, lint, formatting, build | Passed |
+| Flutter tests | 10 passed |
+| Flutter analyser and formatting | Passed |
+| API and worker start; `/health` returns 200 | Passed |
+| Missing settings stop both processes | Passed |
+| API and worker watch modes run together | Passed |
+| Deliberate faults make lint, tests and analyser fail | Passed |
+| Database vector test | **Not run:** no Docker |
+| Android build and run | **Not run:** no Android SDK |
+| Checks on GitHub | **Not run:** not pushed |
+
+## Product test cases
+
+None of these can run yet, because no product feature exists.
 
 | Suite | Source | Cases | Pass | Fail | Blocked | Not run |
 |---|---|---|---|---|---|---|

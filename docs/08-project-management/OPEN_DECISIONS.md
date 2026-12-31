@@ -6,7 +6,17 @@ This file lists what the project owner must decide. It extends the decision log 
 
 Every recommendation below is a **proposal, not an approved value**.
 
-## 1. Needed before Sprint 1
+## Status after the owner started Sprint 1 (31 December 2026)
+
+| Item | Status |
+|---|---|
+| OD-01, 02, 06, 07, 08 and the section 4 corrections | Recommendation accepted; see D-13, D-14a, D-29 to D-34 in the decision log |
+| OD-03 dark theme, OD-04 artwork and font, OD-05 Playbook | **Open. Needed for Sprint 2** |
+| Section 2 items and section 3 values | Open. Asked in the sprint that needs them |
+| OD-29 (new): app ID | `com.beyonddiary.app` is in use. It can never change after the first store release, so confirm it before Sprint 4 |
+| OD-30 (new): deadline and release target | Open. No document gives a submission date or says whether both stores are required |
+
+## 1. Raised before Sprint 1
 
 ### OD-01: LLaMA 3 is no longer available on Groq's normal plans
 

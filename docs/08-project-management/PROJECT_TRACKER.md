@@ -2,9 +2,7 @@
 
 Updated: 31 December 2026
 
-**Current stage:** Sprint 0, waiting for owner review
-**Application code:** none
-**Automated tests:** none exist
+**Current stage:** Sprint 1, waiting for two installs by the owner
 
 Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.md). Update both files together.
 
@@ -12,8 +10,8 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 
 | Sprint | Completed | Total | Status |
 |---|---|---|---|
-| 0 Analysis and planning | 4 | 6 | Needs Review |
-| 1 Project setup | 0 | 9 | Pending approval |
+| 0 Analysis and planning | 5 | 6 | Playbook PDF missing |
+| 1 Project setup | 4 | 9 | In Progress |
 | 2 Design system | 0 | 8 | Pending |
 | 3 Server and database | 0 | 7 | Pending |
 | 4 Accounts | 0 | 8 | Pending |
@@ -29,30 +27,24 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 | 14 Magical features | 0 | 5 | Pending |
 | 15 Quality | 0 | 5 | Pending |
 | 16 Deployment | 0 | 5 | Pending |
-| **Total** | **4** | **105** | |
+| **Total** | **9** | **105** | |
 
-## Completed
+## Sprint 1
 
-- [x] S0-01 Repository inspected
-- [x] S0-02 Documents read (the demo video inside the presentation was not watched)
-- [x] S0-03 Screen boards studied
-- [x] S0-05 AI models and package versions checked
+- [x] S1-01 Decisions recorded and documents corrected
+- [x] S1-02 Repository files and folders
+- [ ] S1-03 Android SDK: **Blocked**, owner must accept the licences
+- [ ] S1-04 Flutter app: tests pass; **Blocked** from running on Android by S1-03
+- [x] S1-05 API and worker
+- [ ] S1-06 Local database: **Blocked**, Docker needs an administrator install
+- [x] S1-07 Checked configuration
+- [ ] S1-08 Automated checks: **Testing**, pass locally; GitHub run needs a push
+- [ ] S1-09 Locked versions: **In Progress**, Android build remains
 
-## Needs review
-
-- [ ] S0-06 Planning documents: owner approval
-
-## Blocked
+## Blocked in later sprints
 
 | Item | Waiting for |
 |---|---|
-| S0-04 Design Playbook | PDF from owner (OD-05) |
-| S1-01 and all later work | Plan approval and OD-01 to OD-08 |
+| S0-04 | Design Playbook PDF (OD-05) |
 | S2-01, S2-06 | Dark theme decision, artwork and font (OD-03, OD-04) |
-| All iOS checks | Mac or cloud Mac, Apple account, iPhone (OD-07) |
-
-## Next
-
-1. Owner answers OD-01 to OD-08.
-2. Owner approves the plan.
-3. Sprint 1 starts.
+| All iOS checks | Mac or cloud Mac, Apple account, iPhone (D-32) |

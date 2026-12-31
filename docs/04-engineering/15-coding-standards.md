@@ -100,7 +100,7 @@ Provider errors become `AI_UNAVAILABLE` or a documented fallback. Do not return 
 - Premium checks on the server at export time.
 - Jobs re-check that the user is still active before writing.
 
-Password hashing algorithm TBD; use an adaptive salted hash. Token TTLs TBD.
+Hash passwords with Argon2id (D-14a). Token TTLs TBD.
 
 ---
 

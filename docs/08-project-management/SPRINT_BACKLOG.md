@@ -17,21 +17,21 @@ Priority: **M** = Must, **S** = Should. "Depends" lists tasks or decisions. Modu
 | [x] | S0-03 | Study both screen boards | M | - | All | Screens and gaps listed | Completed / checked |
 | [ ] | S0-04 | Study the Design Playbook | M | OD-05 | All | Guidelines added to UI guide | **Blocked:** file missing |
 | [x] | S0-05 | Check AI models and package versions | M | - | M4 | Official sources recorded | Completed / checked |
-| [ ] | S0-06 | Prepare planning documents | M | S0-01 to 05 | All | Owner approves the plan | **Needs Review** |
+| [x] | S0-06 | Prepare planning documents | M | S0-01 to 05 | All | Owner approves the plan | Completed / owner started Sprint 1 |
 
 ## Sprint 1: Project setup
 
-| Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
-|---|---|---|---|---|---|---|
-| [ ] | S1-01 | Record approved decisions and correct affected docs | M | Owner | All | Documents no longer contradict the decisions |
-| [ ] | S1-02 | Add `.gitignore`, `.env.example`, README, folders | M | S1-01 | M14 | Matches doc 14; no secrets in Git |
-| [ ] | S1-03 | Install Android SDK on S: | M | - | M14 | `flutter doctor` passes for Android |
-| [ ] | S1-04 | Create Flutter app | M | S1-02, 03 | M14 | Runs on an Android device; analyser clean |
-| [ ] | S1-05 | Create NestJS API and worker | M | S1-02 | M14 | Both start; `GET /health` returns 200 |
-| [ ] | S1-06 | Local database with pgvector | M | OD-06 | M14 | A vector query succeeds |
-| [ ] | S1-07 | Checked configuration | M | S1-05 | M14 | A missing or invalid setting stops startup with a clear message |
-| [ ] | S1-08 | Formatting, linting and CI | M | S1-04, 05 | M14 | Both projects pass; a deliberate fault fails |
-| [ ] | S1-09 | Lock compatible versions | M | S1-04, 05 | M14 | Clean install and build from lock files |
+| Done | ID | Task | Pri | Depends | Module | Acceptance criteria | Status / testing |
+|---|---|---|---|---|---|---|---|
+| [x] | S1-01 | Record approved decisions and correct affected docs | M | Owner | All | Documents no longer contradict the decisions | Completed / searched for old model names |
+| [x] | S1-02 | Add `.gitignore`, `.env.example`, README, folders | M | S1-01 | M14 | Matches doc 14; no secrets in Git | Completed / checked |
+| [ ] | S1-03 | Install Android SDK on S: | M | - | M14 | `flutter doctor` passes for Android | **Blocked:** owner must accept the Android SDK licences |
+| [ ] | S1-04 | Create Flutter app | M | S1-02, 03 | M14 | Runs on an Android device; analyser clean | **Blocked by S1-03.** Analyser clean, 10 tests pass; not yet built or run on Android |
+| [x] | S1-05 | Create NestJS API and worker | M | S1-02 | M14 | Both start; `GET /health` returns 200 | Completed / both processes run; 25 tests pass |
+| [ ] | S1-06 | Local database with pgvector | M | OD-06 | M14 | A vector query succeeds | **Blocked:** Docker needs an administrator install. Compose file and test are written, not run |
+| [x] | S1-07 | Checked configuration | M | S1-05 | M14 | A missing or invalid setting stops startup with a clear message | Completed / tests and real start-up check |
+| [ ] | S1-08 | Formatting, linting and CI | M | S1-04, 05 | M14 | Both projects pass; a deliberate fault fails | **Testing:** checks pass locally and fail on deliberate faults; the GitHub run needs a push |
+| [ ] | S1-09 | Lock compatible versions | M | S1-04, 05 | M14 | Clean install and build from lock files | **In Progress:** server installs and builds; Android build waits for S1-03 |
 
 ## Sprint 2: Design system
 
