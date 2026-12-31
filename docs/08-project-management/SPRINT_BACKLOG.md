@@ -15,7 +15,7 @@ Priority: **M** = Must, **S** = Should. "Depends" lists tasks or decisions. Modu
 | [x] | S0-01 | Inspect repository and history | M | - | M14 | Structure and state recorded | Completed / checked |
 | [x] | S0-02 | Read documents, synopsis, paper, slides | M | - | All | Requirements and conflicts listed | Completed / checked. Demo video not watched |
 | [x] | S0-03 | Study both screen boards | M | - | All | Screens and gaps listed | Completed / checked |
-| [ ] | S0-04 | Study the Design Playbook | M | OD-05 | All | Guidelines added to UI guide | **Blocked:** file missing |
+| [x] | S0-04 | Study the Design Playbook | M | OD-05 | All | Guidelines added to UI guide | Completed / PDF received 31 Dec |
 | [x] | S0-05 | Check AI models and package versions | M | - | M4 | Official sources recorded | Completed / checked |
 | [x] | S0-06 | Prepare planning documents | M | S0-01 to 05 | All | Owner approves the plan | Completed / owner started Sprint 1 |
 
@@ -37,14 +37,14 @@ Priority: **M** = Must, **S** = Should. "Depends" lists tasks or decisions. Modu
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S2-01 | Colour, type and spacing tokens for each theme | M | OD-03, OD-04 | M14 | No raw colours in widgets; contrast tests pass |
-| [ ] | S2-02 | Theme switching and saving | M | S2-01 | M2 | Survives restart (TC-25) |
-| [ ] | S2-03 | Buttons, fields, cards, rows, chips | M | S2-01 | M14 | Widget tests in every theme |
-| [ ] | S2-04 | Loading, empty and error views | M | S2-03 | M14 | Retry works |
-| [ ] | S2-05 | Navigation and bottom bar | M | S2-03 | M14 | Five destinations; back button behaves correctly |
+| [x] | S2-01 | Colour, type and spacing tokens for each theme | M | OD-03, OD-04 | M14 | No raw colours in widgets; contrast tests pass |
+| [x] | S2-02 | Theme switching and saving | M | S2-01 | M2 | Survives restart (TC-25) |
+| [x] | S2-03 | Buttons, fields, cards, rows, chips | M | S2-01 | M14 | Widget tests in every theme |
+| [x] | S2-04 | Loading, empty and error views | M | S2-03 | M14 | Retry works |
+| [x] | S2-05 | Navigation and bottom bar | M | S2-03 | M14 | Five destinations; back button behaves correctly |
 | [ ] | S2-06 | Artwork and icon set | M | OD-04 | M14 | Licences recorded; no placeholders unlisted |
 | [ ] | S2-07 | Component gallery with reference images | M | S2-03 | M14 | Owner approves both themes |
-| [ ] | S2-08 | Text prepared for translation | M | S1-04 | M2 | No fixed interface text in widgets |
+| [x] | S2-08 | Text prepared for translation | M | S1-04 | M2 | No fixed interface text in widgets |
 
 ## Sprint 3: Server and database foundation
 

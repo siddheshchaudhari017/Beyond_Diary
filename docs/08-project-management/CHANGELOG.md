@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Sprint 2: 31 December 2026 (awaiting review)
+
+**Added**
+- Cartoon and Dark themes, switchable and saved on the phone.
+- Shared components, loading / empty / error views, and a design gallery in development builds.
+- Bottom bar with Home, Journal, Add, Book and Profile. Unbuilt sections say so.
+- Interface text in a translation file.
+- Figtree font (SIL Open Font License), shown on the licences page when that is built.
+- Packages: `go_router`, `shared_preferences`, `intl`, `flutter_localizations`.
+
+**Technical choices**
+- Some board colours were darkened for readable contrast.
+- Material icons, which ship with Flutter, instead of adding an icon package.
+- Reference images are checked on Windows only, because Linux draws text differently.
+
 ### Sprint 1: 31 December 2026 (in progress)
 
 **Added**

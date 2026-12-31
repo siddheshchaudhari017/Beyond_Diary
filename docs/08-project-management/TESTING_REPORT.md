@@ -21,9 +21,28 @@ Windows 11, Node 24.12.0, Flutter 3.50.3.
 | Android build and run | **Not run:** no Android SDK |
 | Checks on GitHub | **Not run:** not pushed |
 
+## Sprint 2 results
+
+Same computer. All 154 Flutter tests pass, 10 of which compare reference images.
+
+| Check | Result |
+|---|---|
+| Text contrast 4.5:1, control outlines 3:1, both themes | Passed |
+| Theme changes and survives a restart of the app widget (TC-25) | Passed in a widget test; **not run** on a phone |
+| Components, retry, duplicate taps, failed work, both themes | Passed |
+| 320-wide phone, double text size, tablet landscape, long names | Passed |
+| Simulated keyboard, portrait and landscape | Passed; **not run** with a real keyboard |
+| Touch target size and labels | Passed |
+| Right-to-left order, reduced motion | Passed for the entry card and choice chips |
+| Tabs, Add, Back | Passed |
+| Analyser, formatting, locked packages | Passed |
+| Android or iOS app, TalkBack, VoiceOver | **Not run:** no Android SDK, no Mac |
+
+Fault found and fixed: the Add button stretched the bottom bar over the whole screen. A test now checks the bar's height.
+
 ## Product test cases
 
-None of these can run yet, because no product feature exists.
+None has been run on a device yet. TC-25 has an automated widget test and still needs a phone.
 
 | Suite | Source | Cases | Pass | Fail | Blocked | Not run |
 |---|---|---|---|---|---|---|

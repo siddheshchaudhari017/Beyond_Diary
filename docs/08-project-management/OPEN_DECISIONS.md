@@ -11,7 +11,9 @@ Every recommendation below is a **proposal, not an approved value**.
 | Item | Status |
 |---|---|
 | OD-01, 02, 06, 07, 08 and the section 4 corrections | Recommendation accepted; see D-13, D-14a, D-29 to D-34 in the decision log |
-| OD-03 dark theme, OD-04 artwork and font, OD-05 Playbook | **Open. Needed for Sprint 2** |
+| OD-03 dark theme | **Confirm.** Sprint 2 uses option A, real dark mode. Colours are in one file, so changing it is cheap now |
+| OD-04 artwork and font | **Open.** Figtree stands in for the unnamed font. Original artwork is needed before the Sprint 5 screens |
+| OD-05 Playbook | Closed. PDF received and applied in Sprint 2 |
 | Section 2 items and section 3 values | Open. Asked in the sprint that needs them |
 | OD-29 (new): app ID | `com.beyonddiary.app` is in use. It can never change after the first store release, so confirm it before Sprint 4 |
 | OD-30 (new): deadline and release target | Open. No document gives a submission date or says whether both stores are required |
@@ -59,9 +61,9 @@ The boards are flat JPEGs in which each phone is only about 160 pixels wide. The
 - **Preferred:** provide the Figma file or original PNG/SVG images and the font name.
 - **Otherwise:** approve replacement artwork in the same style, and a close open-licence font. Placeholders would be used until then and tracked as unfinished.
 
-### OD-05: The App Design Playbook PDF is missing
+### OD-05: App Design Playbook (closed)
 
-It is not in the repository and no file with a matching name was found in the usual folders. The ten guideline topics in the project brief are recorded in the UI guide, but the PDF itself has **not** been read. Please provide it before Sprint 2.
+Received on 31 December 2026 and stored as `docs/09-source-materials/app-design-playbook.pdf`. The [UI guide](UI_IMPLEMENTATION_GUIDE.md) shows how each section is applied.
 
 ### OD-06: Database for local development
 

@@ -76,7 +76,7 @@ npm run start:worker    # second terminal
 cd apps/mobile
 flutter pub get
 flutter analyze
-flutter test
+flutter test                      # on macOS or Linux add: --exclude-tags golden
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:3000
 ```
 

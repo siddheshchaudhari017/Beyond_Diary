@@ -2,7 +2,7 @@
 
 Updated: 31 December 2026
 
-**Current stage:** Sprint 1, waiting for two installs by the owner
+**Current stage:** Sprint 2 built, waiting for owner review. Sprint 1 still waits for two installs
 
 Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.md). Update both files together.
 
@@ -10,9 +10,9 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 
 | Sprint | Completed | Total | Status |
 |---|---|---|---|
-| 0 Analysis and planning | 5 | 6 | Playbook PDF missing |
+| 0 Analysis and planning | 6 | 6 | Completed |
 | 1 Project setup | 4 | 9 | In Progress |
-| 2 Design system | 0 | 8 | Pending |
+| 2 Design system | 6 | 8 | Owner review; artwork missing |
 | 3 Server and database | 0 | 7 | Pending |
 | 4 Accounts | 0 | 8 | Pending |
 | 5 Onboarding, Home, Settings | 0 | 5 | Pending |
@@ -27,7 +27,7 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 | 14 Magical features | 0 | 5 | Pending |
 | 15 Quality | 0 | 5 | Pending |
 | 16 Deployment | 0 | 5 | Pending |
-| **Total** | **9** | **105** | |
+| **Total** | **16** | **105** | |
 
 ## Sprint 1
 
@@ -41,10 +41,19 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 - [ ] S1-08 Automated checks: **Testing**, pass locally; GitHub run needs a push
 - [ ] S1-09 Locked versions: **In Progress**, Android build remains
 
+## Sprint 2
+
+- [x] S2-01 Tokens: dark palette uses the recommended option, awaiting confirmation (OD-03)
+- [x] S2-02 Theme switching and saving
+- [x] S2-03 Buttons, fields, cards, rows, chips
+- [x] S2-04 Loading, empty and error views
+- [x] S2-05 Navigation and bottom bar
+- [ ] S2-06 Artwork and icons: icons and font done; **Blocked** on original artwork (OD-04)
+- [ ] S2-07 Gallery: built; **Testing**, owner must approve both themes
+- [x] S2-08 Text prepared for translation
+
 ## Blocked in later sprints
 
 | Item | Waiting for |
 |---|---|
-| S0-04 | Design Playbook PDF (OD-05) |
-| S2-01, S2-06 | Dark theme decision, artwork and font (OD-03, OD-04) |
 | All iOS checks | Mac or cloud Mac, Apple account, iPhone (D-32) |

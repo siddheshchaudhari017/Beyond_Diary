@@ -1,6 +1,6 @@
 # UI Implementation Guide
 
-Updated: 31 December 2026 (Sprint 0)
+Updated: 31 December 2026 (Sprint 2)
 
 ## 1. References
 
@@ -8,7 +8,7 @@ Updated: 31 December 2026 (Sprint 0)
 |---|---|---|
 | Board 1: Cartoon (light) | `docs/09-source-materials/ui-boards/board-1-cartoon.jpeg` | 1024 x 1536; cream and purple |
 | Board 2: Dark | `docs/09-source-materials/ui-boards/board-2-dark.jpeg` | 1600 x 800; navy and blue, mostly white screens (OD-03) |
-| App Design Playbook | Not provided | OD-05; not read |
+| App Design Playbook | `docs/09-source-materials/app-design-playbook.pdf` | The boards win where they differ |
 
 Settings on board 1 shows Theme "Cartoon Theme" and board 2 shows "Dark", so these are treated as the two theme choices.
 
@@ -50,53 +50,68 @@ They will be built from the same components. Each gets a preview for owner appro
 - **Settings:** edit profile; reminder, sound, language and theme pickers; privacy; data export; account deletion; help; about
 - **Magical features:** the working screens of all six
 
-## 4. Colour tokens
+## 4. Design tokens
 
-Sampled from JPEGs, so they are **approximate** and must be checked against original design files (OD-04).
+The code is the source of truth, in `apps/mobile/lib/core/design/`:
 
-| Token | Cartoon | Dark board |
+| File | Holds |
+|---|---|
+| `app_colors.dart` | Both palettes, named by purpose. The only file allowed raw colours; a test enforces this |
+| `app_tokens.dart` | Spacing (4, 8, 12, 16, 24, 32, and 20 for page margins), corners, sizes, motion, image shapes |
+| `app_theme.dart` | Type sizes and theme set-up |
+| `app_icons.dart` | Every icon |
+
+Colours were sampled from the boards. These differ on purpose:
+
+| Change | Reason |
+|---|---|
+| Journal date marker, streak text and star are darker in Cartoon | White or coloured text did not reach readable contrast |
+| Field outlines are darker | A control's edge needs 3:1 |
+| Every Dark screen is navy | OD-03, option A, awaiting confirmation |
+
+The font is Figtree, standing in for the unnamed board font. It has no Devanagari letters, so the phone's own font would show Hindi or Marathi.
+
+## 5. Components
+
+In `lib/core/design/components/`:
+
+| File | Components |
+|---|---|
+| `app_page.dart` | Page with keyboard-safe action, section |
+| `app_button.dart` | Primary, secondary and text button; icon button |
+| `app_text_field.dart` | Text and password field |
+| `app_surfaces.dart` | Card, list row, tag, choice chips |
+| `app_status_view.dart` | Loading, empty, error |
+| `app_progress.dart` | Streak, level, done row, badge, statistic, bar, ring |
+| `entry_card.dart` | Journal entry with date marker |
+| `app_images.dart` | Picture and profile photo, with fallbacks |
+
+Built with the screen that first needs them: mood picker, calendar, line chart, message card, premium gate, illustration.
+
+To see everything, run a development build and choose **Design gallery** on Home. Reference images are in `test/features/gallery/goldens/` and `test/app/goldens/`.
+
+## 6. Missing artwork
+
+Mascot, robot, microphone, trophy, book covers and onboarding scene. None has been imitated. The streak flame is currently a Material icon.
+
+## 7. Playbook
+
+| Section | How it is applied | Checked by |
 |---|---|---|
-| Background | `#FDF9F0` | `#FBFBFB` on white screens; `#04162F` on dark screens |
-| Primary button | `#7253CF` to `#624EC4` | `#3845A1` to `#173D99` |
-| Streak card | `#FDF3D6` | `#0A1737` |
-| Level card | `#E2E0F3` | `#F2F3FB` |
-| Success surface / journal rail | `#E4FAEA` / `#5EB35F` | Not reliably sampled / `#096FD5` |
-| Record button | `#EC7B88` area; appears redder at centre | Blue |
-| Book background / button | `#632F19` / gold | `#04162F` / `#FCB950` |
-| Extra-feature card | Cream, pale blue | `#071828` |
+| 1 Alignment | Content starts at the reading edge; only empty, loading and error views are centred | Gallery images; right-to-left test |
+| 2 Colour | Purpose-named tokens; state also shown by icon, text or outline | Contrast tests |
+| 3 Headings | One page title, short section titles, set type sizes | Long-name test |
+| 4 Spacing | One scale, safe areas, 48-point touch targets | Small-phone, large-text and touch tests |
+| 5 Cards | Only for things that open, stand out or belong together; settings rows are flat | Review of each screen |
+| 6 Icons | One family; filled when selected; labels for screen readers | Label test |
+| 7 Content | Fictional samples kept in the gallery folder | Long and extreme value tests |
+| 8 Images | 16:9 covers, 4:3 thumbnails, round photos; space kept when missing | Missing and broken picture test |
+| 9 Keyboard | The page scrolls, and its action joins the content | Simulated keyboard test |
+| 10 Feedback | Pressed, focused, disabled and working states; repeat taps ignored; motion of 150 ms, off with reduced motion | Button and motion tests |
 
-Widgets use token names, never raw colour values.
+Two exceptions: the Playbook suggests Lucide icons, but the Material set needs no extra package and suits the boards. Bottom bar labels stop growing at 1.3 times normal size so all five fit; screen readers still read them in full.
 
-## 5. Layout and type
-
-Proposals to confirm in Sprint 2, because the boards carry no measurements:
-
-- 4-point spacing grid with 20-point screen margins.
-- Card corners about 12 to 16; pill-shaped main buttons.
-- Rounded sans-serif font, name unknown (OD-04). It must also cover the launch languages.
-- Touch targets of at least 48 x 48.
-- Text contrast of at least 4.5:1. The boards' small grey captions may need darkening.
-
-## 6. Shared components
-
-App scaffold and bottom bar, app header, primary / secondary / text buttons, text field, option row, streak card, level card, progress row, entry card, date rail, category tag, mood picker, calendar, progress ring, progress bar, badge card, filter chips, period selector, line chart, settings row, statistic, message card, illustration, premium gate, and loading / empty / error views.
-
-Each component gets widget tests and reference images in both themes.
-
-## 7. Playbook topics from the project brief
-
-Applied where they do not conflict with the boards; to be completed when the PDF arrives.
-
-- [ ] Intentional alignment
-- [ ] Meaningful colour names
-- [ ] Meaningful headings
-- [ ] Consistent spacing
-- [ ] No unnecessary rounded cards
-- [ ] One icon set
-- [ ] Realistic content, separate from real user data
-- [ ] Consistent image treatment
-- [ ] Keyboard never covers fields or buttons
-- [ ] Clear feedback for each action
+Later screens must meet the same ten points.
 
 ## 8. Board details not to copy
 
