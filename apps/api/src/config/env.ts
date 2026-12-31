@@ -65,6 +65,7 @@ const schema = z
     DATA_EXPORT_MEDIA_BYTES: optional(count),
     AUTH_RATE_LIMIT_PER_MINUTE: optional(count),
     RATE_LIMIT_PER_MINUTE: optional(count),
+    TRUSTED_PROXIES: optional(z.coerce.number().int().min(0).max(10)),
     JOB_MAX_ATTEMPTS: optional(count),
   })
   .superRefine((env, ctx) => {
@@ -128,6 +129,8 @@ const schema = z
     DATA_EXPORT_MEDIA_BYTES: env.DATA_EXPORT_MEDIA_BYTES ?? 200 * 1024 * 1024,
     AUTH_RATE_LIMIT_PER_MINUTE: env.AUTH_RATE_LIMIT_PER_MINUTE ?? 10,
     RATE_LIMIT_PER_MINUTE: env.RATE_LIMIT_PER_MINUTE ?? 300,
+    // Zero believes no forwarded address, so nobody can invent one.
+    TRUSTED_PROXIES: env.TRUSTED_PROXIES ?? 0,
     JOB_MAX_ATTEMPTS: env.JOB_MAX_ATTEMPTS ?? 3,
     STORAGE_DIR:
       env.STORAGE_DIR ?? join(import.meta.dirname, '../../../../.data/media'),

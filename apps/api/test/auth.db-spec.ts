@@ -103,6 +103,7 @@ describe('accounts', () => {
     }
     expect(open.sort((a, b) => a.localeCompare(b))).toEqual([
       'get /health',
+      'get /health/jobs',
       'get /ready',
       'post /v1/auth/apple',
       'post /v1/auth/forgot-password',

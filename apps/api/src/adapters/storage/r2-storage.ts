@@ -1,6 +1,7 @@
 import { AwsClient } from 'aws4fetch';
 import type { Env } from '../../config/env.js';
 import type { ObjectStoragePort } from '../ports.js';
+import { steadyTime } from './steady-time.js';
 
 /** Cloudflare R2, or any service that speaks S3. The bucket is private. */
 export class R2Storage implements ObjectStoragePort {
@@ -24,7 +25,13 @@ export class R2Storage implements ObjectStoragePort {
   }
 
   signDownload(key: string, expiresInSeconds: number) {
-    return this.sign('GET', key, expiresInSeconds);
+    return this.sign(
+      'GET',
+      key,
+      expiresInSeconds,
+      {},
+      steadyTime(expiresInSeconds),
+    );
   }
 
   async stat(key: string) {
@@ -67,12 +74,18 @@ export class R2Storage implements ObjectStoragePort {
     key: string,
     expiresInSeconds: number,
     headers: Record<string, string> = {},
+    signedAt = new Date(),
   ): Promise<string> {
     const url = `${this.base}/${key}?X-Amz-Expires=${expiresInSeconds}`;
     const signed = await this.client.sign(url, {
       method,
       headers,
-      aws: { signQuery: true, allHeaders: true },
+      aws: {
+        signQuery: true,
+        allHeaders: true,
+        // Such as 20260525T100000Z.
+        datetime: signedAt.toISOString().replace(/[-:]|\.\d+/g, ''),
+      },
     });
     return signed.url;
   }

@@ -1,0 +1,38 @@
+# A host-neutral example of a deployment: API, worker and migrations from one
+# image. The database, storage and TLS proxy are managed services outside it.
+#
+#   docker compose -f infra/docker-compose.production.yml --env-file <file> up -d
+#
+# <file> holds IMAGE and ENV_FILE. ENV_FILE is the list of secrets written by
+# the host's secret manager; it never goes into git. Every setting is
+# explained in .env.example.
+name: beyonddiary-production
+x-api: &api
+  image: ${IMAGE:?Set IMAGE to the released image}
+  env_file: ${ENV_FILE:?Set ENV_FILE to the file with the secrets}
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+services:
+  migrate:
+    <<: *api
+    command: node dist/migrate.js
+    restart: 'no'
+  api:
+    <<: *api
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    # Only the TLS proxy on this machine reaches it. Set TRUSTED_PROXIES=1.
+    ports: ['127.0.0.1:3000:3000']
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/ready').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  worker:
+    <<: *api
+    command: node --enable-source-maps dist/worker.js
+    depends_on:
+      migrate: { condition: service_completed_successfully }

@@ -53,6 +53,18 @@ jobs:
       - run: npm run build
       - run: npm audit --audit-level=high
 
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t beyond-diary-api apps/api
+      # Without its settings it must stop and say which ones are missing.
+      - name: Refuses to start without settings
+        run: |
+          if docker run --rm beyond-diary-api > start.log 2>&1; then exit 1; fi
+          grep -q JWT_ACCESS_SECRET start.log
+
   mobile:
     runs-on: ubuntu-latest
     timeout-minutes: 30

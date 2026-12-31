@@ -28,5 +28,6 @@ describe('health', () => {
       .get('/ready')
       .expect(503);
     expect(body).toMatchObject({ error: { code: 'SERVICE_UNAVAILABLE' } });
+    await request(app.getHttpServer()).get('/health/jobs').expect(503);
   });
 });

@@ -176,4 +176,37 @@ describe('API reference', () => {
     await request(app.getHttpServer()).get('/docs-json').expect(404);
     await app.close();
   });
+
+  it('believes a forwarded address only from a trusted proxy', async () => {
+    for (const [proxies, second] of [
+      ['0', 429],
+      ['1', 409],
+    ] as const) {
+      const app = await createTestApp(
+        { RATE_LIMIT_PER_MINUTE: '1', TRUSTED_PROXIES: proxies },
+        [SampleController],
+      );
+      const get = (address: string) =>
+        request(app.getHttpServer())
+          .get('/v1/sample/conflict')
+          .set('X-Forwarded-For', address);
+      await get('203.0.113.1').expect(409);
+      await get('203.0.113.2').expect(second);
+      // The visitor can write anything before the address the proxy adds.
+      await get('198.51.100.9, 203.0.113.1').expect(429);
+      await app.close();
+    }
+  });
+});
+
+it('answers are never kept in a cache', async () => {
+  const app = await createTestApp({}, [SampleController]);
+  const { headers } = await request(app.getHttpServer()).get(
+    '/v1/sample/conflict',
+  );
+  expect(headers).toMatchObject({
+    'cache-control': 'no-store',
+    'x-content-type-options': 'nosniff',
+  });
+  await app.close();
 });

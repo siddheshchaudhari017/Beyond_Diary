@@ -3,6 +3,7 @@ import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve, sep } from 'node:path';
 import type { Env } from '../../config/env.js';
 import type { ObjectStoragePort } from '../ports.js';
+import { steadyTime } from './steady-time.js';
 
 /**
  * Files on this computer, for development and tests. Links are signed and
@@ -87,7 +88,8 @@ export class LocalStorage implements ObjectStoragePort {
     expiresIn: number,
     contentType: string,
   ): string {
-    const expires = String(Math.floor(Date.now() / 1000) + expiresIn);
+    const from = method === 'GET' ? +steadyTime(expiresIn) : Date.now();
+    const expires = String(Math.floor(from / 1000) + expiresIn);
     const signature = this.signature(method, key, expires, contentType);
     const url = new URL(`/v1/files/${key}`, this.env.PUBLIC_API_BASE_URL);
     url.search = new URLSearchParams({ expires, signature }).toString();

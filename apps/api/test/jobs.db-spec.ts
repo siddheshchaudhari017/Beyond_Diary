@@ -2,6 +2,7 @@ import { Logger } from '@nestjs/common';
 import type { INestApplicationContext, Type } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { sql } from 'kysely';
+import request from 'supertest';
 import { ConfigModule } from '../src/config/config.module.js';
 import { DatabaseModule } from '../src/database/database.module.js';
 import type { Database } from '../src/database/database.module.js';
@@ -16,7 +17,7 @@ import { JobRunner } from '../src/modules/jobs/job-runner.js';
 import { JobsModule } from '../src/modules/jobs/jobs.module.js';
 import { JobsRepository } from '../src/modules/jobs/jobs.repository.js';
 import { expectOwnerOnly } from './support/ownership.js';
-import { testEnv } from './support/test-app.js';
+import { createTestApp, testEnv } from './support/test-app.js';
 import { createTestDatabase, createUser } from './support/test-database.js';
 import type { TestDatabase } from './support/test-database.js';
 
@@ -231,6 +232,33 @@ describe('jobs', () => {
     const write = vi.fn(async () => {});
     await expect(writeForActiveUser(db, userId, write)).rejects.toThrow();
     expect(write).not.toHaveBeenCalled();
+  });
+
+  it('tells monitoring when jobs wait too long', async () => {
+    await db.deleteFrom('jobs').execute();
+    const app = await createTestApp({ DATABASE_URL: database.url });
+    try {
+      const check = () => request(app.getHttpServer()).get('/health/jobs');
+      const waiting = (minutes: number) =>
+        db
+          .insertInto('jobs')
+          .values({
+            user_id: userId,
+            job_type: 'monitored',
+            status: 'queued',
+            run_after: new Date(Date.now() - minutes * 60_000),
+          })
+          .execute();
+      await waiting(5);
+      await waiting(-60);
+      await check().expect(200, { status: 'ok' });
+      await waiting(15);
+      const { text } = await check().expect(503);
+      expect(text).not.toContain(userId);
+    } finally {
+      await app.close();
+      await db.deleteFrom('jobs').execute();
+    }
   });
 
   describe('ownership kit', () => {
