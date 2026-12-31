@@ -80,7 +80,7 @@ function checked(
   memories: SourceMemory[],
 ): Draft | null {
   const source = memories
-    .map((m) => `${longDate(m.date, voice.language)} ${m.date} ${m.text}`)
+    .map((m) => `${longDate(m.date, voice.language)} ${m.text}`)
     .concat(memories.map((m) => m.milestone ?? ''))
     .join('\n');
   const content = reply.content.trim();

@@ -59,6 +59,10 @@ const schema = z
     SMTP_PASS: optional(text),
     SMTP_FROM: optional(text),
     SOCIAL_LOGIN: optional(z.enum(['off', 'mock'])),
+    BILLING: optional(z.enum(['off', 'mock'])),
+    PREMIUM_PRODUCT_ID: optional(text),
+    FCM_SERVICE_ACCOUNT: optional(text),
+    DATA_EXPORT_MEDIA_BYTES: optional(count),
     AUTH_RATE_LIMIT_PER_MINUTE: optional(count),
     RATE_LIMIT_PER_MINUTE: optional(count),
     JOB_MAX_ATTEMPTS: optional(count),
@@ -89,6 +93,13 @@ const schema = z
         message: `mock would let anyone sign in, so it is refused in ${env.NODE_ENV}`,
       });
     }
+    if (env.BILLING === 'mock') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['BILLING'],
+        message: `mock would give Premium away, so it is refused in ${env.NODE_ENV}`,
+      });
+    }
     const url = new URL(env.PUBLIC_API_BASE_URL);
     if (url.protocol !== 'https:' || url.hostname === 'localhost') {
       ctx.addIssue({
@@ -111,6 +122,10 @@ const schema = z
     SMTP_FROM: env.SMTP_FROM ?? 'Beyond Diary <no-reply@example.com>',
     SOCIAL_LOGIN:
       env.SOCIAL_LOGIN ?? (env.NODE_ENV === 'development' ? 'mock' : 'off'),
+    BILLING: env.BILLING ?? (env.NODE_ENV === 'development' ? 'mock' : 'off'),
+    // The store listing decides the real name.
+    PREMIUM_PRODUCT_ID: env.PREMIUM_PRODUCT_ID ?? 'premium_export',
+    DATA_EXPORT_MEDIA_BYTES: env.DATA_EXPORT_MEDIA_BYTES ?? 200 * 1024 * 1024,
     AUTH_RATE_LIMIT_PER_MINUTE: env.AUTH_RATE_LIMIT_PER_MINUTE ?? 10,
     RATE_LIMIT_PER_MINUTE: env.RATE_LIMIT_PER_MINUTE ?? 300,
     JOB_MAX_ATTEMPTS: env.JOB_MAX_ATTEMPTS ?? 3,

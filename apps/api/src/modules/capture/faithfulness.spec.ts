@@ -1,4 +1,4 @@
-import { addsFacts, isNamed, isSupported } from './faithfulness.js';
+import { addsFacts, addsNames, isNamed, isSupported } from './faithfulness.js';
 
 const RAW = 'completed my placement interview today, then tea with rohan';
 
@@ -37,4 +37,14 @@ describe('faithfulness', () => {
     expect(isSupported('इंटरव्यू पूरा', 'आज मेरा इंटरव्यू पूरा हुआ')).toBe(true);
     expect(isNamed('रोहन', 'रोहन के साथ चाय पी')).toBe(true);
   });
+});
+
+describe('numbers', () => {
+  it.each([
+    ['I won 12 prizes.', 'born in 2012', true],
+    ['I paid 5000 rupees.', 'paid 5,000 rupees', false],
+    ['I ran 3.5 km.', 'ran 3.5 km', false],
+  ])('%s from "%s"', (text, source, adds) =>
+    expect(addsNames(text, source)).toBe(adds),
+  );
 });

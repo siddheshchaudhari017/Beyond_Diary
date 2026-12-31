@@ -10,12 +10,16 @@ import {
   MissingSpeechToText,
 } from './ai/missing.js';
 import { SmtpMail } from './mail/smtp-mail.js';
+import { MockBilling } from './billing/mock-billing.js';
+import { FcmPush } from './push/fcm-push.js';
 import {
+  BILLING,
   EMBEDDING,
   IDENTITY,
   LLM,
   MAIL,
   OBJECT_STORAGE,
+  PUSH,
   SPEECH_TO_TEXT,
 } from './ports.js';
 import { LocalStorage } from './storage/local-storage.js';
@@ -52,6 +56,20 @@ import { R2Storage } from './storage/r2-storage.js';
         env.COHERE_API_KEY ? new CohereEmbedding(env) : new MissingEmbedding(),
     },
     {
+      provide: PUSH,
+      inject: [ENV],
+      // Null until the project has Firebase. Email reminders still work.
+      useFactory: (env: Env) =>
+        env.FCM_SERVICE_ACCOUNT ? new FcmPush(env.FCM_SERVICE_ACCOUNT) : null,
+    },
+    {
+      provide: BILLING,
+      inject: [ENV],
+      // Null until the store accounts exist.
+      useFactory: (env: Env) =>
+        env.BILLING === 'mock' ? new MockBilling() : null,
+    },
+    {
       provide: IDENTITY,
       inject: [ENV],
       // Null until real Google and Apple sign-in are added.
@@ -59,6 +77,15 @@ import { R2Storage } from './storage/r2-storage.js';
         env.SOCIAL_LOGIN === 'mock' ? new MockIdentity() : null,
     },
   ],
-  exports: [MAIL, IDENTITY, OBJECT_STORAGE, LLM, SPEECH_TO_TEXT, EMBEDDING],
+  exports: [
+    MAIL,
+    IDENTITY,
+    OBJECT_STORAGE,
+    LLM,
+    SPEECH_TO_TEXT,
+    EMBEDDING,
+    PUSH,
+    BILLING,
+  ],
 })
 export class AdaptersModule {}

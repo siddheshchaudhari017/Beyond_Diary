@@ -7,6 +7,9 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['test/**/*.db-spec.ts'],
+    // Each file runs its own API and worker. More would use up the database's
+    // connections.
+    maxWorkers: 4,
     testTimeout: 30_000,
     hookTimeout: 30_000,
   },

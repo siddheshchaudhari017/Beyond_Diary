@@ -43,12 +43,15 @@ export const tellingWords = (text: string): string[] => [
 export const addsFacts = (refined: string, source: string): boolean =>
   refined.length > source.length * 2 + 200 || addsNames(refined, source);
 
+/** Whole numbers, so 12 is not found inside 2012. "5,000" equals "5000". */
+const numbersIn = (text: string): string[] =>
+  text.replace(/(?<=\d)[,.](?=\d{3}\b)/g, '').match(/\d+/g) ?? [];
+
 /** True when the text has a name or a number that the source does not have. */
 export function addsNames(refined: string, source: string): boolean {
   const known = new Set(words(source));
-  if ((refined.match(/\d+/g) ?? []).some((n) => !source.includes(n))) {
-    return true;
-  }
+  const numbers = new Set(numbersIn(source));
+  if (numbersIn(refined).some((number) => !numbers.has(number))) return true;
   // A capital inside a sentence marks a name. "I" is not one.
   const names = refined.match(/(?<=[\p{Ll},;:] )\p{Lu}[\p{L}\p{M}]+/gu) ?? [];
   return names.some((name) => !known.has(name.toLowerCase()));
