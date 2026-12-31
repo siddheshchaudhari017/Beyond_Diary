@@ -10,6 +10,8 @@ class ApiException implements Exception {
   static const conflict = 'CONFLICT';
   static const invalid = 'VALIDATION_ERROR';
   static const rateLimited = 'RATE_LIMITED';
+  static const notFound = 'NOT_FOUND';
+  static const aiUnavailable = 'AI_UNAVAILABLE';
   static const unknown = 'INTERNAL_ERROR';
 
   final String code;

@@ -214,6 +214,7 @@ class IconCard extends StatelessWidget {
     required this.body,
     this.trailing,
     this.onTap,
+    this.color,
     super.key,
   });
 
@@ -222,12 +223,14 @@ class IconCard extends StatelessWidget {
   final String body;
   final Widget? trailing;
   final VoidCallback? onTap;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     return AppCard(
       onTap: onTap,
+      color: color,
       child: Row(
         children: [
           DecoratedBox(

@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/features/settings/preferences.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,7 +44,7 @@ class AppShell extends ConsumerWidget {
         if (!didPop) _open(0);
       },
       child: Scaffold(
-        body: shell,
+        body: _TabChange(index: shell.currentIndex, child: shell),
         bottomNavigationBar: Material(
           color: c.surface,
           shape: Border(top: BorderSide(color: c.border)),
@@ -74,6 +77,55 @@ class AppShell extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// A short fade and rise when another tab opens.
+class _TabChange extends StatefulWidget {
+  const _TabChange({required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  State<_TabChange> createState() => _TabChangeState();
+}
+
+class _TabChangeState extends State<_TabChange>
+    with SingleTickerProviderStateMixin {
+  late final _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 220),
+    value: 1,
+  );
+  late final _progress = _controller.drive(
+    CurveTween(curve: Curves.easeOutCubic),
+  );
+
+  @override
+  void didUpdateWidget(_TabChange oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.index != widget.index &&
+        !MediaQuery.disableAnimationsOf(context)) {
+      _controller.forward(from: 0.2);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: _progress,
+    child: SlideTransition(
+      position: _progress.drive(
+        Tween(begin: const Offset(0, 0.015), end: Offset.zero),
+      ),
+      child: widget.child,
+    ),
+  );
 }
 
 class _Tab extends StatelessWidget {
@@ -154,7 +206,10 @@ class _AddButton extends StatelessWidget {
               ),
               child: InkWell(
                 customBorder: const CircleBorder(),
-                onTap: () => context.push(AppRoutes.capture),
+                onTap: () {
+                  unawaited(HapticFeedback.lightImpact());
+                  context.push(AppRoutes.capture);
+                },
                 child: Icon(AppIcons.add, color: c.onBrand, size: 28),
               ),
             ),

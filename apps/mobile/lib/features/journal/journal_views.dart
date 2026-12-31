@@ -1,3 +1,4 @@
+import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -6,42 +7,58 @@ import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/core/design/components/entry_card.dart';
 import 'package:beyond_diary/core/design/components/mood.dart';
+import 'package:beyond_diary/core/design/components/motion.dart';
+import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-typedef JournalItem = ({
-  DateTime date,
-  String title,
-  String category,
-  bool bookmarked,
-});
-
-/// Board screen 7. Drawn only; connected in Sprint 8.
+/// Board screen 7.
 class TimelineView extends StatelessWidget {
   const TimelineView({
     required this.entries,
     required this.onEntry,
-    required this.onSearch,
     required this.onCalendar,
+    required this.bookmarksOnly,
+    required this.onBookmarksOnly,
+    this.onSearch,
+    this.onNearEnd,
+    this.onRefresh,
+    this.status,
     super.key,
   });
 
-  final List<JournalItem> entries;
-  final ValueChanged<JournalItem> onEntry;
-  final VoidCallback onSearch;
+  final List<EntrySummary> entries;
+  final ValueChanged<EntrySummary> onEntry;
+  final VoidCallback? onSearch;
   final VoidCallback onCalendar;
+  final bool bookmarksOnly;
+  final ValueChanged<bool> onBookmarksOnly;
+  final VoidCallback? onNearEnd;
+  final Future<void> Function()? onRefresh;
+
+  /// Shown after the entries: loading, an error, or that there are none.
+  final Widget? status;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AppPage(
       title: l10n.timelineTitle,
+      onNearEnd: onNearEnd,
+      onRefresh: onRefresh,
       actions: [
+        if (onSearch != null)
+          AppIconButton(
+            icon: AppIcons.search,
+            label: l10n.actionSearch,
+            onPressed: onSearch,
+          ),
         AppIconButton(
-          icon: AppIcons.search,
-          label: l10n.actionSearch,
-          onPressed: onSearch,
+          icon: bookmarksOnly ? AppIcons.starSelected : AppIcons.star,
+          label: l10n.journalSavedOnly,
+          selected: bookmarksOnly,
+          onPressed: () => onBookmarksOnly(!bookmarksOnly),
         ),
         AppIconButton(
           icon: AppIcons.calendar,
@@ -49,8 +66,11 @@ class TimelineView extends StatelessWidget {
           onPressed: onCalendar,
         ),
       ],
-      children: [
-        Stack(
+      itemCount: entries.length + (status == null ? 0 : 1),
+      itemBuilder: (context, index) {
+        if (index == entries.length) return status!;
+        final entry = entries[index];
+        return Stack(
           children: [
             // The rail behind the date markers.
             PositionedDirectional(
@@ -60,52 +80,57 @@ class TimelineView extends StatelessWidget {
               width: 2,
               child: ColoredBox(color: context.colors.border),
             ),
-            Column(
-              children: [
-                for (final entry in entries)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.lg),
-                    child: EntryCard(
-                      date: entry.date,
-                      title: entry.title,
-                      category: entry.category,
-                      bookmarked: entry.bookmarked,
-                      onTap: () => onEntry(entry),
-                    ),
-                  ),
-              ],
+            AppEntrance(
+              key: ValueKey(entry.id),
+              order: index < 6 ? index : 0,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.lg),
+                child: _card(context, entry, onEntry),
+              ),
             ),
           ],
-        ),
-      ],
+        );
+      },
+      children: const [],
     );
   }
 }
 
-/// Board screen 8. Drawn only; connected in Sprint 8.
+Widget _card(
+  BuildContext context,
+  EntrySummary entry,
+  ValueChanged<EntrySummary> onEntry,
+) => EntryCard(
+  date: entry.date,
+  title: entry.title,
+  category: entry.category?.label(AppLocalizations.of(context)),
+  mood: entry.feeling?.mood,
+  bookmarked: entry.bookmarked,
+  onTap: () => onEntry(entry),
+);
+
+/// Board screen 8.
 class CalendarView extends StatelessWidget {
   const CalendarView({
     required this.month,
     required this.moods,
     required this.selected,
-    required this.entries,
+    required this.dayContent,
     required this.onDay,
     required this.onMonth,
-    required this.onEntry,
     super.key,
   });
 
   final DateTime month;
 
-  /// By day of the month.
-  final Map<int, Mood> moods;
-  final int selected;
+  /// The days with an entry. A day without a mood has a plain dot.
+  final Map<int, Mood?> moods;
+  final int? selected;
 
-  /// Written on the selected day.
-  final List<JournalItem> entries;
+  /// What was written on the selected day.
+  final Widget dayContent;
   final ValueChanged<int> onDay;
   final ValueChanged<DateTime> onMonth;
-  final ValueChanged<JournalItem> onEntry;
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +150,13 @@ class CalendarView extends StatelessWidget {
       return Semantics(
         button: true,
         selected: chosen,
-        label: mood == null ? date : '$date, ${mood.label(l10n)}',
+        label: [
+          date,
+          if (mood != null)
+            mood.label(l10n)
+          else if (moods.containsKey(day))
+            l10n.calendarHasEntry,
+        ].join(', '),
         excludeSemantics: true,
         onTap: () => onDay(day),
         child: InkWell(
@@ -152,10 +183,14 @@ class CalendarView extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (mood == null)
-                    const SizedBox(height: 14)
-                  else
-                    Icon(mood.icon, size: 14, color: mood.color(c)),
+                  SizedBox(
+                    height: 16,
+                    child: mood != null
+                        ? MoodIcon(mood, size: 16)
+                        : moods.containsKey(day)
+                        ? Icon(AppIcons.dot, size: 8, color: c.textSecondary)
+                        : null,
+                  ),
                 ],
               ),
             ),
@@ -222,7 +257,7 @@ class CalendarView extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(mood.icon, size: 16, color: mood.color(c)),
+                  ExcludeSemantics(child: MoodIcon(mood, size: 18)),
                   const SizedBox(width: AppSpacing.xs),
                   Text(mood.label(l10n), style: context.text.titleSmall),
                 ],
@@ -230,23 +265,40 @@ class CalendarView extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.lg),
-        for (final entry in entries)
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: EntryCard(
-              date: entry.date,
-              title: entry.title,
-              category: entry.category,
-              bookmarked: entry.bookmarked,
-              onTap: () => onEntry(entry),
-            ),
-          ),
+        dayContent,
       ],
     );
   }
 }
 
-/// Board screen 9. Drawn only; connected in Sprint 8.
+/// The entries of one day, below the calendar.
+class DayEntries extends StatelessWidget {
+  const DayEntries({required this.entries, required this.onEntry, super.key});
+
+  final List<EntrySummary> entries;
+  final ValueChanged<EntrySummary> onEntry;
+
+  @override
+  Widget build(BuildContext context) => entries.isEmpty
+      ? Text(
+          AppLocalizations.of(context).calendarNoEntry,
+          style: context.text.bodyLarge?.copyWith(
+            color: context.colors.textSecondary,
+          ),
+          textAlign: TextAlign.center,
+        )
+      : Column(
+          children: [
+            for (final entry in entries)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                child: _card(context, entry, onEntry),
+              ),
+          ],
+        );
+}
+
+/// Board screen 9. Only moments that really happened are listed (OD-16).
 class MilestonesView extends StatelessWidget {
   const MilestonesView({
     required this.milestones,
@@ -254,29 +306,34 @@ class MilestonesView extends StatelessWidget {
     super.key,
   });
 
-  /// A milestone without a date has not happened yet.
-  final List<({IconData icon, String name, DateTime? date})> milestones;
-  final ValueChanged<String> onOpen;
+  final List<Milestone> milestones;
+  final ValueChanged<Milestone> onOpen;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     return AppPage(
-      title: l10n.milestonesTitle,
-      children: [
-        for (final item in milestones)
-          Padding(
+      title: AppLocalizations.of(context).milestonesTitle,
+      itemCount: milestones.length,
+      itemBuilder: (_, index) {
+        final item = milestones[index];
+        return AppEntrance(
+          order: index < 6 ? index : 0,
+          child: Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),
             child: IconCard(
-              icon: item.icon,
-              title: item.name,
-              body: item.date == null
-                  ? l10n.milestoneUpcoming
-                  : DateFormat.yMMMd(locale).format(item.date!),
-              onTap: () => onOpen(item.name),
+              icon: AppIcons.achievement,
+              color: context.colors.warningSurface,
+              title: item.title,
+              body: DateFormat.yMMMd(locale).format(item.date),
+              onTap: item.entryId == null ? null : () => onOpen(item),
             ),
           ),
+        );
+      },
+      children: const [
+        AppArtwork(AppArt.boyCelebrating, height: 160),
+        SizedBox(height: AppSpacing.lg),
       ],
     );
   }

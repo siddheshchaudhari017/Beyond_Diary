@@ -1,3 +1,4 @@
+import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,6 +12,10 @@ class AppPage extends StatelessWidget {
     this.title,
     this.actions,
     this.action,
+    this.itemCount = 0,
+    this.itemBuilder,
+    this.onNearEnd,
+    this.onRefresh,
     super.key,
   });
 
@@ -18,6 +23,16 @@ class AppPage extends StatelessWidget {
   final List<Widget>? actions;
   final List<Widget> children;
   final Widget? action;
+
+  /// A long list after [children], built only as it comes into view.
+  final int itemCount;
+  final IndexedWidgetBuilder? itemBuilder;
+
+  /// The user is close to the end, so more can be loaded.
+  final VoidCallback? onNearEnd;
+
+  /// Pulling the page down loads it again.
+  final Future<void> Function()? onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -27,6 +42,61 @@ class AppPage extends StatelessWidget {
         child: child,
       ),
     );
+    const side = AppSpacing.page;
+    final scroll = CustomScrollView(
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      physics: onRefresh == null ? null : const AlwaysScrollableScrollPhysics(),
+      slivers: [
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(
+            side,
+            side,
+            side,
+            itemBuilder == null ? side : 0,
+          ),
+          sliver: SliverToBoxAdapter(
+            child: readable(
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: children,
+              ),
+            ),
+          ),
+        ),
+        if (itemBuilder case final build?)
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(side, 0, side, side),
+            sliver: SliverList.builder(
+              itemCount: itemCount,
+              itemBuilder: (context, index) => readable(build(context, index)),
+            ),
+          ),
+        if (action != null)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(side, 0, side, side),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: AppSizes.maxContentWidth,
+                  ),
+                  child: action,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+    final body = onRefresh == null
+        ? scroll
+        : RefreshIndicator(
+            onRefresh: onRefresh!,
+            color: context.colors.brandText,
+            backgroundColor: context.colors.surface,
+            child: scroll,
+          );
     return Scaffold(
       appBar: title == null && actions == null
           ? null
@@ -37,43 +107,15 @@ class AppPage extends StatelessWidget {
               actions: actions,
             ),
       body: SafeArea(
-        child: CustomScrollView(
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.all(AppSpacing.page),
-              sliver: SliverToBoxAdapter(
-                child: readable(
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: children,
-                  ),
-                ),
+        child: onNearEnd == null
+            ? body
+            : NotificationListener<ScrollNotification>(
+                onNotification: (notice) {
+                  if (notice.metrics.extentAfter < 600) onNearEnd!();
+                  return false;
+                },
+                child: body,
               ),
-            ),
-            if (action != null)
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.page,
-                      0,
-                      AppSpacing.page,
-                      AppSpacing.page,
-                    ),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        maxWidth: AppSizes.maxContentWidth,
-                      ),
-                      child: action,
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
       ),
     );
   }

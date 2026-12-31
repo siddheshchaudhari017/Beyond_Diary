@@ -22,6 +22,8 @@ void main() {
       SampleScreenPage(screen),
       theme: theme,
       textScale: textScale,
+      // The microphone never rests otherwise.
+      reduceMotion: true,
       fullPage: true,
     );
     await loadArt(tester);
@@ -64,10 +66,11 @@ void main() {
   testWidgets('the gallery opens every screen, marked as a sample', (
     tester,
   ) async {
-    setScreen(tester, const Size(390, 1400));
+    setScreen(tester, const Size(390, 1500));
     await pumpThemed(
       tester,
       const GalleryPage(initial: GallerySection.screens),
+      reduceMotion: true,
       fullPage: true,
     );
     for (final screen in SampleScreen.values) {
@@ -102,14 +105,14 @@ void main() {
   ) async {
     setScreen(tester, const Size(390, 1000));
     await open(tester, SampleScreen.preview);
-    await tester.tap(find.text('Great'));
+    await tester.tap(find.text('Happy'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Okay'));
+    await tester.tap(find.text('Tired'));
     await tester.pumpAndSettle();
-    expect(find.text('Okay'), findsOneWidget);
-    await tester.tap(find.byType(Switch));
+    expect(find.text('Tired'), findsOneWidget);
+    await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();
-    expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+    expect(tester.widget<Switch>(find.byType(Switch).first).value, isFalse);
     expect(find.byType(AppButton), findsOneWidget);
   });
 

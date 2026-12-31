@@ -2,35 +2,39 @@ import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
+import 'package:beyond_diary/core/design/components/app_button.dart';
 import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
+import 'package:beyond_diary/core/design/components/motion.dart';
 import 'package:beyond_diary/core/design/components/night_scope.dart';
+import 'package:beyond_diary/features/progress/progress.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-typedef Achievement = ({
-  String name,
-  String description,
-  int current,
-  int goal,
-});
-
-/// Board screen 13. Drawn only; connected in Sprint 8.
+/// Board screen 13.
 class StreakView extends StatelessWidget {
   const StreakView({
     required this.days,
+    required this.best,
     required this.week,
     required this.rewards,
+    required this.onAll,
     super.key,
   });
 
   final int days;
 
+  /// The longest streak so far.
+  final int best;
+
   /// Monday first: whether each day has an entry.
   final List<bool> week;
+
+  /// The next badges to earn.
   final List<Achievement> rewards;
+  final VoidCallback onAll;
 
   @override
   Widget build(BuildContext context) =>
@@ -51,10 +55,16 @@ class StreakView extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         Text(
-          l10n.streakPraise,
+          days == 0 ? l10n.streakStart : l10n.streakPraise,
           style: context.text.bodyLarge,
           textAlign: TextAlign.center,
         ),
+        if (best > days)
+          Text(
+            l10n.streakBest(best),
+            style: context.text.bodyMedium?.copyWith(color: c.textSecondary),
+            textAlign: TextAlign.center,
+          ),
         const SizedBox(height: AppSpacing.xl),
         Row(
           children: [
@@ -86,7 +96,17 @@ class StreakView extends StatelessWidget {
         ),
         AppSection(
           title: l10n.streakRewards,
-          children: [for (final reward in rewards) _badge(reward)],
+          children: [
+            for (final reward in rewards) _badge(reward),
+            AppButton(
+              label: l10n.achievementsOpen,
+              style: AppButtonStyle.tonal,
+              onPressed: () {
+                onAll();
+                return null;
+              },
+            ),
+          ],
         ),
       ],
     );
@@ -100,11 +120,11 @@ Widget _badge(Achievement item) => Padding(
     description: item.description,
     current: item.current,
     goal: item.goal,
-    unlocked: item.current >= item.goal,
+    unlocked: item.unlocked,
   ),
 );
 
-/// Board screen 14. Drawn only; connected in Sprint 8.
+/// Board screen 14.
 class AchievementsView extends StatefulWidget {
   const AchievementsView({required this.achievements, super.key});
 
@@ -135,8 +155,8 @@ class _AchievementsViewState extends State<AchievementsView> {
         ),
         const SizedBox(height: AppSpacing.md),
         for (final item in widget.achievements)
-          if (_unlocked == null || _unlocked == (item.current >= item.goal))
-            _badge(item),
+          if (_unlocked == null || _unlocked == item.unlocked)
+            AppEntrance(key: ValueKey(item.name), child: _badge(item)),
       ],
     );
   }

@@ -2,6 +2,7 @@ import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
+import 'package:beyond_diary/core/design/components/mood.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +14,7 @@ class EntryCard extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.category,
+    this.mood,
     this.bookmarked = false,
     super.key,
   });
@@ -20,6 +22,7 @@ class EntryCard extends StatelessWidget {
   final DateTime date;
   final String title;
   final String? category;
+  final Mood? mood;
   final bool bookmarked;
   final VoidCallback onTap;
 
@@ -69,9 +72,18 @@ class EntryCard extends StatelessWidget {
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      if (category != null) ...[
+                      if (category != null || mood != null) ...[
                         const SizedBox(height: AppSpacing.sm),
-                        AppTag(category!),
+                        Row(
+                          children: [
+                            if (mood != null) ...[
+                              MoodIcon(mood!, size: AppSizes.iconSmall),
+                              const SizedBox(width: AppSpacing.sm),
+                            ],
+                            if (category != null)
+                              Flexible(child: AppTag(category!)),
+                          ],
+                        ),
                       ],
                     ],
                   ),

@@ -193,6 +193,27 @@ class AppColors extends ThemeExtension<AppColors> {
       t < 0.5 || other == null ? this : other;
 }
 
+/// The smiling microphone keeps its own colours in every theme.
+class MicColors {
+  const MicColors();
+
+  final outline = const Color(0xFF3B2A78);
+  final metal = const Color(0xFF7A63C7);
+  final light = const Color(0xFFE9E2FB);
+  final body = const Color(0xFFC3B4EE);
+  final shade = const Color(0xFF9C88DA);
+  final phones = const Color(0xFF6A4FC0);
+  final ink = const Color(0xFF231A45);
+  final shine = const Color(0xFFFFFFFF);
+  final cheek = const Color(0xFFF2A0B9);
+  final mouth = const Color(0xFFB8335A);
+
+  /// The sound waves and the round button.
+  static const wave = Color(0xFFD9447A);
+  static const button = Color(0xFFD3364A);
+  static const buttonRing = Color(0xFFF7C9CF);
+}
+
 /// Fixed by Google for its logo, in both themes.
 abstract final class GoogleColors {
   static const blue = Color(0xFF4285F4);

@@ -7,6 +7,7 @@ import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
 import 'package:beyond_diary/core/design/components/app_notice.dart';
 import 'package:beyond_diary/core/design/components/app_text_field.dart';
+import 'package:beyond_diary/core/design/error_text.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
 import 'package:beyond_diary/features/auth/application/auth_controller.dart';
 import 'package:beyond_diary/features/auth/data/auth_repository.dart';
@@ -61,16 +62,11 @@ mixin AuthFormState<T extends ConsumerStatefulWidget> on ConsumerState<T> {
   }
 
   String _explain(Exception error, Map<String, String> messages) {
-    // Not from the server: for example, secure storage is unavailable.
-    if (error is! ApiException) return l10n.errorUnknown;
     // The server checks addresses more strictly than this form.
-    if (error.fields.contains('email')) return l10n.errorEmail;
-    return messages[error.code] ??
-        switch (error.code) {
-          ApiException.offline => l10n.errorOffline,
-          ApiException.rateLimited => l10n.errorTooMany,
-          _ => l10n.errorUnknown,
-        };
+    if (error is ApiException && error.fields.contains('email')) {
+      return l10n.errorEmail;
+    }
+    return errorText(l10n, error, messages);
   }
 
   String? checkEmail(String? value) =>

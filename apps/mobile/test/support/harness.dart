@@ -3,6 +3,8 @@ import 'package:beyond_diary/core/config/public_config.dart';
 import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_theme.dart';
 import 'package:beyond_diary/core/design/theme_controller.dart';
+import 'package:beyond_diary/core/device/device_files.dart';
+import 'package:beyond_diary/core/device/voice_recorder.dart';
 import 'package:beyond_diary/core/network/api_client.dart';
 import 'package:beyond_diary/core/storage/token_store.dart';
 import 'package:beyond_diary/features/auth/data/auth_repository.dart';
@@ -15,6 +17,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_api.dart';
+import 'fake_device.dart';
 
 /// Pictures load outside the test clock, so load them before looking.
 Future<void> loadArt(WidgetTester tester) => tester.runAsync(() async {
@@ -37,6 +40,7 @@ void setScreen(WidgetTester tester, Size size) {
 Future<void> pumpApp(
   WidgetTester tester, {
   FakeApi? api,
+  FakeDevice? device,
   bool? signedIn = true,
   bool firstStart = false,
   bool website = false,
@@ -51,6 +55,7 @@ Future<void> pumpApp(
       if (signedIn) 'session': '{"access":"access-0","refresh":"refresh-0"}',
     });
   }
+  final phone = device ?? FakeDevice();
   final tokens = await TokenStore.load(
     const FlutterSecureStorage(),
     preferences,
@@ -66,6 +71,8 @@ Future<void> pumpApp(
         ),
         onboardEveryVisitProvider.overrideWithValue(website),
         tokenStoreProvider.overrideWithValue(tokens),
+        voiceRecorderProvider.overrideWithValue(() => phone.newRecorder()),
+        deviceFilesProvider.overrideWithValue(phone),
         httpAdapterProvider.overrideWithValue(api ?? FakeApi()),
         timezoneProvider.overrideWithValue(() async => 'Asia/Kolkata'),
       ],

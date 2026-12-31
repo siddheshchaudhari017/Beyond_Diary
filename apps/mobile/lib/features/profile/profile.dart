@@ -1,5 +1,6 @@
 import 'package:beyond_diary/core/network/api_client.dart';
-import 'package:beyond_diary/features/auth/application/auth_controller.dart';
+import 'package:beyond_diary/features/journal/journal.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class Profile {
@@ -14,7 +15,9 @@ class Profile {
     required this.milestones,
     required this.level,
     required this.xp,
+    required this.xpGoal,
     this.tagline,
+    this.photoUrl,
   });
 
   factory Profile.fromJson(Map<String, dynamic> json) {
@@ -32,6 +35,8 @@ class Profile {
       milestones: stats['milestones'] as int,
       level: progress['level'] as int,
       xp: progress['xp'] as int,
+      xpGoal: progress['xpToNext'] as int?,
+      photoUrl: json['photoUrl'] as String?,
     );
   }
 
@@ -48,11 +53,19 @@ class Profile {
   final int milestones;
   final int level;
   final int xp;
+
+  /// The XP at which the next level starts.
+  final int? xpGoal;
+
+  /// Works for a few minutes only.
+  final String? photoUrl;
+
+  ImageProvider? get photo => photoUrl == null ? null : NetworkImage(photoUrl!);
 }
 
 /// The signed-in user. Loaded again after every sign-in or sign-out, so one
 /// person never sees another's details.
 final profileProvider = FutureProvider.autoDispose<Profile>((ref) async {
-  ref.watch(authControllerProvider);
+  ref.watch(diaryChangesProvider);
   return Profile.fromJson(await ref.watch(apiClientProvider).get('me'));
 });

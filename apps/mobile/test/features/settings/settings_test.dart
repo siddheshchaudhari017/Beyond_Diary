@@ -50,7 +50,7 @@ void main() {
     AppColors shown() => tester.element(find.byType(AppShell)).colors;
     await openSettings(tester);
     for (final (name, colors) in [
-      ('Cartoon', AppColors.cartoon),
+      ('Light', AppColors.light),
       ('Dark', AppColors.dark),
     ]) {
       await press(tester, find.text('Theme'));
@@ -58,7 +58,7 @@ void main() {
       expect(tester.element(find.byType(SettingsPage)).colors, colors);
     }
     expect(saved(), [
-      {'theme': 'cartoon'},
+      {'theme': 'light'},
       {'theme': 'dark'},
     ]);
 
@@ -127,7 +127,7 @@ void main() {
     await press(tester, find.text('Theme'));
     await press(tester, find.text('Dark'));
     expect(find.byType(SnackBar), findsOneWidget);
-    expect(tester.element(find.byType(SettingsPage)).colors, AppColors.light);
+    expect(tester.element(find.byType(SettingsPage)).colors, AppColors.cartoon);
   });
 
   testWidgets('Settings that cannot load offer a retry; Log out stays', (

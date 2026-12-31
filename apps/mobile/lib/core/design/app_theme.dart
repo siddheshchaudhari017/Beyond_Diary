@@ -52,6 +52,14 @@ ThemeData _buildTheme(AppColors c, Brightness brightness) {
     fontFamily: 'Figtree',
     textTheme: text,
     extensions: [c],
+    // iPhones are left out, so they keep their own swipe back.
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
+        TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+      },
+    ),
     scaffoldBackgroundColor: c.background,
     focusColor: c.focus.withValues(alpha: 0.16),
     colorScheme: ColorScheme(

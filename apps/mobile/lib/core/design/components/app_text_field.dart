@@ -17,6 +17,8 @@ class AppTextField extends StatefulWidget {
     this.errorText,
     this.isPassword = false,
     this.maxLines = 1,
+    this.minLines,
+    this.autofocus = false,
     this.keyboardType,
     this.textInputAction,
     this.autofillHints,
@@ -35,6 +37,8 @@ class AppTextField extends StatefulWidget {
 
   /// Null lets the field grow with its content.
   final int? maxLines;
+  final int? minLines;
+  final bool autofocus;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final Iterable<String>? autofillHints;
@@ -58,6 +62,8 @@ class _AppTextFieldState extends State<AppTextField> {
       enableSuggestions: !widget.isPassword,
       autocorrect: !widget.isPassword,
       maxLines: widget.isPassword ? 1 : widget.maxLines,
+      minLines: widget.minLines,
+      autofocus: widget.autofocus,
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
       autofillHints: widget.autofillHints,

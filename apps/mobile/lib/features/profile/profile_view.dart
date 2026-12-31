@@ -1,4 +1,4 @@
-import 'package:beyond_diary/core/design/components/app_status_view.dart';
+import 'package:beyond_diary/core/design/components/async_view.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
@@ -11,23 +11,10 @@ class ProfileView extends ConsumerWidget {
   final Widget Function(BuildContext context, Profile profile) builder;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    return switch (ref.watch(profileProvider)) {
-      AsyncValue(:final value?) => builder(context, value),
-      AsyncValue(hasError: true) => AppStatusView.error(
-        title: l10n.profileLoadError,
-        body: l10n.errorOffline,
-        onRetry: () async {
-          try {
-            ref.invalidate(profileProvider);
-            await ref.read(profileProvider.future);
-          } on Object {
-            // The error view stays on screen.
-          }
-        },
-      ),
-      _ => const AppStatusView.loading(),
-    };
-  }
+  Widget build(BuildContext context, WidgetRef ref) => AsyncView(
+    value: ref.watch(profileProvider),
+    errorTitle: AppLocalizations.of(context).profileLoadError,
+    onRetry: () => ref.refresh(profileProvider.future),
+    builder: builder,
+  );
 }

@@ -62,5 +62,20 @@ abstract final class AppIcons {
   static const moodGood = Icons.sentiment_satisfied_rounded;
   static const moodOkay = Icons.sentiment_neutral_rounded;
   static const moodNotGood = Icons.sentiment_dissatisfied_rounded;
+  static const photo = Icons.photo_library_outlined;
+  static const microphoneOff = Icons.mic_off_outlined;
+  static const dot = Icons.circle;
   static const code = Icons.pin_outlined;
+  static const family = Icons.family_restroom_rounded;
+  static const friends = Icons.groups_outlined;
+  static const health = Icons.favorite_outline_rounded;
+  static const hobby = Icons.brush_outlined;
+  static const delete = Icons.delete_outline_rounded;
+  static const play = Icons.play_arrow_rounded;
+  static const pause = Icons.pause_rounded;
+  static const close = Icons.close_rounded;
+  static const addPhoto = Icons.add_a_photo_outlined;
+  static const recording = Icons.mic_rounded;
+  static const bookmark = Icons.bookmark_border_rounded;
+  static const bookmarkSelected = Icons.bookmark_rounded;
 }

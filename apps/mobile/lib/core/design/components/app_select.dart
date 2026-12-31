@@ -12,6 +12,7 @@ class AppSelect<T> extends StatelessWidget {
     required this.options,
     required this.selected,
     required this.onSelected,
+    this.placeholder = '',
     super.key,
   });
 
@@ -20,6 +21,9 @@ class AppSelect<T> extends StatelessWidget {
   final Map<T, String> options;
   final T selected;
   final ValueChanged<T> onSelected;
+
+  /// Shown while nothing is chosen.
+  final String placeholder;
 
   @override
   Widget build(BuildContext context) => AppCard(
@@ -37,8 +41,8 @@ class AppSelect<T> extends StatelessWidget {
       children: [
         Expanded(
           child: Text(
-            options[selected] ?? '',
-            semanticsLabel: '$label: ${options[selected] ?? ''}',
+            options[selected] ?? placeholder,
+            semanticsLabel: '$label: ${options[selected] ?? placeholder}',
             style: context.text.titleSmall,
           ),
         ),

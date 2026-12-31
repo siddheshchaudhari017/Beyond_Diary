@@ -151,11 +151,8 @@
   "accountFree": "Free",
   "accountPremium": "Premium",
   "journalEmptyTitle": "Your journey starts here",
-  "journalEmptyBody": "Your entries will appear here, day by day. Writing is not built yet.",
   "bookEmptyTitle": "Your life story",
   "bookEmptyBody": "Your entries will grow into chapters here. The book is not built yet.",
-  "captureEmptyTitle": "How was your day?",
-  "captureEmptyBody": "Soon you can speak or type your day here. This is not built yet.",
   "themeLight": "Light",
   "stateOff": "Off",
   "homeToday": "Today's progress",
@@ -248,7 +245,6 @@
   },
   "promptTitle": "How was your day?",
   "promptBody": "Share the highlights of your day.",
-  "promptStart": "Speak or type",
   "recordingTitle": "I'm listening...",
   "recordingBody": "Speak about your day",
   "recordingStopHint": "Tap the button to stop",
@@ -297,5 +293,166 @@
   "insightsTitle": "Insights",
   "insightsAi": "AI insight",
   "mentorTitle": "AI mentor",
-  "mentorImprove": "Let's improve together"
+  "mentorImprove": "Let's improve together",
+  "journalEmptyBody": "Your entries will appear here, day by day.",
+  "promptStart": "Speak or type",
+  "actionCancel": "Cancel",
+  "actionDelete": "Delete",
+  "actionEdit": "Edit",
+  "actionDone": "Done",
+  "actionKeep": "Keep it",
+  "promptSmile": "What made you smile today?",
+  "promptToughest": "What was the toughest part?",
+  "promptLearned": "Did you learn something new?",
+  "promptChoose": "How do you want to tell it?",
+  "promptSpeak": "Speak",
+  "promptType": "Type",
+  "draftTitle": "You have an unsaved entry",
+  "draftVoice": "Recording, {length}",
+  "draftContinue": "Continue",
+  "writeTitle": "Tell me about your day",
+  "writeField": "Your day in your own words",
+  "writePreview": "See preview",
+  "writeEmpty": "Write a few words first",
+  "writeSaved": "Kept on this device until you save it",
+  "recordingStopMic": "Tap the mic to stop",
+  "recordingPaused": "Paused",
+  "recordingPausedBody": "Your words are kept. Go on when you are ready.",
+  "recordingContinue": "Continue recording",
+  "recordingFinish": "Finish",
+  "recordingLimit": "That is the longest recording. Here is what we captured",
+  "micDeniedTitle": "The microphone is off",
+  "micDeniedBody": "Allow the microphone for Beyond Diary in your phone or browser settings, or type instead.",
+  "micFailedTitle": "The recording did not start",
+  "micFailedBody": "Another app may be using the microphone. Try again, or type instead.",
+  "typeInstead": "Type instead",
+  "thinkingTitle": "Reading your day...",
+  "thinkingVoice": "Turning your voice into words",
+  "thinkingText": "Finding what matters",
+  "thinkingAlmost": "Almost there",
+  "previewFailedTitle": "The preview is not ready",
+  "previewSilentTitle": "No words were heard",
+  "previewSilentBody": "Move closer to the microphone and speak again. Nothing was saved.",
+  "previewVoiceFailed": "Your voice could not be turned into words right now. The recording is kept, so you can try again later or type instead.",
+  "previewText": "Your entry",
+  "previewFallback": "AI help is not available right now, so these are your own words. You can save them as they are.",
+  "previewOriginal": "Your original words",
+  "previewMilestone": "Mark as a milestone?",
+  "previewPhotos": "Photos",
+  "previewDiscard": "Discard entry",
+  "previewDiscardTitle": "Discard this entry?",
+  "previewDiscardBody": "What you said or wrote will be deleted from this device.",
+  "previewExpired": "This preview is too old. Go back and open it again. Your words are kept.",
+  "choose": "Choose",
+  "photoAdd": "Add a photo",
+  "photoRemove": "Remove photo",
+  "photoCamera": "Take a photo",
+  "photoLibrary": "Choose a photo",
+  "photoFailed": "This photo could not be added",
+  "photoLimit": "You can add {count} photos",
+  "photoLabel": "Photo {number}",
+  "profilePhotoChange": "Change photo",
+  "profilePhotoRemove": "Remove photo",
+  "savedTitle": "Saved!",
+  "savedBody": "Another page of your story.",
+  "savedXp": "+{xp} XP",
+  "savedLevel": "You reached level {level}!",
+  "savedBadge": "New badge: {name}",
+  "savedView": "View entry",
+  "feelingHappy": "Happy",
+  "feelingExcited": "Excited",
+  "feelingGrateful": "Grateful",
+  "feelingCalm": "Calm",
+  "feelingReflective": "Reflective",
+  "feelingTired": "Tired",
+  "feelingSad": "Sad",
+  "feelingStressed": "Stressed",
+  "feelingAngry": "Angry",
+  "categoryAchievement": "Achievement",
+  "categoryPersonal": "Personal",
+  "categoryLearning": "Learning",
+  "categoryFamily": "Family",
+  "categoryWork": "Work",
+  "categoryHealth": "Health",
+  "categoryFriends": "Friends",
+  "categoryTravel": "Travel",
+  "categoryHobbies": "Hobbies",
+  "categoryMoney": "Money",
+  "journalLoadError": "Could not load your entries",
+  "journalMoreError": "Could not load older entries",
+  "journalSavedOnly": "Bookmarks only",
+  "journalNoSaved": "No bookmarks yet",
+  "journalNoSavedBody": "Bookmark an entry to find it here.",
+  "journalWrite": "Write an entry",
+  "calendarNoEntry": "No entry on this day",
+  "calendarHasEntry": "has an entry",
+  "entryTitle": "Entry",
+  "entryEdit": "Edit entry",
+  "entryVoice": "Your recording",
+  "entryPlay": "Play",
+  "entryPause": "Pause",
+  "entryVoiceError": "The recording could not be played",
+  "entryDeleteTitle": "Delete this entry?",
+  "entryDeleteBody": "Its text, recording, photos and milestone are deleted for good.",
+  "entryDeleted": "Entry deleted",
+  "entryUpdated": "Entry saved",
+  "entryLoadError": "Could not open this entry",
+  "milestonesEmptyTitle": "No milestones yet",
+  "milestonesEmptyBody": "When you save a big moment, it appears here.",
+  "milestonesLoadError": "Could not load your milestones",
+  "progressLoadError": "Could not load your progress",
+  "streakStart": "Write today to start a streak",
+  "streakBest": "{count, plural, =1{Best: 1 day} other{Best: {count} days}}",
+  "achievementsOpen": "All achievements",
+  "actionUnbookmark": "Remove bookmark",
+  "actionClose": "Close",
+  "@draftVoice": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "@photoLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@photoLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "@savedXp": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "@savedLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "@savedBadge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "@streakBest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

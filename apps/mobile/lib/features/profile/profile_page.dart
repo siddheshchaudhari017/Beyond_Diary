@@ -44,13 +44,27 @@ class _Details extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    Widget stat(int value, String label) => Expanded(
-      child: StatTile(value: '$value', label: label),
+    Widget stat(int value, String label, VoidCallback onTap) => Expanded(
+      child: MergeSemantics(
+        child: Semantics(
+          button: true,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: AppRadii.medium,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+              child: StatTile(value: '$value', label: label),
+            ),
+          ),
+        ),
+      ),
     );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(child: AppAvatar(name: profile.name, size: 88)),
+        Center(
+          child: AppAvatar(name: profile.name, image: profile.photo, size: 88),
+        ),
         const SizedBox(height: AppSpacing.md),
         Text(
           profile.name,
@@ -72,9 +86,21 @@ class _Details extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            stat(profile.entries, l10n.statEntries),
-            stat(profile.streak, l10n.statStreak),
-            stat(profile.milestones, l10n.statMilestones),
+            stat(
+              profile.entries,
+              l10n.statEntries,
+              () => context.go(AppRoutes.journal),
+            ),
+            stat(
+              profile.streak,
+              l10n.statStreak,
+              () => context.push(AppRoutes.streak),
+            ),
+            stat(
+              profile.milestones,
+              l10n.statMilestones,
+              () => context.push(AppRoutes.milestones),
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.xl),

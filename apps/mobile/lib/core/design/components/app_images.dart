@@ -88,6 +88,10 @@ class AppAvatar extends StatelessWidget {
               : Image(
                   image: image!,
                   fit: BoxFit.cover,
+                  // The link changes on every visit; the picture does not.
+                  gaplessPlayback: true,
+                  frameBuilder: (_, child, frame, _) =>
+                      frame == null ? letter : child,
                   errorBuilder: (_, _, _) => letter,
                 ),
         ),

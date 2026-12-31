@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:beyond_diary/core/config/public_config.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
@@ -44,6 +46,42 @@ class ApiClient {
   Future<Map<String, dynamic>> patch(String path, Object body) =>
       _private('PATCH', path, body);
 
+  Future<void> delete(String path) => _private('DELETE', path);
+
+  /// For answers that take a while, such as speech and AI text.
+  Future<Map<String, dynamic>> postSlow(String path, Object body) =>
+      _private('POST', path, body, const Duration(seconds: 150));
+
+  /// Sends a file straight to storage, with a link the server signed.
+  Future<void> upload(String url, Uint8List bytes, String contentType) async {
+    try {
+      await _dio.put<Object?>(
+        url,
+        data: bytes,
+        options: Options(
+          contentType: contentType,
+          responseType: ResponseType.plain,
+          sendTimeout: const Duration(minutes: 3),
+          receiveTimeout: const Duration(minutes: 1),
+        ),
+      );
+    } on DioException catch (error) {
+      throw _describe(error);
+    }
+  }
+
+  /// Keeps one person's unsaved words apart from another's on this device.
+  /// The server never trusts it.
+  String get userId {
+    try {
+      final payload = _store.tokens!.access.split('.')[1];
+      final json = utf8.decode(base64Url.decode(base64Url.normalize(payload)));
+      return (jsonDecode(json) as Map<String, dynamic>)['sub'] as String;
+    } on Object {
+      return 'unknown';
+    }
+  }
+
   /// For routes that work without signing in.
   Future<Map<String, dynamic>> postPublic(String path, Object body) =>
       _send('POST', path, body: body);
@@ -52,13 +90,20 @@ class ApiClient {
     String method,
     String path, [
     Object? body,
+    Duration? patience,
   ]) async {
     final used = _store.tokens;
     if (used == null) {
       throw const ApiException(ApiException.unauthenticated);
     }
     try {
-      return await _send(method, path, body: body, token: used.access);
+      return await _send(
+        method,
+        path,
+        body: body,
+        token: used.access,
+        patience: patience,
+      );
     } on ApiException catch (error) {
       if (error.code != ApiException.unauthenticated) rethrow;
     }
@@ -73,7 +118,13 @@ class ApiClient {
     if (renewed == null) {
       throw const ApiException(ApiException.unauthenticated);
     }
-    return _send(method, path, body: body, token: renewed.access);
+    return _send(
+      method,
+      path,
+      body: body,
+      token: renewed.access,
+      patience: patience,
+    );
   }
 
   /// Runs once however many requests need it: the server treats a second use
@@ -102,6 +153,7 @@ class ApiClient {
     String path, {
     Object? body,
     String? token,
+    Duration? patience,
   }) async {
     try {
       final response = await _dio.request<Object?>(
@@ -109,6 +161,7 @@ class ApiClient {
         data: body,
         options: Options(
           method: method,
+          receiveTimeout: patience,
           headers: {if (token != null) 'Authorization': 'Bearer $token'},
         ),
       );

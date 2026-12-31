@@ -6,6 +6,8 @@ import 'package:beyond_diary/core/design/components/mood.dart';
 import 'package:beyond_diary/features/book/book_views.dart';
 import 'package:beyond_diary/features/capture/capture_views.dart';
 import 'package:beyond_diary/features/insights/insights_views.dart';
+import 'package:beyond_diary/features/journal/diary_options.dart';
+import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/features/journal/journal_views.dart';
 import 'package:beyond_diary/features/progress/progress_views.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +18,7 @@ enum SampleScreen {
   prompt('Daily prompt'),
   recording('Voice recording'),
   preview('Entry preview'),
+  saved('Entry saved'),
   timeline('Journal timeline'),
   calendar('Calendar'),
   milestones('Milestones'),
@@ -56,38 +59,47 @@ class _SampleScreenPageState extends State<SampleScreenPage> {
     25: Mood.great,
     28: Mood.good,
   };
-  static final _entries = <JournalItem>[
-    (
-      date: DateTime(2026, 5, 25),
-      title: 'Completed my placement interview today!',
-      category: 'Achievement',
-      bookmarked: true,
-    ),
-    (
-      date: DateTime(2026, 5, 24),
-      title: 'Went for a long walk. Felt refreshed.',
-      category: 'Personal',
-      bookmarked: false,
-    ),
-    (
-      date: DateTime(2026, 5, 23),
-      title: 'Learned about system design. Super interesting!',
-      category: 'Learning',
-      bookmarked: false,
-    ),
-    (
-      date: DateTime(2026, 5, 22),
-      title: 'Family dinner night. Lots of fun and laughter.',
-      category: 'Family',
-      bookmarked: false,
-    ),
+  static final _entries = [
+    for (final (day, title, mood, category) in const [
+      (25, 'Completed my placement interview today!', 'happy', 'achievement'),
+      (24, 'Went for a long walk. Felt refreshed.', 'calm', 'personal'),
+      (
+        23,
+        'Learned about system design. Super interesting!',
+        'excited',
+        'learning',
+      ),
+      (
+        22,
+        'Family dinner night. Lots of fun and laughter.',
+        'grateful',
+        'family',
+      ),
+    ])
+      EntrySummary.fromJson({
+        'id': '$day',
+        'entryDate': '2026-05-$day',
+        'title': title,
+        'mood': mood,
+        'category': category,
+        'isBookmarked': day == 25,
+      }),
   ];
+  final _text = TextEditingController(
+    text:
+        'Today was an amazing day! I completed my placement interview. It '
+        'was tough but I handled it well. In the evening, I went for a '
+        'walk with my friend. Felt so relaxed and happy.',
+  );
 
   String _period = _periods[1];
-  Mood _mood = Mood.great;
-  String _category = 'Achievement';
+  Feeling _feeling = Feeling.happy;
+  Category _category = Category.achievement;
+  bool _milestone = true;
+  bool _paused = false;
+  bool _bookmarksOnly = false;
   bool _bookmarked = true;
-  int _day = 25;
+  int? _day = 25;
   DateTime _month = DateTime(2026, 5);
 
   void _tapped(Object what) => ScaffoldMessenger.of(context)
@@ -122,65 +134,89 @@ class _SampleScreenPageState extends State<SampleScreenPage> {
         'What was the toughest part?',
         'Did you learn something new?',
       ],
-      onPrompt: _tapped,
+      onPrompt: (index) => _tapped('Question ${index + 1}'),
       onStart: () => _tapped('Speak or type'),
     ),
     SampleScreen.recording => RecordingView(
       elapsed: const Duration(seconds: 45),
-      levels: const [.2, .5, .9, .4, .7, .3, .3, .7, .4, .9, .5, .2],
+      levels: const [.2, .5, .9, .4, .7, .3, .8, .6],
       onStop: () => _tapped('Stop'),
+      onPause: () => setState(() => _paused = true),
+      onResume: _paused ? () => setState(() => _paused = false) : null,
     ),
     SampleScreen.preview => EntryPreviewView(
-      text:
-          'Today was an amazing day! I completed my placement interview. It '
-          'was tough but I handled it well. In the evening, I went for a '
-          'walk with my friend. Felt so relaxed and happy.',
-      mood: _mood,
+      text: _text,
+      original:
+          'amazing day today, finished my placement interview, tough but ok, '
+          'then a walk with my friend in the evening, relaxed and happy',
+      fallback: false,
+      feeling: _feeling,
       category: _category,
-      categories: const ['Achievement', 'Personal', 'Learning', 'Family'],
       bookmarked: _bookmarked,
-      onMood: (value) => setState(() => _mood = value),
+      milestone: 'Placement interview',
+      isMilestone: _milestone,
+      onFeeling: (value) => setState(() => _feeling = value),
       onCategory: (value) => setState(() => _category = value),
       onBookmark: (value) => setState(() => _bookmarked = value),
+      onMilestone: (value) => setState(() => _milestone = value),
+      onDiscard: () => _tapped('Discard'),
       onSave: () {
         _tapped('Save entry');
         return null;
       },
+    ),
+    SampleScreen.saved => EntrySavedView(
+      xp: 20,
+      streak: 12,
+      streakGrew: true,
+      newLevel: 5,
+      badges: const ['Story Writer'],
+      onView: () => _tapped('View entry'),
+      onDone: () => _tapped('Done'),
     ),
     SampleScreen.timeline => TimelineView(
       entries: _entries,
       onEntry: (entry) => _tapped(entry.title),
       onSearch: () => _tapped('Search'),
       onCalendar: () => _tapped('Calendar'),
+      bookmarksOnly: _bookmarksOnly,
+      onBookmarksOnly: (value) => setState(() => _bookmarksOnly = value),
     ),
     SampleScreen.calendar => CalendarView(
       month: _month,
       moods: _month.month == 5 ? _moods : const {},
       selected: _day,
-      entries: [
-        for (final entry in _entries)
-          if (entry.date == DateTime(_month.year, _month.month, _day)) entry,
-      ],
+      dayContent: DayEntries(
+        entries: [
+          for (final entry in _entries)
+            if (_day != null &&
+                entry.date == DateTime(_month.year, _month.month, _day!))
+              entry,
+        ],
+        onEntry: (entry) => _tapped(entry.title),
+      ),
       onDay: (day) => setState(() => _day = day),
       onMonth: (month) => setState(() {
         _month = month;
         _day = 1;
       }),
-      onEntry: (entry) => _tapped(entry.title),
     ),
     SampleScreen.milestones => MilestonesView(
       milestones: [
         (
-          icon: AppIcons.learning,
-          name: 'First internship',
-          date: DateTime(2025, 2, 10),
+          id: '1',
+          title: 'Got placed',
+          date: DateTime(2026, 5, 25),
+          entryId: '25',
         ),
-        (icon: AppIcons.work, name: 'Got placed', date: DateTime(2026, 5, 25)),
-        (icon: AppIcons.money, name: 'First salary', date: null),
-        (icon: AppIcons.car, name: 'First car', date: null),
-        (icon: AppIcons.travel, name: 'Solo trip', date: null),
+        (
+          id: '2',
+          title: 'First internship',
+          date: DateTime(2025, 2, 10),
+          entryId: '1',
+        ),
       ],
-      onOpen: _tapped,
+      onOpen: (item) => _tapped(item.title),
     ),
     SampleScreen.insights => InsightsView(
       periods: _periods,
@@ -234,21 +270,25 @@ class _SampleScreenPageState extends State<SampleScreenPage> {
       onShare: () => _tapped('Share'),
       onBookmark: () => setState(() => _bookmarked = !_bookmarked),
     ),
-    SampleScreen.streak => const StreakView(
+    SampleScreen.streak => StreakView(
       days: 12,
-      week: [true, true, true, true, true, false, false],
-      rewards: [
+      best: 21,
+      onAll: () => _tapped('All achievements'),
+      week: const [true, true, true, true, true, false, false],
+      rewards: const [
         (
           name: 'Streak Champion',
           description: 'Keep a 14 day streak',
           current: 12,
           goal: 14,
+          unlocked: false,
         ),
         (
           name: 'Story Keeper',
           description: 'Write 30 entries',
           current: 20,
           goal: 30,
+          unlocked: false,
         ),
       ],
     ),
@@ -259,26 +299,36 @@ class _SampleScreenPageState extends State<SampleScreenPage> {
           description: 'Write an entry before 8 AM',
           current: 1,
           goal: 1,
+          unlocked: true,
         ),
         (
           name: 'Story Writer',
           description: 'Write 50 entries',
           current: 50,
           goal: 50,
+          unlocked: true,
         ),
         (
           name: 'Consistent One',
           description: '30 day streak',
           current: 12,
           goal: 30,
+          unlocked: false,
         ),
         (
           name: 'Explorer',
           description: 'Try all categories',
           current: 6,
           goal: 10,
+          unlocked: false,
         ),
-        (name: 'Legend', description: '100 day streak', current: 12, goal: 100),
+        (
+          name: 'Legend',
+          description: '100 day streak',
+          current: 12,
+          goal: 100,
+          unlocked: false,
+        ),
       ],
     ),
     SampleScreen.mood => MoodView(

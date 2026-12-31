@@ -4,7 +4,13 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
-typedef FakeRequest = ({String path, String? token, Object? body});
+typedef FakeRequest = ({
+  String method,
+  String path,
+  Map<String, String> query,
+  String? token,
+  Object? body,
+});
 typedef FakeReply = (int status, Object? body);
 
 /// Stands in for the server at the network level, so the app's real client,
@@ -21,13 +27,14 @@ class FakeApi implements HttpClientAdapter {
     'emailVerified': true,
     'accountType': 'free',
     'tagline': null,
+    'photoUrl': null,
     'stats': {'entries': 0, 'entriesToday': 0, 'streak': 0, 'milestones': 0},
-    'gamification': {'level': 1, 'xp': 0, 'xpToNext': null},
+    'gamification': {'level': 1, 'xp': 0, 'xpToNext': 100},
   };
 
   Map<String, Object?> preferences = {
     'language': 'en',
-    'theme': 'light',
+    'theme': 'cartoon',
     'biographyStyle': 'storytelling',
     'reminderTime': null,
     'reminderSound': 'chime',
@@ -35,8 +42,143 @@ class FakeApi implements HttpClientAdapter {
     'pushReminders': true,
   };
 
+  /// Newest first, as the server lists them.
+  final entries = <Map<String, Object?>>[];
+  int pageSize = 20;
+
+  Map<String, Object?> addEntry(
+    String id, {
+    String date = '2026-05-25',
+    String title = 'A quiet day',
+    String? mood = 'happy',
+    String? category = 'personal',
+    bool bookmarked = false,
+    String? audioUrl,
+    List<String> photos = const [],
+  }) {
+    final entry = {
+      'id': id,
+      'entryDate': date,
+      'title': title,
+      'refinedText': title,
+      'rawText': 'my words for $id',
+      'mood': mood,
+      'category': category,
+      'isBookmarked': bookmarked,
+      'isMilestone': false,
+      'audioUrl': audioUrl,
+      'photos': [
+        for (final url in photos) {'id': url, 'url': url},
+      ],
+    };
+    entries.add(entry);
+    return entry;
+  }
+
+  /// What the server understood from the next words.
+  Map<String, Object?> preview = {
+    'previewId': 'preview-1',
+    'fallback': false,
+    'rawText': 'had tea with rohan',
+    'refinedText': 'I had tea with Rohan.',
+    'mood': 'calm',
+    'category': 'friends',
+    'isMilestone': false,
+    'milestoneTitle': null,
+  };
+
+  Map<String, Object?> rewards = {
+    'xp': 20,
+    'streak': 1,
+    'streakGrew': true,
+    'level': 1,
+    'levelUp': false,
+    'badges': <Object?>[],
+  };
+
+  FakeReply? _diary(FakeRequest request) {
+    final body = request.body;
+    switch ((request.method, request.path)) {
+      case ('GET', 'entries'):
+        final found = [
+          for (final entry in entries)
+            if ((request.query['bookmarked'] == null ||
+                    entry['isBookmarked'] == true) &&
+                (request.query['date'] == null ||
+                    entry['entryDate'] == request.query['date']))
+              entry,
+        ];
+        final from = int.parse(request.query['cursor'] ?? '0');
+        final to = from + pageSize;
+        return (
+          200,
+          {
+            'items': found.skip(from).take(pageSize).toList(),
+            'nextCursor': to < found.length ? '$to' : null,
+          },
+        );
+      case ('GET', 'entries/calendar'):
+        return (
+          200,
+          {
+            'days': [
+              for (final entry in entries.reversed)
+                if ((entry['entryDate']! as String).startsWith(
+                  request.query['month']!,
+                ))
+                  {'date': entry['entryDate'], 'mood': entry['mood']},
+            ],
+          },
+        );
+      case ('GET', 'milestones') || ('GET', 'achievements'):
+        return (200, {'items': <Object?>[]});
+      case ('GET', 'gamification'):
+        return (
+          200,
+          {'streak': 0, 'bestStreak': 0, 'week': List.filled(7, false)},
+        );
+      case ('POST', 'entries/preview'):
+        return (200, preview);
+      case ('POST', 'media/sign-upload'):
+        return (
+          200,
+          {
+            'mediaId': 'media-${sent('media/sign-upload').length}',
+            'objectKey': 'users/user-1/file-${requests.length}',
+            'uploadUrl': 'http://api.test/v1/upload',
+          },
+        );
+      case ('PUT', 'upload') || ('POST', 'media/confirm'):
+        return (200, {'status': 'ready'});
+      case ('POST', 'entries'):
+        final sent = body! as Map<String, Object?>;
+        final entry = addEntry(
+          'saved',
+          title: sent['refinedText']! as String,
+          mood: sent['mood'] as String?,
+          category: sent['category'] as String?,
+          bookmarked: sent['isBookmarked']! as bool,
+        );
+        entries
+          ..remove(entry)
+          ..insert(0, entry);
+        return (201, {...entry, 'rewards': rewards});
+    }
+    if (!request.path.startsWith('entries/')) return null;
+    final id = request.path.substring(8);
+    final entry = entries.where((entry) => entry['id'] == id).firstOrNull;
+    if (entry == null) return failure(404, 'NOT_FOUND');
+    if (request.method == 'DELETE') entries.remove(entry);
+    if (body case final Map<String, Object?> changes) {
+      entry.addAll(changes);
+      entry['title'] = entry['refinedText'];
+    }
+    return (200, entry);
+  }
+
   /// Saves changes the way the server does.
   FakeReply _default(FakeRequest request) {
+    if (_diary(request) case final reply?) return reply;
     final record = switch (request.path) {
       'me' => user,
       'me/preferences' => preferences,
@@ -87,6 +229,8 @@ class FakeApi implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     final request = (
+      method: options.method,
+      query: options.uri.queryParameters,
       path: options.uri.path.replaceFirst('/v1/', ''),
       token: (options.headers['Authorization'] as String?)?.replaceFirst(
         'Bearer ',

@@ -8,7 +8,8 @@ Future<T?> showAppPicker<T>(
   BuildContext context, {
   required String title,
   required Map<T, String> options,
-  required T selected,
+  required T? selected,
+  Map<T, IconData> icons = const {},
 }) => showModalBottomSheet<T>(
   context: context,
   isScrollControlled: true,
@@ -49,6 +50,10 @@ Future<T?> showAppPicker<T>(
                   ),
                   child: Row(
                     children: [
+                      if (icons[key] case final icon?) ...[
+                        Icon(icon, color: context.colors.brandText),
+                        const SizedBox(width: AppSpacing.lg),
+                      ],
                       Expanded(
                         child: Text(value, style: context.text.titleMedium),
                       ),

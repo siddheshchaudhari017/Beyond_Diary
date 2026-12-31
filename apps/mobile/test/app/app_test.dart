@@ -40,10 +40,14 @@ void main() {
       lessThan(80),
     );
 
-    for (final name in ['Journal', 'Book', 'Profile']) {
+    for (final (name, heading) in const [
+      ('Journal', 'Your journey'),
+      ('Book', 'Book'),
+      ('Profile', 'Profile'),
+    ]) {
       await tester.tap(find.text(name).last);
       await tester.pumpAndSettle();
-      expect(title(name), findsOneWidget);
+      expect(title(heading), findsOneWidget);
     }
     expect(find.byIcon(AppIcons.homeSelected), findsNothing);
   });
@@ -56,11 +60,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Add entry'));
     await tester.pumpAndSettle();
-    expect(title('Add entry'), findsOneWidget);
+    expect(find.text('How was your day?'), findsOneWidget);
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(title('Journal'), findsOneWidget);
+    expect(title('Your journey'), findsOneWidget);
   });
 
   testWidgets('back goes to Home first, then leaves the app', (tester) async {
@@ -116,10 +120,10 @@ void main() {
     }, tags: 'golden');
   }
 
-  testWidgets('an unknown saved theme falls back to Light', (tester) async {
+  testWidgets('an unknown saved theme falls back to Cartoon', (tester) async {
     SharedPreferences.setMockInitialValues({'theme': 'removed'});
     await pumpApp(tester);
-    expect(tester.element(find.byType(AppShell)).colors, AppColors.light);
+    expect(tester.element(find.byType(AppShell)).colors, AppColors.cartoon);
   });
 
   testWidgets('Home shows the numbers saved on the server', (tester) async {
@@ -132,13 +136,13 @@ void main() {
           'streak': 4,
           'milestones': 2,
         },
-        'gamification': {'level': 3, 'xp': 120, 'xpToNext': null},
+        'gamification': {'level': 3, 'xp': 220, 'xpToNext': 300},
       });
     await pumpApp(tester, api: api);
     expect(find.text('Hey, Ravi!'), findsOneWidget);
     expect(find.text('4 day streak'), findsOneWidget);
     expect(find.text('Level 3'), findsOneWidget);
-    expect(find.text('120 XP'), findsOneWidget);
+    expect(find.text('220 / 300 XP'), findsOneWidget);
     expect(find.text('2 entries logged'), findsOneWidget);
     expect(find.text('Nothing written yet today'), findsNothing);
 
@@ -146,7 +150,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('View journey'));
     await tester.pumpAndSettle();
-    expect(title('Journal'), findsOneWidget);
+    expect(title('Your journey'), findsOneWidget);
   });
 
   testWidgets('Home says when there is nothing yet', (tester) async {

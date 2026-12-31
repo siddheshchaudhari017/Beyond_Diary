@@ -26,7 +26,7 @@ class Preferences {
   Preferences.fromJson(Map<String, dynamic> json)
     : theme =
           AppThemeChoice.values.asNameMap()[json['theme']] ??
-          AppThemeChoice.light,
+          AppThemeChoice.cartoon,
       reminderTime = _time(json['reminderTime'] as String?),
       reminderSound = ReminderSound.values.firstWhere(
         (sound) => sound.code == json['reminderSound'],

@@ -1,5 +1,6 @@
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
+import 'package:beyond_diary/core/design/components/motion.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -36,6 +37,7 @@ class AppButton extends StatefulWidget {
 
 class _AppButtonState extends State<AppButton> {
   bool _pressed = false;
+  bool _touched = false;
 
   bool get _pending => _pressed || widget.loading;
 
@@ -72,84 +74,89 @@ class _AppButtonState extends State<AppButton> {
       value: _pending ? AppLocalizations.of(context).stateLoading : null,
       excludeSemantics: true,
       onTap: enabled && !_pending ? _press : null,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: AppRadii.large,
-          boxShadow: primary && enabled ? c.brandShadow : null,
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: Ink(
-            decoration: BoxDecoration(
-              borderRadius: AppRadii.large,
-              gradient: primary && enabled ? c.brandGradient : null,
-              color: switch (widget.style) {
-                AppButtonStyle.primary => enabled ? null : c.surfaceMuted,
-                AppButtonStyle.secondary => c.surface,
-                AppButtonStyle.tonal => c.surfaceMuted,
-                AppButtonStyle.gold =>
-                  enabled ? AppColors.gold : c.surfaceMuted,
-                AppButtonStyle.text => null,
-              },
-              border: widget.style == AppButtonStyle.secondary
-                  ? Border.all(color: enabled ? c.controlBorder : c.border)
-                  : null,
-            ),
-            child: InkWell(
-              borderRadius: AppRadii.large,
-              onTap: enabled && !_pending ? _press : null,
-              focusColor: foreground.withValues(alpha: 0.2),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: widget.style == AppButtonStyle.text
-                      ? AppSizes.touchTarget
-                      : AppSizes.button,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.lg,
-                    vertical: AppSpacing.md,
+      child: PressScale(
+        pressed: _touched,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: AppRadii.large,
+            boxShadow: primary && enabled ? c.brandShadow : null,
+          ),
+          child: Material(
+            type: MaterialType.transparency,
+            child: Ink(
+              decoration: BoxDecoration(
+                borderRadius: AppRadii.large,
+                gradient: primary && enabled ? c.brandGradient : null,
+                color: switch (widget.style) {
+                  AppButtonStyle.primary => enabled ? null : c.surfaceMuted,
+                  AppButtonStyle.secondary => c.surface,
+                  AppButtonStyle.tonal => c.surfaceMuted,
+                  AppButtonStyle.gold =>
+                    enabled ? AppColors.gold : c.surfaceMuted,
+                  AppButtonStyle.text => null,
+                },
+                border: widget.style == AppButtonStyle.secondary
+                    ? Border.all(color: enabled ? c.controlBorder : c.border)
+                    : null,
+              ),
+              child: InkWell(
+                borderRadius: AppRadii.large,
+                onTap: enabled && !_pending ? _press : null,
+                onHighlightChanged: (touched) =>
+                    setState(() => _touched = touched),
+                focusColor: foreground.withValues(alpha: 0.2),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: widget.style == AppButtonStyle.text
+                        ? AppSizes.touchTarget
+                        : AppSizes.button,
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    mainAxisSize: widget.style == AppButtonStyle.text
-                        ? MainAxisSize.min
-                        : MainAxisSize.max,
-                    children: [
-                      if (_pending)
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(
-                            end: AppSpacing.sm,
-                          ),
-                          child: SizedBox.square(
-                            dimension: AppSizes.iconSmall,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.md,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: widget.style == AppButtonStyle.text
+                          ? MainAxisSize.min
+                          : MainAxisSize.max,
+                      children: [
+                        if (_pending)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              end: AppSpacing.sm,
+                            ),
+                            child: SizedBox.square(
+                              dimension: AppSizes.iconSmall,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: foreground,
+                              ),
+                            ),
+                          )
+                        else if (widget.icon != null)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              end: AppSpacing.sm,
+                            ),
+                            child: Icon(
+                              widget.icon,
+                              size: AppSizes.iconSmall,
                               color: foreground,
                             ),
                           ),
-                        )
-                      else if (widget.icon != null)
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(
-                            end: AppSpacing.sm,
-                          ),
-                          child: Icon(
-                            widget.icon,
-                            size: AppSizes.iconSmall,
-                            color: foreground,
+                        Flexible(
+                          child: Text(
+                            widget.label,
+                            textAlign: TextAlign.center,
+                            style: context.text.labelLarge?.copyWith(
+                              color: foreground,
+                            ),
                           ),
                         ),
-                      Flexible(
-                        child: Text(
-                          widget.label,
-                          textAlign: TextAlign.center,
-                          style: context.text.labelLarge?.copyWith(
-                            color: foreground,
-                          ),
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

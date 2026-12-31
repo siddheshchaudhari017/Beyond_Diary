@@ -625,12 +625,6 @@ abstract class AppLocalizations {
   /// **'Your journey starts here'**
   String get journalEmptyTitle;
 
-  /// No description provided for @journalEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Your entries will appear here, day by day. Writing is not built yet.'**
-  String get journalEmptyBody;
-
   /// No description provided for @bookEmptyTitle.
   ///
   /// In en, this message translates to:
@@ -642,18 +636,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your entries will grow into chapters here. The book is not built yet.'**
   String get bookEmptyBody;
-
-  /// No description provided for @captureEmptyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How was your day?'**
-  String get captureEmptyTitle;
-
-  /// No description provided for @captureEmptyBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Soon you can speak or type your day here. This is not built yet.'**
-  String get captureEmptyBody;
 
   /// No description provided for @themeLight.
   ///
@@ -1063,12 +1045,6 @@ abstract class AppLocalizations {
   /// **'Share the highlights of your day.'**
   String get promptBody;
 
-  /// No description provided for @promptStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Speak or type'**
-  String get promptStart;
-
   /// No description provided for @recordingTitle.
   ///
   /// In en, this message translates to:
@@ -1278,6 +1254,678 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Let\'s improve together'**
   String get mentorImprove;
+
+  /// No description provided for @journalEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries will appear here, day by day.'**
+  String get journalEmptyBody;
+
+  /// No description provided for @promptStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak or type'**
+  String get promptStart;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @actionEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get actionEdit;
+
+  /// No description provided for @actionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get actionDone;
+
+  /// No description provided for @actionKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it'**
+  String get actionKeep;
+
+  /// No description provided for @promptSmile.
+  ///
+  /// In en, this message translates to:
+  /// **'What made you smile today?'**
+  String get promptSmile;
+
+  /// No description provided for @promptToughest.
+  ///
+  /// In en, this message translates to:
+  /// **'What was the toughest part?'**
+  String get promptToughest;
+
+  /// No description provided for @promptLearned.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you learn something new?'**
+  String get promptLearned;
+
+  /// No description provided for @promptChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you want to tell it?'**
+  String get promptChoose;
+
+  /// No description provided for @promptSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak'**
+  String get promptSpeak;
+
+  /// No description provided for @promptType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get promptType;
+
+  /// No description provided for @draftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You have an unsaved entry'**
+  String get draftTitle;
+
+  /// No description provided for @draftVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording, {length}'**
+  String draftVoice(String length);
+
+  /// No description provided for @draftContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get draftContinue;
+
+  /// No description provided for @writeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me about your day'**
+  String get writeTitle;
+
+  /// No description provided for @writeField.
+  ///
+  /// In en, this message translates to:
+  /// **'Your day in your own words'**
+  String get writeField;
+
+  /// No description provided for @writePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'See preview'**
+  String get writePreview;
+
+  /// No description provided for @writeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a few words first'**
+  String get writeEmpty;
+
+  /// No description provided for @writeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept on this device until you save it'**
+  String get writeSaved;
+
+  /// No description provided for @recordingStopMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mic to stop'**
+  String get recordingStopMic;
+
+  /// No description provided for @recordingPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get recordingPaused;
+
+  /// No description provided for @recordingPausedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your words are kept. Go on when you are ready.'**
+  String get recordingPausedBody;
+
+  /// No description provided for @recordingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue recording'**
+  String get recordingContinue;
+
+  /// No description provided for @recordingFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get recordingFinish;
+
+  /// No description provided for @recordingLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'That is the longest recording. Here is what we captured'**
+  String get recordingLimit;
+
+  /// No description provided for @micDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is off'**
+  String get micDeniedTitle;
+
+  /// No description provided for @micDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow the microphone for Beyond Diary in your phone or browser settings, or type instead.'**
+  String get micDeniedBody;
+
+  /// No description provided for @micFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording did not start'**
+  String get micFailedTitle;
+
+  /// No description provided for @micFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Another app may be using the microphone. Try again, or type instead.'**
+  String get micFailedBody;
+
+  /// No description provided for @typeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type instead'**
+  String get typeInstead;
+
+  /// No description provided for @thinkingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your day...'**
+  String get thinkingTitle;
+
+  /// No description provided for @thinkingVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning your voice into words'**
+  String get thinkingVoice;
+
+  /// No description provided for @thinkingText.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding what matters'**
+  String get thinkingText;
+
+  /// No description provided for @thinkingAlmost.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get thinkingAlmost;
+
+  /// No description provided for @previewFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The preview is not ready'**
+  String get previewFailedTitle;
+
+  /// No description provided for @previewSilentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No words were heard'**
+  String get previewSilentTitle;
+
+  /// No description provided for @previewSilentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Move closer to the microphone and speak again. Nothing was saved.'**
+  String get previewSilentBody;
+
+  /// No description provided for @previewVoiceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your voice could not be turned into words right now. The recording is kept, so you can try again later or type instead.'**
+  String get previewVoiceFailed;
+
+  /// No description provided for @previewText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entry'**
+  String get previewText;
+
+  /// No description provided for @previewFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'AI help is not available right now, so these are your own words. You can save them as they are.'**
+  String get previewFallback;
+
+  /// No description provided for @previewOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your original words'**
+  String get previewOriginal;
+
+  /// No description provided for @previewMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as a milestone?'**
+  String get previewMilestone;
+
+  /// No description provided for @previewPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get previewPhotos;
+
+  /// No description provided for @previewDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard entry'**
+  String get previewDiscard;
+
+  /// No description provided for @previewDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this entry?'**
+  String get previewDiscardTitle;
+
+  /// No description provided for @previewDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you said or wrote will be deleted from this device.'**
+  String get previewDiscardBody;
+
+  /// No description provided for @previewExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This preview is too old. Go back and open it again. Your words are kept.'**
+  String get previewExpired;
+
+  /// No description provided for @choose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get choose;
+
+  /// No description provided for @photoAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a photo'**
+  String get photoAdd;
+
+  /// No description provided for @photoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get photoRemove;
+
+  /// No description provided for @photoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get photoCamera;
+
+  /// No description provided for @photoLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get photoLibrary;
+
+  /// No description provided for @photoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This photo could not be added'**
+  String get photoFailed;
+
+  /// No description provided for @photoLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add {count} photos'**
+  String photoLimit(int count);
+
+  /// No description provided for @photoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo {number}'**
+  String photoLabel(int number);
+
+  /// No description provided for @profilePhotoChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get profilePhotoChange;
+
+  /// No description provided for @profilePhotoRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get profilePhotoRemove;
+
+  /// No description provided for @savedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved!'**
+  String get savedTitle;
+
+  /// No description provided for @savedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Another page of your story.'**
+  String get savedBody;
+
+  /// No description provided for @savedXp.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String savedXp(int xp);
+
+  /// No description provided for @savedLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached level {level}!'**
+  String savedLevel(int level);
+
+  /// No description provided for @savedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'New badge: {name}'**
+  String savedBadge(String name);
+
+  /// No description provided for @savedView.
+  ///
+  /// In en, this message translates to:
+  /// **'View entry'**
+  String get savedView;
+
+  /// No description provided for @feelingHappy.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy'**
+  String get feelingHappy;
+
+  /// No description provided for @feelingExcited.
+  ///
+  /// In en, this message translates to:
+  /// **'Excited'**
+  String get feelingExcited;
+
+  /// No description provided for @feelingGrateful.
+  ///
+  /// In en, this message translates to:
+  /// **'Grateful'**
+  String get feelingGrateful;
+
+  /// No description provided for @feelingCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get feelingCalm;
+
+  /// No description provided for @feelingReflective.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflective'**
+  String get feelingReflective;
+
+  /// No description provided for @feelingTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tired'**
+  String get feelingTired;
+
+  /// No description provided for @feelingSad.
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get feelingSad;
+
+  /// No description provided for @feelingStressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Stressed'**
+  String get feelingStressed;
+
+  /// No description provided for @feelingAngry.
+  ///
+  /// In en, this message translates to:
+  /// **'Angry'**
+  String get feelingAngry;
+
+  /// No description provided for @categoryAchievement.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievement'**
+  String get categoryAchievement;
+
+  /// No description provided for @categoryPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get categoryPersonal;
+
+  /// No description provided for @categoryLearning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get categoryLearning;
+
+  /// No description provided for @categoryFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get categoryFamily;
+
+  /// No description provided for @categoryWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get categoryWork;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get categoryHealth;
+
+  /// No description provided for @categoryFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get categoryFriends;
+
+  /// No description provided for @categoryTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get categoryTravel;
+
+  /// No description provided for @categoryHobbies.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies'**
+  String get categoryHobbies;
+
+  /// No description provided for @categoryMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get categoryMoney;
+
+  /// No description provided for @journalLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your entries'**
+  String get journalLoadError;
+
+  /// No description provided for @journalMoreError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load older entries'**
+  String get journalMoreError;
+
+  /// No description provided for @journalSavedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmarks only'**
+  String get journalSavedOnly;
+
+  /// No description provided for @journalNoSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'No bookmarks yet'**
+  String get journalNoSaved;
+
+  /// No description provided for @journalNoSavedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark an entry to find it here.'**
+  String get journalNoSavedBody;
+
+  /// No description provided for @journalWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write an entry'**
+  String get journalWrite;
+
+  /// No description provided for @calendarNoEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'No entry on this day'**
+  String get calendarNoEntry;
+
+  /// No description provided for @calendarHasEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'has an entry'**
+  String get calendarHasEntry;
+
+  /// No description provided for @entryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry'**
+  String get entryTitle;
+
+  /// No description provided for @entryEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get entryEdit;
+
+  /// No description provided for @entryVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recording'**
+  String get entryVoice;
+
+  /// No description provided for @entryPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get entryPlay;
+
+  /// No description provided for @entryPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get entryPause;
+
+  /// No description provided for @entryVoiceError.
+  ///
+  /// In en, this message translates to:
+  /// **'The recording could not be played'**
+  String get entryVoiceError;
+
+  /// No description provided for @entryDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get entryDeleteTitle;
+
+  /// No description provided for @entryDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its text, recording, photos and milestone are deleted for good.'**
+  String get entryDeleteBody;
+
+  /// No description provided for @entryDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get entryDeleted;
+
+  /// No description provided for @entryUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry saved'**
+  String get entryUpdated;
+
+  /// No description provided for @entryLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this entry'**
+  String get entryLoadError;
+
+  /// No description provided for @milestonesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No milestones yet'**
+  String get milestonesEmptyTitle;
+
+  /// No description provided for @milestonesEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save a big moment, it appears here.'**
+  String get milestonesEmptyBody;
+
+  /// No description provided for @milestonesLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your milestones'**
+  String get milestonesLoadError;
+
+  /// No description provided for @progressLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your progress'**
+  String get progressLoadError;
+
+  /// No description provided for @streakStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Write today to start a streak'**
+  String get streakStart;
+
+  /// No description provided for @streakBest.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Best: 1 day} other{Best: {count} days}}'**
+  String streakBest(int count);
+
+  /// No description provided for @achievementsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'All achievements'**
+  String get achievementsOpen;
+
+  /// No description provided for @actionUnbookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get actionUnbookmark;
+
+  /// No description provided for @actionClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get actionClose;
 }
 
 class _AppLocalizationsDelegate

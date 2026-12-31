@@ -5,11 +5,19 @@ import 'package:beyond_diary/features/auth/presentation/log_in_page.dart';
 import 'package:beyond_diary/features/auth/presentation/reset_password_page.dart';
 import 'package:beyond_diary/features/auth/presentation/sign_up_page.dart';
 import 'package:beyond_diary/features/auth/presentation/verify_email_page.dart';
+import 'package:beyond_diary/features/capture/capture.dart';
+import 'package:beyond_diary/features/capture/capture_page.dart';
+import 'package:beyond_diary/features/capture/preview_page.dart';
+import 'package:beyond_diary/features/capture/voice_page.dart';
+import 'package:beyond_diary/features/capture/write_page.dart';
 import 'package:beyond_diary/features/gallery/gallery_page.dart';
 import 'package:beyond_diary/features/home/home_page.dart';
+import 'package:beyond_diary/features/journal/entry_page.dart';
+import 'package:beyond_diary/features/journal/journal_pages.dart';
 import 'package:beyond_diary/features/onboarding/onboarding_page.dart';
 import 'package:beyond_diary/features/profile/edit_profile_page.dart';
 import 'package:beyond_diary/features/profile/profile_page.dart';
+import 'package:beyond_diary/features/progress/progress_pages.dart';
 import 'package:beyond_diary/features/settings/info_pages.dart';
 import 'package:beyond_diary/features/settings/reminder_page.dart';
 import 'package:beyond_diary/features/settings/settings_page.dart';
@@ -26,6 +34,17 @@ abstract final class AppRoutes {
   static const book = '/book';
   static const profile = '/profile';
   static const capture = '/capture';
+  static const captureText = '/capture/text';
+  static const captureVoice = '/capture/voice';
+  static const capturePreview = '/capture/preview';
+  static const captureSaved = '/capture/saved';
+
+  static String entry(String id) => '/entry/$id';
+  static String entryEdit(String id) => '/entry/$id/edit';
+  static const calendar = '/calendar';
+  static const milestones = '/milestones';
+  static const streak = '/streak';
+  static const achievements = '/achievements';
 
   static const signUp = '/sign-up';
   static const logIn = '/log-in';
@@ -87,12 +106,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.journal,
-                builder: (context, _) => SectionPendingPage(
-                  title: AppLocalizations.of(context).navJournal,
-                  art: AppArt.openBook,
-                  heading: AppLocalizations.of(context).journalEmptyTitle,
-                  body: AppLocalizations.of(context).journalEmptyBody,
-                ),
+                builder: (_, _) => const JournalPage(),
               ),
             ],
           ),
@@ -121,14 +135,51 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      GoRoute(path: AppRoutes.capture, builder: (_, _) => const CapturePage()),
       GoRoute(
-        path: AppRoutes.capture,
-        builder: (context, _) => SectionPendingPage(
-          title: AppLocalizations.of(context).navAdd,
-          art: AppArt.boyThinking,
-          heading: AppLocalizations.of(context).captureEmptyTitle,
-          body: AppLocalizations.of(context).captureEmptyBody,
+        path: AppRoutes.captureText,
+        builder: (_, state) => WritePage(
+          prompt: Prompt.values
+              .asNameMap()[state.uri.queryParameters['prompt']],
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.captureVoice,
+        builder: (_, _) => const VoicePage(),
+      ),
+      GoRoute(
+        path: AppRoutes.capturePreview,
+        redirect: (_, _) async => (await ref.read(draftProvider.future)).isBlank
+            ? AppRoutes.capture
+            : null,
+        builder: (_, _) => const PreviewPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.captureSaved,
+        builder: (_, state) => EntrySavedPage(state.extra as SavedEntry?),
+      ),
+      GoRoute(
+        path: '/entry/:id',
+        builder: (_, state) => EntryPage(state.pathParameters['id']!),
+        routes: [
+          GoRoute(
+            path: 'edit',
+            builder: (_, state) => EditEntryPage(state.pathParameters['id']!),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: AppRoutes.calendar,
+        builder: (_, _) => const CalendarPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.milestones,
+        builder: (_, _) => const MilestonesPage(),
+      ),
+      GoRoute(path: AppRoutes.streak, builder: (_, _) => const StreakPage()),
+      GoRoute(
+        path: AppRoutes.achievements,
+        builder: (_, _) => const AchievementsPage(),
       ),
       GoRoute(
         path: AppRoutes.welcome,

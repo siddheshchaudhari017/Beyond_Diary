@@ -36,7 +36,7 @@ class _Dashboard extends StatelessWidget {
       children: [
         Row(
           children: [
-            AppAvatar(name: profile.name),
+            AppAvatar(name: profile.name, image: profile.photo),
             const Spacer(),
             AppIconButton(
               icon: AppIcons.notifications,
@@ -66,9 +66,15 @@ class _Dashboard extends StatelessWidget {
           message: profile.streak == 0
               ? l10n.homeStreakStart
               : l10n.homeStreakContinue,
+          onTap: () => context.push(AppRoutes.streak),
         ),
         const SizedBox(height: AppSpacing.lg),
-        LevelCard(level: profile.level, xp: profile.xp),
+        LevelCard(
+          level: profile.level,
+          xp: profile.xp,
+          xpGoal: profile.xpGoal,
+          onTap: () => context.push(AppRoutes.achievements),
+        ),
         AppSection(
           title: l10n.homeToday,
           children: [
