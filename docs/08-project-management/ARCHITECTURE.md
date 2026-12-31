@@ -92,7 +92,7 @@ Safeguards:
 
 ## 6. Jobs
 
-pg-boss runs the queue; the `jobs` table is the status shown to users. The documents add jobs after the save commits and use a sweeper to repair missed ones. In Sprint 3 we will check whether pg-boss can add jobs inside the save transaction, which would remove that gap. The sweeper stays either way.
+pg-boss runs the queue; the `jobs` table is the status shown to users. A job is added inside the transaction that needs it (D-36), so a saved entry always has its jobs. Handlers may run twice, so repeating them must be safe. Before writing, a job checks that the account is still active.
 
 ## 7. Security
 

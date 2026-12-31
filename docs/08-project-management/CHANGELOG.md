@@ -2,7 +2,22 @@
 
 ## Unreleased
 
-### Sprint 2: 31 December 2026 (awaiting review)
+### Sprint 3: 31 December 2026
+
+**Added**
+- Database tables, and a migration command that refuses edited files.
+- `raw_text` cannot be changed, and links between two users' data are refused, by the database itself.
+- One error format, request IDs, and logs that leave out messages, addresses and bodies.
+- Job queue with retries, duplicate protection and recovery after a crash.
+- `GET /ready`, a request limit per address, and an API reference at `/docs` outside production.
+- Interfaces and test fakes for speech, language model, embeddings, files, mail, push and billing.
+- Packages: `kysely`, `pg-boss`, `@nestjs/swagger`, `@nestjs/throttler`; `kysely-codegen` for development.
+
+**Changed**
+- The worker now needs the database to start.
+- Jobs are added inside the transaction that needs them, not after it.
+
+### Sprint 2: 31 December 2026
 
 **Added**
 - Cartoon and Dark themes, switchable and saved on the phone.

@@ -1,8 +1,8 @@
 # Database Design
 
-Updated: 31 December 2026 (Sprint 0). Nothing has been implemented.
+Updated: 31 December 2026 (Sprint 3). Migrations 0001 and 0002 are implemented.
 
-The full schema, SQL and indexes are in [07-database-schema.md](../02-design/07-database-schema.md). That document remains the contract. This file maps features to tables and lists corrections to make before the first migration.
+The full schema, SQL and indexes are in [07-database-schema.md](../02-design/07-database-schema.md). The SQL is in `apps/api/migrations/`. This file maps features to tables and records the corrections.
 
 ## 1. Feature to table map
 
@@ -32,7 +32,9 @@ The full schema, SQL and indexes are in [07-database-schema.md](../02-design/07-
 - Schema changes are numbered SQL migrations. Applied migrations are never edited.
 - One embedding model per index.
 
-## 3. Corrections proposed for the first migration
+## 3. Corrections
+
+DB-01 to DB-07, DB-09 and DB-10 are in migration 0001. DB-08 belongs to sign-up in Sprint 4, and DB-11 to Sprint 14.
 
 | ID | Gap | Correction |
 |---|---|---|
@@ -58,7 +60,7 @@ With an HNSW index, PostgreSQL can find the nearest vectors across all users fir
 2. Add HNSW with pgvector's iterative scan only if measurements show it is needed.
 3. Test with one small diary beside a much larger one.
 
-This needs approval because doc 07 creates the HNSW index in the first migration.
+Accepted as D-37.
 
 ## 5. Migration plan
 

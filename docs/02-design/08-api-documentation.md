@@ -36,11 +36,16 @@
 |---|---|---|
 | 400 | VALIDATION_ERROR | Invalid body/query |
 | 401 | UNAUTHENTICATED | Missing/invalid/expired access token |
-| 402/403 | PREMIUM_REQUIRED | Local biography export or print without entitlement |
+| 403 | PREMIUM_REQUIRED | Local biography export or print without entitlement |
 | 404 | NOT_FOUND | Missing resource or not owner |
 | 409 | CONFLICT | Duplicate email, consumed preview |
 | 429 | RATE_LIMITED | Limit TBD |
+| 413 | VALIDATION_ERROR | Request too large |
+| 500 | INTERNAL_ERROR | Unexpected failure; the cause is only in the logs |
 | 503 | AI_UNAVAILABLE | Provider failure after retries |
+| 503 | SERVICE_UNAVAILABLE | `/ready` cannot reach the database |
+
+Every response has an `X-Request-Id` header. Error responses repeat it as `requestId`.
 
 ---
 

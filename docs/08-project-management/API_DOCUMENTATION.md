@@ -1,8 +1,8 @@
 # API Documentation
 
-Updated: 31 December 2026 (Sprint 0). No endpoint has been implemented.
+Updated: 31 December 2026 (Sprint 3). Only the health endpoints are implemented.
 
-Request and response formats are defined in [08-api-documentation.md](../02-design/08-api-documentation.md), which remains the contract. This file tracks implementation status and lists corrections. Interactive OpenAPI pages will be generated from the code from Sprint 3, for development and staging only.
+Request and response formats are defined in [08-api-documentation.md](../02-design/08-api-documentation.md), which remains the contract. This file tracks implementation status and lists corrections. The interactive reference is at `/docs`, outside production only.
 
 ## 1. Conventions
 
@@ -15,7 +15,7 @@ Request and response formats are defined in [08-api-documentation.md](../02-desi
 
 | Area | Endpoints | Sprint | Status |
 |---|---|---|---|
-| Health | `GET /health`, `GET /ready` | 1, 3 | Pending |
+| Health | `GET /health`, `GET /ready` | 1, 3 | Completed |
 | Auth | `POST /auth/register`, `/login`, `/google`, `/apple`, `/refresh`, `/logout` | 4 | Pending |
 | User | `GET`, `PATCH /me`; `GET`, `PATCH /me/preferences` | 4, 5 | Pending |
 | Media | `POST /media/sign-upload`, `/media/confirm`; `GET /media/{id}/sign-download` | 6 | Pending |

@@ -28,7 +28,7 @@ Priority: **M** = Must, **S** = Should. "Depends" lists tasks or decisions. Modu
 | [ ] | S1-03 | Install Android SDK on S: | M | - | M14 | `flutter doctor` passes for Android | **Blocked:** owner must accept the Android SDK licences |
 | [ ] | S1-04 | Create Flutter app | M | S1-02, 03 | M14 | Runs on an Android device; analyser clean | **Blocked by S1-03.** Analyser clean, 10 tests pass; not yet built or run on Android |
 | [x] | S1-05 | Create NestJS API and worker | M | S1-02 | M14 | Both start; `GET /health` returns 200 | Completed / both processes run; 25 tests pass |
-| [ ] | S1-06 | Local database with pgvector | M | OD-06 | M14 | A vector query succeeds | **Blocked:** Docker needs an administrator install. Compose file and test are written, not run |
+| [x] | S1-06 | Local database with pgvector | M | OD-06 | M14 | A vector query succeeds | Completed / runs without Docker from `S:\dev\pg`, PostgreSQL 16. The Docker version is untested |
 | [x] | S1-07 | Checked configuration | M | S1-05 | M14 | A missing or invalid setting stops startup with a clear message | Completed / tests and real start-up check |
 | [ ] | S1-08 | Formatting, linting and CI | M | S1-04, 05 | M14 | Both projects pass; a deliberate fault fails | **Testing:** checks pass locally and fail on deliberate faults; the GitHub run needs a push |
 | [ ] | S1-09 | Lock compatible versions | M | S1-04, 05 | M14 | Clean install and build from lock files | **In Progress:** server installs and builds; Android build waits for S1-03 |
@@ -43,20 +43,20 @@ Priority: **M** = Must, **S** = Should. "Depends" lists tasks or decisions. Modu
 | [x] | S2-04 | Loading, empty and error views | M | S2-03 | M14 | Retry works |
 | [x] | S2-05 | Navigation and bottom bar | M | S2-03 | M14 | Five destinations; back button behaves correctly |
 | [ ] | S2-06 | Artwork and icon set | M | OD-04 | M14 | Licences recorded; no placeholders unlisted |
-| [ ] | S2-07 | Component gallery with reference images | M | S2-03 | M14 | Owner approves both themes |
+| [x] | S2-07 | Component gallery with reference images | M | S2-03 | M14 | Owner approves both themes |
 | [x] | S2-08 | Text prepared for translation | M | S1-04 | M2 | No fixed interface text in widgets |
 
 ## Sprint 3: Server and database foundation
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S3-01 | First migration with approved corrections | M | S1-06 | M14 | Runs on an empty database; constraints tested |
-| [ ] | S3-02 | Protect `raw_text` in the database | M | S3-01 | M5 | A direct SQL update is refused |
-| [ ] | S3-03 | Errors, validation, request IDs, safe logs | M | S1-05 | M14 | Error shape matches the contract; secret test values never appear in logs |
-| [ ] | S3-04 | Job queue and worker | M | S3-01 | M14 | Retry, duplicate protection and restart recovery pass |
-| [ ] | S3-05 | External service interfaces and fakes | M | S1-05 | M4 | Tests run with no keys |
-| [ ] | S3-06 | Two-user ownership test kit | M | S3-01 | M14 | Fails when an owner filter is removed |
-| [ ] | S3-07 | `/ready`, rate limits, API reference page | M | S3-03 | M14 | Not ready when the database is down (API-37) |
+| [x] | S3-01 | First migration with approved corrections | M | S1-06 | M14 | Runs on an empty database; constraints tested |
+| [x] | S3-02 | Protect `raw_text` in the database | M | S3-01 | M5 | A direct SQL update is refused |
+| [x] | S3-03 | Errors, validation, request IDs, safe logs | M | S1-05 | M14 | Error shape matches the contract; secret test values never appear in logs |
+| [x] | S3-04 | Job queue and worker | M | S3-01 | M14 | Retry, duplicate protection and restart recovery pass |
+| [x] | S3-05 | External service interfaces and fakes | M | S1-05 | M4 | Tests run with no keys |
+| [x] | S3-06 | Two-user ownership test kit | M | S3-01 | M14 | Fails when an owner filter is removed |
+| [x] | S3-07 | `/ready`, rate limits, API reference page | M | S3-03 | M14 | Not ready when the database is down (API-37) |
 
 ## Sprint 4: Accounts
 

@@ -11,10 +11,11 @@ Every recommendation below is a **proposal, not an approved value**.
 | Item | Status |
 |---|---|
 | OD-01, 02, 06, 07, 08 and the section 4 corrections | Recommendation accepted; see D-13, D-14a, D-29 to D-34 in the decision log |
-| OD-03 dark theme | **Confirm.** Sprint 2 uses option A, real dark mode. Colours are in one file, so changing it is cheap now |
+| OD-03 dark theme | Closed: navy on every screen (D-35) |
 | OD-04 artwork and font | **Open.** Figtree stands in for the unnamed font. Original artwork is needed before the Sprint 5 screens |
 | OD-05 Playbook | Closed. PDF received and applied in Sprint 2 |
 | Section 2 items and section 3 values | Open. Asked in the sprint that needs them |
+| Request limit behind a proxy (new) | The limit counts per address in each server's memory. Before deployment, trust the host's proxy and share the counts if there are several servers. Sprint 16 |
 | OD-29 (new): app ID | `com.beyonddiary.app` is in use. It can never change after the first store release, so confirm it before Sprint 4 |
 | OD-30 (new): deadline and release target | Open. No document gives a submission date or says whether both stores are required |
 

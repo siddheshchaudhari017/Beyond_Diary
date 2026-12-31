@@ -67,7 +67,7 @@ Colours were sampled from the boards. These differ on purpose:
 |---|---|
 | Journal date marker, streak text and star are darker in Cartoon | White or coloured text did not reach readable contrast |
 | Field outlines are darker | A control's edge needs 3:1 |
-| Every Dark screen is navy | OD-03, option A, awaiting confirmation |
+| Every Dark screen is navy | D-35 |
 
 The font is Figtree, standing in for the unnamed board font. It has no Devanagari letters, so the phone's own font would show Hindi or Marathi.
 

@@ -68,7 +68,7 @@ Stage-I field name `experienced` is invalid. Use `entry_id` / `entryId`.
 
 Save transaction includes preview consume, entry, memory, optional milestone, gamification, and preview `consumed_at`.
 
-Job enqueue happens after commit. If enqueue fails after commit, a sweeper re-enqueues missing jobs for saved memories without embeddings.
+Jobs are added inside the same transaction as the change that needs them (D-36), so neither exists without the other. A sweeper still re-enqueues missing jobs for saved memories without embeddings.
 
 Do not block save on biography generation, insights narrative, or PDF rendering.
 

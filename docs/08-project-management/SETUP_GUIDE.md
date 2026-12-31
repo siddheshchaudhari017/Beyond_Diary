@@ -41,16 +41,35 @@ The development defaults work without any keys. Never commit `.env`. The Flutter
 
 ## 3. Database
 
+### On the project computer: portable PostgreSQL
+
+Installed in `S:\dev\pg`, with its data in `S:\dev\pg-data`. It needs no Docker or administrator rights. Start it after each restart of the computer:
+
 ```powershell
-docker compose -f infra/docker-compose.yml up -d
-cd apps/api
-$env:DATABASE_URL = "postgres://beyond:beyond@localhost:5433/beyonddiary"
-npm run test:db
+S:\dev\pg\Library\bin\pg_ctl.exe -D S:\dev\pg-data -l S:\dev\pg-data\server.log start
 ```
 
-It uses port 5433, because PostgreSQL already uses 5432 on the project computer. Test emails will appear at http://localhost:8025.
+To stop it, replace the end with `stop`. It is PostgreSQL 16, because no ready-made Windows pgvector exists for 17. Avoid SQL that only 17 supports.
 
-This section has not been tested yet, because Docker is not installed.
+### Elsewhere: Docker (untested)
+
+```powershell
+docker compose -f infra/docker-compose.yml up -d
+```
+
+Both use port 5433 and the address in `.env.example`.
+
+### Create or update the tables
+
+```powershell
+cd apps/api
+npm run db:migrate
+```
+
+| Task | Command |
+|---|---|
+| Database tests, each in its own temporary database | `$env:DATABASE_URL = "postgres://beyond:beyond@localhost:5433/beyonddiary"; npm run test:db` |
+| Refresh the table types after a new migration | The same variable, then `npm run db:types` |
 
 ## 4. Server
 
@@ -58,7 +77,7 @@ This section has not been tested yet, because Docker is not installed.
 cd apps/api
 npm ci
 npm run start:dev       # API: http://localhost:3000/health
-npm run start:worker    # second terminal
+npm run start:worker    # second terminal; needs the database
 ```
 
 | Check | Command |

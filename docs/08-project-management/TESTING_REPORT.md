@@ -40,6 +40,21 @@ Same computer. All 154 Flutter tests pass, 10 of which compare reference images.
 
 Fault found and fixed: the Add button stretched the bottom bar over the whole screen. A test now checks the bar's height.
 
+## Sprint 3 results
+
+PostgreSQL 16.15 with pgvector 0.8.6 on this computer. The project's target is PostgreSQL 17, which GitHub's checks use once the code is pushed.
+
+| Check | Result |
+|---|---|
+| Unit tests | 30 passed |
+| API tests | 14 passed |
+| Database and job tests | 20 passed |
+| Types, lint, formatting, build, package audit | Passed |
+| Real API and worker, database stopped and restarted | Both stay up; `/ready` gives 503, then 200 (API-37) |
+| Deliberate faults: owner filter removed, message logged, `raw_text` trigger disabled, job sent outside its transaction | Each was caught by a test |
+| Crash recovery | Passed by simulating a silent worker; **not run** by killing a worker in mid-job |
+| PostgreSQL 17, Docker, GitHub checks | **Not run** |
+
 ## Product test cases
 
 None has been run on a device yet. TC-25 has an automated widget test and still needs a phone.

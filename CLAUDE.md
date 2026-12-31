@@ -19,25 +19,25 @@ Start here for every task. This file replaces re-reading the whole codebase and 
 
 ## Status
 
-Updated: 31 December 2026. Branch: `feature/sprint-2-design-system`. Nothing has been pushed.
+Updated: 31 December 2026. Branch: `feature/sprint-3-server-database`. Nothing has been pushed.
 
 | Sprint | Done | State |
 |---|---|---|
 | 0 Planning | 6/6 | Completed |
-| 1 Project setup | 4/9 | Waiting for Android SDK, Docker and a push to GitHub |
-| 2 Design system | 6/8 | Waiting for theme approval (S2-07) and artwork (S2-06) |
-| 3 Server and database | 0/7 | **Next.** Not approved yet; database tests need Docker |
-| 4 to 16 | 0 | Pending; see `SPRINT_BACKLOG.md` |
+| 1 Project setup | 5/9 | Waiting for Android SDK and a push to GitHub |
+| 2 Design system | 7/8 | Waiting for artwork (S2-06) |
+| 3 Server and database | 7/7 | Completed |
+| 4 Accounts | 0/8 | **Next.** Needs owner answers below |
+| 5 to 16 | 0 | Pending; see `SPRINT_BACKLOG.md` |
 
-Last test run: Flutter 154 passed (Sprint 2); API 23 unit and 2 endpoint passed (Sprint 1). Never run: database test, Android build, iOS, GitHub checks.
+Last test run: Flutter 154 passed (Sprint 2); API 30 unit, 14 endpoint and 20 database passed (Sprint 3, PostgreSQL 16). Never run: PostgreSQL 17, Docker, Android build, iOS, GitHub checks.
 
 ## Waiting for the owner
 
-- Approve both themes, including navy for every Dark screen (OD-03)
 - Original artwork and font name, before Sprint 5 (OD-04)
 - App ID `com.beyonddiary.app`, before Sprint 4 (OD-29); deadline and release target (OD-30)
-- May the Playbook PDF be committed? It is untracked because it may be copyrighted
-- Install the Android SDK and Docker (`SETUP_GUIDE.md`)
+- Playbook PDF stays untracked because it may be copyrighted
+- Drive C: is full (see Lessons). Install the Android SDK on S: (`SETUP_GUIDE.md`)
 - Permission to push
 
 ## Working agreement
@@ -61,8 +61,14 @@ Last test run: Flutter 154 passed (Sprint 2); API 23 unit and 2 endpoint passed 
 | `apps/mobile/test/support/harness.dart` | `pumpApp`, `pumpThemed`, `setScreen` |
 | `apps/api/src/main.ts`, `worker.ts` | API and worker entry points; shared start-up in `run.ts` |
 | `apps/api/src/config/env.ts` | Environment validation |
-| `apps/api/src/modules/` | `health`, `heartbeat` |
-| `infra/docker-compose.yml` | Local PostgreSQL with pgvector (port 5433), MailHog |
+| `apps/api/migrations/` | Numbered SQL; never edit an applied file |
+| `apps/api/src/database/` | Connection, migration runner, generated table types |
+| `apps/api/src/common/` | `AppError`, error filter, request log, validation, `describeError` |
+| `apps/api/src/modules/jobs/` | `JobQueue.enqueue(trx, job)`, runner, handler interface |
+| `apps/api/src/modules/` | Also `health` (`/health`, `/ready`) and `heartbeat` |
+| `apps/api/src/adapters/ports.ts` | Interfaces for outside services; fakes in `test/support/fake-adapters.ts` |
+| `apps/api/test/support/` | `createTestApp`, `createTestDatabase`, `expectOwnerOnly` |
+| `infra/docker-compose.yml` | Docker version of the database and MailHog; untested |
 | `docs/`, folders 00 to 07 | Approved requirements and design |
 | `docs/08-project-management/` | Plan, backlog, tracker, database and API design, UI guide, tests |
 | `docs/09-source-materials/` | Boards and academic files |
@@ -73,6 +79,7 @@ Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/0
 
 - Riverpod, go_router and dio in Flutter; Kysely with numbered SQL migrations; pg-boss; Argon2id
 - Android first; iOS needs a Mac
+- Jobs are added inside the transaction that needs them; exact vector search, no HNSW yet
 - Figtree font and Material icons, with no extra icon package
 - Themes are `cartoon` and `dark`; raw colours only in `app_colors.dart`, enforced by a test
 - New screens reuse the shared components and meet the ten Playbook points (UI guide section 7)
@@ -90,10 +97,22 @@ flutter gen-l10n                            # after editing app_en.arb
 # apps/api
 npm run format:check && npm run lint && npm run typecheck
 npm test && npm run test:api && npm run build
+npm run db:migrate
+npm run db:types                            # after a new migration
 npm run test:db                             # needs DATABASE_URL
+
+# database on this computer (port 5433)
+S:/dev/pg/Library/bin/pg_ctl -D S:/dev/pg-data -l S:/dev/pg-data/server.log start
 ```
 
 ## Lessons
+
+- Drive C: has almost no free space. Before npm, Flutter or tests, set `TMP`, `TEMP`, `npm_config_cache` and `npm_config_logs_dir` to folders in `S:/dev`.
+- Never log `error.message`: it can quote diary text. Use `describeError`. Text in an `AppError` is shown to users.
+- Validate with `@Body({ schema })` and a Zod schema; no DTO classes are needed.
+- Every method that reads private rows takes `userId` first and gets an `expectOwnerOnly` test.
+- Job handlers write through `writeForActiveUser`, and must be safe to run twice.
+- `date` columns are `YYYY-MM-DD` text, not `Date` objects.
 
 - Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`. Material is a separate package in this Flutter version.
 - The API uses ES modules: local imports end in `.js`.

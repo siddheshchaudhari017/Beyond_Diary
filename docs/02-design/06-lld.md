@@ -152,8 +152,8 @@ BEGIN
   if milestone: insert milestones
   apply streak/xp
   update preview consumed_at
+  enqueue jobs
 COMMIT
-enqueue jobs
 ```
 
 Client-supplied `rawText` is ignored.

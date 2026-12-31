@@ -95,7 +95,8 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 | `SEARCH_DEFAULT_LIMIT` | TBD |
 | `SEARCH_MAX_LIMIT` | TBD |
 | `AI_TIMEOUT_MS` | TBD |
-| `JOB_MAX_ATTEMPTS` | TBD |
+| `JOB_MAX_ATTEMPTS` | TBD. Development uses 3; required when deployed |
+| `RATE_LIMIT_PER_MINUTE` | TBD. Per address. Development uses 300; required when deployed |
 | `BIOGRAPHY_RECENT_WINDOW_DAYS` | TBD |
 | `CHAPTER_GROUPING_WINDOW` | TBD |
 
@@ -191,6 +192,7 @@ SEARCH_DEFAULT_LIMIT=TBD
 SEARCH_MAX_LIMIT=TBD
 AI_TIMEOUT_MS=TBD
 JOB_MAX_ATTEMPTS=TBD
+RATE_LIMIT_PER_MINUTE=TBD
 MEDIA_MAX_BYTES=TBD
 XP_SAVE_AWARD=TBD
 ```

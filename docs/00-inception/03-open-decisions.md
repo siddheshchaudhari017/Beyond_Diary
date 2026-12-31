@@ -45,9 +45,12 @@
 | D-13 | Flutter libraries | Riverpod, go_router, dio | 31 Dec 2026 |
 | D-14a | Password hashing | Argon2id. The password policy is still open. | 31 Dec 2026 |
 | D-33 | Database access | Kysely with numbered SQL migrations | 31 Dec 2026 |
+| D-35 | Dark theme | Navy on every screen. Figtree and Material icons until original artwork and font arrive | 31 Dec 2026 |
+| D-36 | Adding jobs | Inside the database transaction that needs them | 31 Dec 2026 |
+| D-37 | Search index | Exact search over the user's own rows; HNSW only if measurements show it is needed | 31 Dec 2026 |
 | D-34 | Schema and API corrections | DB-01 to DB-11 and API-G1 to API-G11 in `docs/08-project-management/` | 31 Dec 2026 |
 
-D-13, D-14a and D-29 to D-34 were recommended in the Sprint 0 report and are recorded as accepted by the owner's instruction to start Sprint 1. The owner can still change any of them.
+D-13, D-14a and D-29 to D-34 were recommended in the Sprint 0 report and are recorded as accepted by the owner's instruction to start Sprint 1. D-35 to D-37 were recommended and are recorded as accepted by the owner's instruction to use the best suitable answers. The owner can still change any of them.
 
 `yes proceed` on 30 December 2026 is recorded as acceptance of the revised embedding recommendation and Cloudflare R2.
 

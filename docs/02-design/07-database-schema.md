@@ -50,7 +50,7 @@ erDiagram
 ## 2. Table specifications
 
 ### users
-Account root. `email` unique. `password_hash` null for social-only accounts.
+Account root. `email` unique among active users. `password_hash` null for social-only accounts.
 
 ### identities
 Links a user to password, Google, or Apple subject. Unique `(provider, provider_subject)`.
@@ -123,7 +123,7 @@ Recommended FK behaviour: `ON DELETE CASCADE` from users to owned rows after acc
 
 | Index | Definition | Use |
 |---|---|---|
-| users_email_uidx | unique email | Login |
+| users_email_uidx | unique email of active users | Login |
 | identities_provider_uidx | unique provider subject | Social login |
 | sessions_user_idx | `(user_id)` | Logout all |
 | preview_user_exp_idx | `(user_id, expires_at)` | Preview lookup / sweep |
@@ -131,286 +131,28 @@ Recommended FK behaviour: `ON DELETE CASCADE` from users to owned rows after acc
 | entries_user_bookmark_idx | `(user_id, is_bookmarked)` | Bookmarks |
 | memories_user_idx | `(user_id)` | Owner listing |
 | embeddings_user_idx | `(user_id)` | Scoped search |
-| embeddings_hnsw_idx | HNSW cosine | Semantic ranking |
-| chapters_bio_order_idx | `(biography_id, sort_order)` | Book |
+| chapters unique key | `(biography_id, sort_order)` | Book |
 | jobs_status_run_idx | `(status, run_after)` | Worker |
 | subscriptions_user_status_idx | `(user_id, status)` | Premium |
 | reminders_due_idx | `(status, scheduled_for)` | Scheduler |
 
-HNSW is created after the extension exists. Search queries should filter by `user_id` and then order by distance. If the planner cannot combine them well at scale, a later optimisation may use partitioned or iterative filtered search; the correctness rule remains owner scoping.
+Search is exact over the user's own rows. HNSW is added only if measurements show it is needed. Search queries should filter by `user_id` and then order by distance. If the planner cannot combine them well at scale, a later optimisation may use partitioned or iterative filtered search; the correctness rule remains owner scoping.
 
 ---
 
-## 5. Full initial migration
+## 5. Migrations
 
-```sql
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-CREATE EXTENSION IF NOT EXISTS citext;
-CREATE EXTENSION IF NOT EXISTS vector;
+The SQL is in `apps/api/migrations/` and is the source of truth. This section used to hold a copy; it was removed so the two cannot disagree.
 
-CREATE TABLE users (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  email citext NOT NULL UNIQUE,
-  password_hash text,
-  display_name text NOT NULL,
-  photo_object_key text,
-  timezone text NOT NULL DEFAULT 'UTC',
-  status text NOT NULL DEFAULT 'active' CHECK (status IN ('active','deleted')),
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now(),
-  deleted_at timestamptz
-);
+| File | Content |
+|---|---|
+| `0001_initial_schema.sql` | All tables and indexes, with corrections DB-01 to DB-10 |
+| `0002_protect_raw_text.sql` | Refuses any change to `raw_text` in `entries` and `preview_sessions` |
 
-CREATE TABLE identities (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  provider text NOT NULL CHECK (provider IN ('password','google','apple')),
-  provider_subject text NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (provider, provider_subject)
-);
+Two rules go beyond the original design:
 
-CREATE TABLE sessions (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  refresh_token_hash text NOT NULL,
-  expires_at timestamptz NOT NULL,
-  revoked_at timestamptz,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE preferences (
-  user_id uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-  language text NOT NULL DEFAULT 'en',
-  biography_style text NOT NULL DEFAULT 'storytelling',
-  theme text NOT NULL DEFAULT 'cartoon',
-  reminder_time time,
-  reminder_sound text,
-  email_reminders boolean NOT NULL DEFAULT true,
-  push_reminders boolean NOT NULL DEFAULT true,
-  backup_sync boolean NOT NULL DEFAULT true,
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE preview_sessions (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  input_type text NOT NULL CHECK (input_type IN ('text','voice')),
-  raw_text text NOT NULL,
-  refined_text text NOT NULL,
-  language text,
-  mood text,
-  category text,
-  is_milestone boolean NOT NULL DEFAULT false,
-  milestone_title text,
-  extraction jsonb NOT NULL,
-  audio_object_key text,
-  consumed_at timestamptz,
-  expires_at timestamptz NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE entries (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  preview_id uuid,
-  entry_date date NOT NULL,
-  input_type text NOT NULL CHECK (input_type IN ('text','voice')),
-  raw_text text NOT NULL,
-  refined_text text NOT NULL,
-  language text,
-  mood text,
-  category text,
-  is_milestone boolean NOT NULL DEFAULT false,
-  is_bookmarked boolean NOT NULL DEFAULT false,
-  audio_object_key text,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE memories (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  entry_id uuid NOT NULL UNIQUE REFERENCES entries(id) ON DELETE CASCADE,
-  summary text NOT NULL,
-  events jsonb NOT NULL DEFAULT '[]',
-  people jsonb NOT NULL DEFAULT '[]',
-  emotions jsonb NOT NULL DEFAULT '[]',
-  learnings jsonb NOT NULL DEFAULT '[]',
-  challenges jsonb NOT NULL DEFAULT '[]',
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE memory_embeddings (
-  memory_id uuid PRIMARY KEY REFERENCES memories(id) ON DELETE CASCADE,
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  embedding vector(1536) NOT NULL,
-  embedding_model text NOT NULL,
-  embedding_dimensions integer NOT NULL DEFAULT 1536,
-  source_text_hash text NOT NULL,
-  embedded_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE media_objects (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  entry_id uuid REFERENCES entries(id) ON DELETE SET NULL,
-  object_key text NOT NULL UNIQUE,
-  content_type text NOT NULL,
-  byte_size bigint,
-  purpose text NOT NULL CHECK (purpose IN ('profile_photo','entry_audio','entry_photo','biography_pdf','data_export','podcast','movie')),
-  status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','ready','deleted')),
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE milestones (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  entry_id uuid REFERENCES entries(id) ON DELETE SET NULL,
-  title text NOT NULL,
-  occurred_on date NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE biographies (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
-  style text NOT NULL DEFAULT 'storytelling',
-  language text NOT NULL DEFAULT 'en',
-  completion_pct numeric(5,2) NOT NULL DEFAULT 0,
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE chapters (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  biography_id uuid NOT NULL REFERENCES biographies(id) ON DELETE CASCADE,
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  title text NOT NULL,
-  content text NOT NULL,
-  sort_order integer NOT NULL,
-  user_edited boolean NOT NULL DEFAULT false,
-  source_memory_ids jsonb NOT NULL DEFAULT '[]',
-  updated_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (biography_id, sort_order)
-);
-
-CREATE TABLE insights (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  period_start date NOT NULL,
-  period_end date NOT NULL,
-  insight_type text NOT NULL,
-  content jsonb NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE gamification (
-  user_id uuid PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-  streak integer NOT NULL DEFAULT 0,
-  xp integer NOT NULL DEFAULT 0,
-  level integer NOT NULL DEFAULT 1,
-  last_entry_date date,
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE badges (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  code text NOT NULL UNIQUE,
-  name text NOT NULL,
-  description text NOT NULL
-);
-
-CREATE TABLE user_badges (
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  badge_id uuid NOT NULL REFERENCES badges(id),
-  unlocked_at timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (user_id, badge_id)
-);
-
-CREATE TABLE device_tokens (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  platform text NOT NULL CHECK (platform IN ('android','ios')),
-  token text NOT NULL,
-  updated_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (user_id, token)
-);
-
-CREATE TABLE reminders (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  scheduled_for timestamptz NOT NULL,
-  channel text NOT NULL CHECK (channel IN ('push','email')),
-  status text NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','sent','failed','skipped')),
-  last_error text,
-  sent_at timestamptz,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE subscriptions (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  store text NOT NULL CHECK (store IN ('google','apple')),
-  product_id text NOT NULL,
-  status text NOT NULL CHECK (status IN ('active','expired','revoked','pending')),
-  expires_at timestamptz,
-  original_transaction_id text NOT NULL,
-  updated_at timestamptz NOT NULL DEFAULT now(),
-  UNIQUE (store, original_transaction_id)
-);
-
-CREATE TABLE future_letters (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  body text NOT NULL,
-  deliver_on date,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE jobs (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid REFERENCES users(id) ON DELETE SET NULL,
-  job_type text NOT NULL,
-  payload jsonb NOT NULL DEFAULT '{}',
-  status text NOT NULL DEFAULT 'queued' CHECK (status IN ('queued','running','succeeded','failed')),
-  attempts integer NOT NULL DEFAULT 0,
-  idempotency_key text,
-  run_after timestamptz NOT NULL DEFAULT now(),
-  last_error text,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE biography_exports (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  format text NOT NULL CHECK (format IN ('pdf')),
-  status text NOT NULL DEFAULT 'queued',
-  object_key text,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE TABLE data_export_requests (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  status text NOT NULL DEFAULT 'queued',
-  object_key text,
-  created_at timestamptz NOT NULL DEFAULT now()
-);
-
-CREATE INDEX sessions_user_idx ON sessions (user_id);
-CREATE INDEX preview_user_exp_idx ON preview_sessions (user_id, expires_at);
-CREATE INDEX entries_user_date_idx ON entries (user_id, entry_date DESC, created_at DESC);
-CREATE INDEX memories_user_idx ON memories (user_id);
-CREATE INDEX embeddings_user_idx ON memory_embeddings (user_id);
-CREATE INDEX embeddings_hnsw_idx ON memory_embeddings USING hnsw (embedding vector_cosine_ops);
-CREATE INDEX chapters_bio_order_idx ON chapters (biography_id, sort_order);
-CREATE INDEX jobs_status_run_idx ON jobs (status, run_after);
-CREATE INDEX subscriptions_user_status_idx ON subscriptions (user_id, status);
-CREATE INDEX reminders_due_idx ON reminders (status, scheduled_for);
-CREATE UNIQUE INDEX jobs_idempotency_uidx ON jobs (idempotency_key) WHERE idempotency_key IS NOT NULL;
-```
+- Links between private tables use the ID together with `user_id`. The database itself refuses a memory, embedding, milestone, media file or chapter that points at another user's data.
+- There is no HNSW index yet (D-37).
 
 ---
 
