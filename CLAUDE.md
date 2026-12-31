@@ -1,0 +1,103 @@
+# Beyond Diary: working memory
+
+@AGENTS.md
+
+Start here for every task. This file replaces re-reading the whole codebase and every document.
+
+## How to use this file
+
+**Before a task**
+1. Read this file, then run `git status` and `git log --oneline -5`. If they disagree with this file, trust git and the code, and correct this file.
+2. Open only the files the task touches, using the map below. For documents, search for the requirement ID (`US-`, `TC-`, `D-`, `OD-`) and read that section. This replaces reading all of "Read before coding" in AGENTS.md each time.
+3. Always read the code you are about to change. This file says where things are, not exactly what they contain.
+
+**After each completed implementation, in the same commit**
+1. Update Status, Map, Decisions, Lessons and Waiting for the owner, wherever they changed.
+2. Update `SPRINT_BACKLOG.md`, `PROJECT_TRACKER.md`, `TESTING_REPORT.md` and `CHANGELOG.md` in `docs/08-project-management/`.
+3. Keep this file under 150 lines. Replace old facts instead of adding a diary; history belongs in the changelog.
+4. Record only what was really done and tested. Never put secrets or personal data here.
+
+## Status
+
+Updated: 31 December 2026. Branch: `feature/sprint-2-design-system`. Nothing has been pushed.
+
+| Sprint | Done | State |
+|---|---|---|
+| 0 Planning | 6/6 | Completed |
+| 1 Project setup | 4/9 | Waiting for Android SDK, Docker and a push to GitHub |
+| 2 Design system | 6/8 | Waiting for theme approval (S2-07) and artwork (S2-06) |
+| 3 Server and database | 0/7 | **Next.** Not approved yet; database tests need Docker |
+| 4 to 16 | 0 | Pending; see `SPRINT_BACKLOG.md` |
+
+Last test run: Flutter 154 passed (Sprint 2); API 23 unit and 2 endpoint passed (Sprint 1). Never run: database test, Android build, iOS, GitHub checks.
+
+## Waiting for the owner
+
+- Approve both themes, including navy for every Dark screen (OD-03)
+- Original artwork and font name, before Sprint 5 (OD-04)
+- App ID `com.beyonddiary.app`, before Sprint 4 (OD-29); deadline and release target (OD-30)
+- May the Playbook PDF be committed? It is untracked because it may be copyrighted
+- Install the Android SDK and Docker (`SETUP_GUIDE.md`)
+- Permission to push
+
+## Working agreement
+
+- One sprint at a time: explain, build, test, fix, update documents, report, then ask before starting the next.
+- Never push, delete the owner's files, change the stack or redesign a board screen without permission.
+- Commit locally on the sprint's own `feature/sprint-N-name` branch.
+
+## Map
+
+| Path | Contents |
+|---|---|
+| `apps/mobile/lib/main.dart` | Start-up: checked settings, preferences, licences |
+| `apps/mobile/lib/app/` | `app.dart`; `router.dart` holds all routes |
+| `apps/mobile/lib/core/config/` | `PublicConfig`, from `--dart-define` |
+| `apps/mobile/lib/core/design/` | Colours, tokens, theme, icons, `theme_controller.dart` |
+| `apps/mobile/lib/core/design/components/` | Shared widgets; list in `UI_IMPLEMENTATION_GUIDE.md` section 5 |
+| `apps/mobile/lib/features/shell/` | Bottom bar; "not built yet" page |
+| `apps/mobile/lib/features/gallery/` | Development-only gallery and sample data |
+| `apps/mobile/lib/l10n/app_en.arb` | All interface text. The Dart files beside it are generated |
+| `apps/mobile/test/support/harness.dart` | `pumpApp`, `pumpThemed`, `setScreen` |
+| `apps/api/src/main.ts`, `worker.ts` | API and worker entry points; shared start-up in `run.ts` |
+| `apps/api/src/config/env.ts` | Environment validation |
+| `apps/api/src/modules/` | `health`, `heartbeat` |
+| `infra/docker-compose.yml` | Local PostgreSQL with pgvector (port 5433), MailHog |
+| `docs/00` to `docs/07` | Approved requirements and design |
+| `docs/08-project-management/` | Plan, backlog, tracker, database and API design, UI guide, tests |
+| `docs/09-source-materials/` | Boards and academic files |
+
+## Decisions
+
+Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/08-project-management/OPEN_DECISIONS.md`. Those most often needed:
+
+- Riverpod, go_router and dio in Flutter; Kysely with numbered SQL migrations; pg-boss; Argon2id
+- Android first; iOS needs a Mac
+- Figtree font and Material icons, with no extra icon package
+- Themes are `cartoon` and `dark`; raw colours only in `app_colors.dart`, enforced by a test
+- New screens reuse the shared components and meet the ten Playbook points (UI guide section 7)
+
+## Commands
+
+```bash
+# apps/mobile
+flutter analyze
+dart format --output=none --set-exit-if-changed lib test
+flutter test                                # CI adds --exclude-tags golden
+flutter test --update-goldens --tags golden # only after checking the new look
+flutter gen-l10n                            # after editing app_en.arb
+
+# apps/api
+npm run format:check && npm run lint && npm run typecheck
+npm test && npm run test:api && npm run build
+npm run test:db                             # needs DATABASE_URL
+```
+
+## Lessons
+
+- Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`. Material is a separate package in this Flutter version.
+- The API uses ES modules: local imports end in `.js`.
+- `nest-cli.json` keeps `deleteOutDir` off, because the API and worker watch modes share `dist`.
+- In a bottom bar, `Center` and `Column` fill the screen unless given `heightFactor: 1` or `MainAxisSize.min`.
+- Flutter's contrast check can misread thin 13-point text. Use `labelMedium` for small coloured text.
+- `flutter build` fails on this computer until the Android SDK is installed.
