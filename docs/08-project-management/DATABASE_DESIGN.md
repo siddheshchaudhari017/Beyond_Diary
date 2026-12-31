@@ -69,5 +69,6 @@ Accepted as D-37.
 | 0001 | 3 | Extensions and the doc 07 schema with the approved corrections |
 | 0002 | 3 | `raw_text` protection trigger |
 | 0003 | 4 | Reset and verification tokens, if approved |
-| 0004 | 7 | Badge catalogue, once values are approved |
+| 0004 | 5 | `users.tagline`; default theme `light` |
+| 0005 | 7 | Badge catalogue, once values are approved |
 | Later | As needed | One migration per change |

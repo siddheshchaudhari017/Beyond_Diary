@@ -1,6 +1,6 @@
 import 'package:beyond_diary/app/router.dart';
-import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
+import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
 import 'package:beyond_diary/core/design/components/app_images.dart';
@@ -12,8 +12,8 @@ import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Board screen 3. Search, notifications and "Today's progress" join it when
-/// they work.
+/// Board screen 3. The bell opens the reminder settings (D-44). Search joins
+/// it when it works, in Sprint 9.
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -34,9 +34,16 @@ class _Dashboard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: AppAvatar(name: profile.name),
+        Row(
+          children: [
+            AppAvatar(name: profile.name),
+            const Spacer(),
+            AppIconButton(
+              icon: AppIcons.notifications,
+              label: l10n.reminderTitle,
+              onPressed: () => context.push(AppRoutes.reminder),
+            ),
+          ],
         ),
         const SizedBox(height: AppSpacing.lg),
         Semantics(
@@ -59,30 +66,40 @@ class _Dashboard extends StatelessWidget {
           message: profile.streak == 0
               ? l10n.homeStreakStart
               : l10n.homeStreakContinue,
-          art: AppArt.boyWriting,
         ),
         const SizedBox(height: AppSpacing.lg),
-        LevelCard(
-          level: profile.level,
-          xp: profile.xp,
-          art: AppArt.boyCelebrating,
-        ),
-        const SizedBox(height: AppSpacing.xl),
-        AppButton(
-          label: l10n.homeWrite,
-          onPressed: () {
-            context.push(AppRoutes.capture);
-            return null;
-          },
-        ),
-        const SizedBox(height: AppSpacing.md),
-        AppButton(
-          label: l10n.homeJourney,
-          style: AppButtonStyle.secondary,
-          onPressed: () {
-            context.go(AppRoutes.journal);
-            return null;
-          },
+        LevelCard(level: profile.level, xp: profile.xp),
+        AppSection(
+          title: l10n.homeToday,
+          children: [
+            if (profile.entriesToday > 0)
+              DoneRow(label: l10n.homeLogged(profile.entriesToday))
+            else ...[
+              Text(
+                l10n.homeNothingToday,
+                style: context.text.bodyMedium?.copyWith(
+                  color: context.colors.textSecondary,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              AppButton(
+                label: l10n.homeWrite,
+                onPressed: () {
+                  context.push(AppRoutes.capture);
+                  return null;
+                },
+              ),
+            ],
+            const SizedBox(height: AppSpacing.md),
+            AppButton(
+              label: l10n.homeJourney,
+              style: AppButtonStyle.tonal,
+              onPressed: () {
+                context.go(AppRoutes.journal);
+                return null;
+              },
+            ),
+          ],
         ),
       ],
     );

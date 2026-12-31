@@ -17,7 +17,7 @@ class ThemeController extends Notifier<AppThemeChoice> {
   @override
   AppThemeChoice build() {
     final saved = ref.watch(sharedPreferencesProvider).getString(storageKey);
-    return AppThemeChoice.values.asNameMap()[saved] ?? AppThemeChoice.cartoon;
+    return AppThemeChoice.values.asNameMap()[saved] ?? AppThemeChoice.light;
   }
 
   Future<void> select(AppThemeChoice choice) async {

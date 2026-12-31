@@ -1,63 +1,36 @@
 import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
-import 'package:beyond_diary/core/design/app_theme.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
 import 'package:beyond_diary/core/design/components/app_images.dart';
 import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
-import 'package:beyond_diary/core/design/theme_controller.dart';
-import 'package:beyond_diary/features/auth/application/auth_controller.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/features/profile/profile_view.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Board screen 18. Its other rows arrive with the features they open.
-class ProfilePage extends ConsumerWidget {
+/// Board screen 18. Subscription and Invite friends arrive with the features
+/// they open.
+class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AppPage(
       title: l10n.navProfile,
-      children: [
-        ProfileView(builder: (_, profile) => _Details(profile)),
-        AppSection(
-          title: l10n.themeLabel,
-          children: [
-            AppChoiceChips(
-              options: {
-                AppThemeChoice.cartoon: l10n.themeCartoon,
-                AppThemeChoice.dark: l10n.themeDark,
-              },
-              selected: ref.watch(themeControllerProvider),
-              onSelected: ref.read(themeControllerProvider.notifier).select,
-            ),
-          ],
-        ),
-        if (!kReleaseMode) ...[
-          const SizedBox(height: AppSpacing.md),
-          AppListRow(
-            icon: AppIcons.theme,
-            label: l10n.openGallery,
-            onTap: () => context.push(AppRoutes.gallery),
-          ),
-        ],
-        const SizedBox(height: AppSpacing.xl),
-        AppButton(
-          label: l10n.logOutAction,
-          icon: AppIcons.logOut,
-          style: AppButtonStyle.secondary,
-          onPressed: ref.read(authControllerProvider.notifier).logOut,
+      actions: [
+        AppIconButton(
+          icon: AppIcons.settings,
+          label: l10n.settingsTitle,
+          onPressed: () => context.push(AppRoutes.settings),
         ),
       ],
+      children: [ProfileView(builder: (_, profile) => _Details(profile))],
     );
   }
 }
@@ -84,6 +57,12 @@ class _Details extends StatelessWidget {
           style: context.text.titleLarge,
           textAlign: TextAlign.center,
         ),
+        if (profile.tagline case final tagline?)
+          Text(
+            tagline,
+            style: context.text.bodyLarge,
+            textAlign: TextAlign.center,
+          ),
         Text(
           profile.email,
           style: context.text.bodyMedium?.copyWith(color: c.textSecondary),
@@ -110,13 +89,21 @@ class _Details extends StatelessWidget {
             ],
           ),
         ),
-        if (!profile.emailVerified)
+        const SizedBox(height: AppSpacing.md),
+        AppListRow(
+          icon: AppIcons.edit,
+          label: l10n.editProfile,
+          onTap: () => context.push(AppRoutes.editProfile),
+        ),
+        if (!profile.emailVerified) ...[
+          const Divider(),
           AppListRow(
             icon: AppIcons.email,
             label: l10n.profileConfirmEmail,
             value: l10n.profileEmailPending,
             onTap: () => context.push(AppRoutes.verifyEmail),
           ),
+        ],
       ],
     );
   }

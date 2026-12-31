@@ -32,14 +32,18 @@ void setScreen(WidgetTester tester, Size size) {
 /// Starts the whole app with whatever preferences are currently saved.
 ///
 /// Someone is signed in unless [signedIn] is false. Null keeps the session
-/// left by the previous start.
+/// left by the previous start. Onboarding shows only on the [firstStart].
 Future<void> pumpApp(
   WidgetTester tester, {
   FakeApi? api,
   bool? signedIn = true,
+  bool firstStart = false,
 }) async {
+  // A tap that hits nothing is a mistake in the test or the layout.
+  WidgetController.hitTestWarningShouldBeFatal = true;
   final preferences = await SharedPreferences.getInstance();
   await preferences.setBool('installed', true);
+  if (!firstStart) await preferences.setBool('onboarded', true);
   if (signedIn != null) {
     FlutterSecureStorage.setMockInitialValues({
       if (signedIn) 'session': '{"access":"access-0","refresh":"refresh-0"}',
@@ -73,7 +77,7 @@ Future<void> pumpApp(
 Future<void> pumpThemed(
   WidgetTester tester,
   Widget child, {
-  AppThemeChoice theme = AppThemeChoice.cartoon,
+  AppThemeChoice theme = AppThemeChoice.light,
   double textScale = 1,
   TextDirection direction = TextDirection.ltr,
   bool reduceMotion = false,

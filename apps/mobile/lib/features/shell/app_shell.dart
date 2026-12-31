@@ -2,12 +2,14 @@ import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
+import 'package:beyond_diary/features/settings/preferences.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Holds the four main tabs and the central add button.
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({required this.shell, super.key});
 
   final StatefulNavigationShell shell;
@@ -17,7 +19,9 @@ class AppShell extends StatelessWidget {
       shell.goBranch(index, initialLocation: index == shell.currentIndex);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Brings the user's saved theme to a new phone. Failing is harmless.
+    ref.listen(preferencesProvider, (_, _) {});
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
     Widget tab(int index, String label, IconData icon, IconData selected) =>

@@ -1,4 +1,5 @@
 import 'package:beyond_diary/core/design/app_art.dart';
+import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/features/auth/application/auth_controller.dart';
 import 'package:beyond_diary/features/auth/presentation/log_in_page.dart';
 import 'package:beyond_diary/features/auth/presentation/reset_password_page.dart';
@@ -6,7 +7,13 @@ import 'package:beyond_diary/features/auth/presentation/sign_up_page.dart';
 import 'package:beyond_diary/features/auth/presentation/verify_email_page.dart';
 import 'package:beyond_diary/features/gallery/gallery_page.dart';
 import 'package:beyond_diary/features/home/home_page.dart';
+import 'package:beyond_diary/core/design/theme_controller.dart';
+import 'package:beyond_diary/features/onboarding/onboarding_page.dart';
+import 'package:beyond_diary/features/profile/edit_profile_page.dart';
 import 'package:beyond_diary/features/profile/profile_page.dart';
+import 'package:beyond_diary/features/settings/info_pages.dart';
+import 'package:beyond_diary/features/settings/reminder_page.dart';
+import 'package:beyond_diary/features/settings/settings_page.dart';
 import 'package:beyond_diary/features/shell/app_shell.dart';
 import 'package:beyond_diary/features/shell/section_pending_page.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
@@ -26,8 +33,17 @@ abstract final class AppRoutes {
   static const resetPassword = '/reset-password';
   static const verifyEmail = '/verify-email';
 
+  static const welcome = '/welcome';
+
+  static const settings = '/settings';
+  static const reminder = '/settings/reminder';
+  static const privacy = '/settings/privacy';
+  static const help = '/settings/help';
+  static const about = '/settings/about';
+  static const editProfile = '/edit-profile';
+
   /// Open to people who are not signed in. Everything else is private.
-  static const _guest = {signUp, logIn, resetPassword};
+  static const _guest = {welcome, signUp, logIn, resetPassword};
 
   /// Development builds only.
   static const gallery = '/gallery';
@@ -38,13 +54,16 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref
     ..listen(authControllerProvider, (_, next) => auth.value = next)
     ..onDispose(auth.dispose);
+  bool seen() =>
+      ref.read(sharedPreferencesProvider).getBool(Onboarding.key) ?? false;
   final router = GoRouter(
     initialLocation: AppRoutes.home,
     refreshListenable: auth,
     redirect: (_, state) {
       final isGuestPage = AppRoutes._guest.contains(state.matchedLocation);
       return switch (auth.value) {
-        AuthState.guest when !isGuestPage => AppRoutes.signUp,
+        AuthState.guest when !isGuestPage =>
+          seen() ? AppRoutes.signUp : AppRoutes.welcome,
         AuthState.signedOut when !isGuestPage => AppRoutes.logIn,
         AuthState.registered when isGuestPage => AppRoutes.verifyEmail,
         AuthState.signedIn when isGuestPage => AppRoutes.home,
@@ -84,7 +103,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.book,
                 builder: (context, _) => SectionPendingPage(
                   title: AppLocalizations.of(context).navBook,
-                  art: AppArt.bookCover,
+                  art: context.colors.nightAccents
+                      ? AppArt.bookCoverDark
+                      : AppArt.bookCover,
                   heading: AppLocalizations.of(context).bookEmptyTitle,
                   body: AppLocalizations.of(context).bookEmptyBody,
                 ),
@@ -109,6 +130,25 @@ final routerProvider = Provider<GoRouter>((ref) {
           heading: AppLocalizations.of(context).captureEmptyTitle,
           body: AppLocalizations.of(context).captureEmptyBody,
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (_, _) => const OnboardingPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.settings,
+        builder: (_, _) => const SettingsPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.reminder,
+        builder: (_, _) => const ReminderPage(),
+      ),
+      GoRoute(path: AppRoutes.privacy, builder: (_, _) => const PrivacyPage()),
+      GoRoute(path: AppRoutes.help, builder: (_, _) => const HelpPage()),
+      GoRoute(path: AppRoutes.about, builder: (_, _) => const AboutPage()),
+      GoRoute(
+        path: AppRoutes.editProfile,
+        builder: (_, _) => const EditProfilePage(),
       ),
       GoRoute(path: AppRoutes.signUp, builder: (_, _) => const SignUpPage()),
       GoRoute(path: AppRoutes.logIn, builder: (_, _) => const LogInPage()),

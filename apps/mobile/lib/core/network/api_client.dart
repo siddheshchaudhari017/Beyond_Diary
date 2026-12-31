@@ -41,6 +41,9 @@ class ApiClient {
   Future<Map<String, dynamic>> post(String path, [Object? body]) =>
       _private('POST', path, body);
 
+  Future<Map<String, dynamic>> patch(String path, Object body) =>
+      _private('PATCH', path, body);
+
   /// For routes that work without signing in.
   Future<Map<String, dynamic>> postPublic(String path, Object body) =>
       _send('POST', path, body: body);

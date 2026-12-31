@@ -130,20 +130,23 @@ Body: `{ "email", "code", "newPassword" }`. `204`, and every session of the user
   "id": "uuid",
   "email": "aanya@example.com",
   "displayName": "Aanya",
+  "tagline": "Dream. Plan. Achieve.",
   "photoUrl": null,
   "accountType": "free",
-  "stats": { "entries": 56, "streak": 12, "milestones": 5 },
+  "stats": { "entries": 56, "entriesToday": 1, "streak": 12, "milestones": 5 },
   "gamification": { "level": 5, "xp": 300, "xpToNext": 500 }
 }
 ```
 
-`photoUrl` is a short-lived signed URL when a photo exists. `xpToNext` depends on TBD XP rules.
+`tagline` may be null. `entriesToday` uses the user's own timezone. `photoUrl` is a short-lived signed URL when a photo exists. `xpToNext` depends on TBD XP rules.
 
 ### PATCH `/v1/me`
 
 ```json
-{ "displayName": "Aanya S", "timezone": "Asia/Kolkata" }
+{ "displayName": "Aanya S", "tagline": "Dream. Plan. Achieve.", "timezone": "Asia/Kolkata" }
 ```
+
+An empty `tagline` removes it.
 
 ### GET/PATCH `/v1/me/preferences`
 
@@ -151,14 +154,15 @@ Body: `{ "email", "code", "newPassword" }`. `204`, and every session of the user
 {
   "language": "en",
   "biographyStyle": "storytelling",
-  "theme": "cartoon",
+  "theme": "light",
   "reminderTime": "19:30",
   "reminderSound": "chime",
   "emailReminders": true,
-  "pushReminders": true,
-  "backupSync": true
+  "pushReminders": true
 }
 ```
+
+`PATCH` accepts any part and returns the whole record. Allowed values: `language` `en`; `biographyStyle` `storytelling`; `theme` `light`, `dark` or `cartoon`; `reminderSound` `chime`, `default` or `silent`; `reminderTime` `HH:MM`, or null when off.
 
 ### POST `/v1/me/export-data`
 

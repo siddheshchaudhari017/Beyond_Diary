@@ -20,9 +20,34 @@ class FakeApi implements HttpClientAdapter {
     'email': 'asha@example.com',
     'emailVerified': true,
     'accountType': 'free',
-    'stats': {'entries': 0, 'streak': 0, 'milestones': 0},
+    'tagline': null,
+    'stats': {'entries': 0, 'entriesToday': 0, 'streak': 0, 'milestones': 0},
     'gamification': {'level': 1, 'xp': 0, 'xpToNext': null},
   };
+
+  Map<String, Object?> preferences = {
+    'language': 'en',
+    'theme': 'light',
+    'biographyStyle': 'storytelling',
+    'reminderTime': null,
+    'reminderSound': 'chime',
+    'emailReminders': false,
+    'pushReminders': true,
+  };
+
+  /// Saves changes the way the server does.
+  FakeReply _default(FakeRequest request) {
+    final record = switch (request.path) {
+      'me' => user,
+      'me/preferences' => preferences,
+      _ => throw StateError('No reply prepared for ${request.path}'),
+    };
+    if (request.body case final Map<String, Object?> changes) {
+      record.addAll(changes);
+      if (record['tagline'] == '') record['tagline'] = null;
+    }
+    return (200, record);
+  }
 
   void on(String path, FutureOr<FakeReply> Function(FakeRequest) reply) =>
       _replies[path] = reply;
@@ -79,9 +104,7 @@ class FakeApi implements HttpClientAdapter {
     final reply = _replies[request.path];
     final (status, body) = reply != null
         ? await reply(request)
-        : request.path == 'me'
-        ? (200, user)
-        : throw StateError('No reply prepared for ${request.path}');
+        : _default(request);
     return ResponseBody.fromString(
       body == null ? '' : jsonEncode(body),
       status,

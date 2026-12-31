@@ -53,6 +53,7 @@ void main() {
       testWidgets('$name reference image', (tester) async {
         setScreen(tester, const Size(390, 1000));
         await pumpThemed(tester, page, theme: theme, fullPage: true);
+        await loadArt(tester);
         await tester.pump(const Duration(milliseconds: 400));
         await expectLater(
           find.byType(GalleryPage),

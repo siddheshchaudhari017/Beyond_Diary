@@ -56,7 +56,7 @@ class _LogInPageState extends ConsumerState<LogInPage>
               AuthHeading(
                 title: l10n.logInTitle,
                 body: l10n.logInSubtitle,
-                art: AppArt.boyThinking,
+                art: AppArt.portraitPeach,
               ),
               FormErrorSlot(formError),
               AppTextField(

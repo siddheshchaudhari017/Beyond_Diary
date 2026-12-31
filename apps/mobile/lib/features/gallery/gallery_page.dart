@@ -12,11 +12,13 @@ import 'package:beyond_diary/core/design/components/app_text_field.dart';
 import 'package:beyond_diary/core/design/components/entry_card.dart';
 import 'package:beyond_diary/core/design/theme_controller.dart';
 import 'package:beyond_diary/features/gallery/gallery_fixtures.dart';
+import 'package:beyond_diary/features/gallery/gallery_screens.dart';
+import 'package:beyond_diary/features/settings/settings_page.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum GallerySection { home, controls, content, states }
+enum GallerySection { home, controls, content, states, screens }
 
 /// Development-only page for reviewing the design system.
 class GalleryPage extends ConsumerStatefulWidget {
@@ -46,8 +48,8 @@ class _GalleryPageState extends ConsumerState<GalleryPage> {
       children: [
         AppChoiceChips(
           options: {
-            AppThemeChoice.cartoon: l10n.themeCartoon,
-            AppThemeChoice.dark: l10n.themeDark,
+            for (final theme in AppThemeChoice.values)
+              theme: themeName(l10n, theme),
           },
           selected: ref.watch(themeControllerProvider),
           onSelected: ref.read(themeControllerProvider.notifier).select,
@@ -58,12 +60,30 @@ class _GalleryPageState extends ConsumerState<GalleryPage> {
             GallerySection.controls: 'Controls',
             GallerySection.content: 'Content',
             GallerySection.states: 'States',
+            GallerySection.screens: 'Screens',
           },
           selected: _section,
           onSelected: (value) => setState(() => _section = value),
         ),
         const SizedBox(height: AppSpacing.lg),
         ...switch (_section) {
+          GallerySection.screens => [
+            Text(
+              'Designs with sample data. Their features are not built yet.',
+              style: context.text.titleMedium,
+            ),
+            for (final screen in SampleScreen.values) ...[
+              AppListRow(
+                label: screen.title,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => SampleScreenPage(screen),
+                  ),
+                ),
+              ),
+              const Divider(),
+            ],
+          ],
           GallerySection.home => [
             Row(
               children: [

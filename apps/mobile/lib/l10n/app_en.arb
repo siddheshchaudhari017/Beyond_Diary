@@ -155,5 +155,147 @@
   "bookEmptyTitle": "Your life story",
   "bookEmptyBody": "Your entries will grow into chapters here. The book is not built yet.",
   "captureEmptyTitle": "How was your day?",
-  "captureEmptyBody": "Soon you can speak or type your day here. This is not built yet."
+  "captureEmptyBody": "Soon you can speak or type your day here. This is not built yet.",
+  "themeLight": "Light",
+  "stateOff": "Off",
+  "homeToday": "Today's progress",
+  "homeLogged": "{count, plural, =1{1 entry logged} other{{count} entries logged}}",
+  "@homeLogged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeNothingToday": "Nothing written yet today",
+  "settingsTitle": "Settings",
+  "settingsLoadError": "Could not load your settings",
+  "reminderTitle": "Daily reminder",
+  "reminderDaily": "Remind me every day",
+  "reminderTime": "Time",
+  "reminderPush": "Phone notification",
+  "reminderEmail": "Email",
+  "reminderNotSentYet": "Your choices are saved now. Sending reminders is not built yet.",
+  "soundTitle": "Reminder sound",
+  "soundChime": "Chime",
+  "soundDefault": "Phone default",
+  "soundSilent": "Silent",
+  "languageTitle": "Language",
+  "languageEnglish": "English",
+  "privacyTitle": "Privacy & security",
+  "privacyAiTitle": "AI processing",
+  "privacyAiBody": "What you say or type may be sent to AI providers to turn it into text, find what matters and write your book.",
+  "privacyStorageTitle": "Private storage",
+  "privacyStorageBody": "Your entries, voice and photos are stored in the cloud. Only you can open them in the app.",
+  "privacyReviewTitle": "You approve first",
+  "privacyReviewBody": "You see every entry before it is saved. Your original words are kept beside the polished version.",
+  "privacyRemindersTitle": "Reminders",
+  "privacyRemindersBody": "If you turn them on, reminders can come as a notification or by email.",
+  "helpTitle": "Help & support",
+  "helpCodeTitle": "The email code does not arrive",
+  "helpCodeBody": "Check the spam folder and the address on Profile. You can ask for a new code after one minute. A code works for 10 minutes.",
+  "helpPasswordTitle": "I forgot my password",
+  "helpPasswordBody": "Log out, open Log in and choose Forgot password. We send a code to your email. Saving a new password signs out all your phones.",
+  "helpThemeTitle": "Changing the colours",
+  "helpThemeBody": "Open Settings, then Theme. Your choice follows you to a new phone.",
+  "aboutTitle": "About us",
+  "aboutBody": "Speak or write about your day. Beyond Diary turns your days into the story of your life.",
+  "aboutLicences": "Open source licences",
+  "editProfile": "Edit profile",
+  "fieldTagline": "Tagline",
+  "taglineHint": "A few words about you",
+  "saveChanges": "Save changes",
+  "profileSaved": "Profile saved",
+  "onboardingTitle": "Your life.\nYour story.\nYour legacy.",
+  "onboardingBody": "Every day you live is a chapter worth remembering.",
+  "onboardingBegin": "Let's begin",
+  "onboardingNext": "Next",
+  "onboardingCaptureTitle": "Speak or type",
+  "onboardingCaptureBody": "Tell the diary about your day in your own words. A minute is enough.",
+  "onboardingBookTitle": "Watch your book grow",
+  "onboardingBookBody": "Your days become chapters of your own biography.",
+  "onboardingPrivacyTitle": "Private by design",
+  "onboardingPrivacyBody": "AI providers process what you say and type.\nYour diary is stored privately in the cloud.\nReminders can come as notifications or email.\nSaving your book as a file needs Premium.",
+  "onboardingCreate": "Create account",
+  "onboardingHaveAccount": "I already have an account",
+  "onboardingProgress": "Page {page} of {total}",
+  "@onboardingProgress": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "privacyPremiumTitle": "Your book as a file",
+  "privacyPremiumBody": "Reading your book in the app is free. Saving or printing it as a file needs Premium.",
+  "moodGreat": "Great",
+  "moodGood": "Good",
+  "moodOkay": "Okay",
+  "moodNotGood": "Not good",
+  "moodTitle": "Mood tracker",
+  "moodSummary": "Mood summary",
+  "moodTouch": "Touch a day to see its mood",
+  "moodChart": "Mood chart with {count} days recorded",
+  "@moodChart": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "promptTitle": "How was your day?",
+  "promptBody": "Share the highlights of your day.",
+  "promptStart": "Speak or type",
+  "recordingTitle": "I'm listening...",
+  "recordingBody": "Speak about your day",
+  "recordingStopHint": "Tap the button to stop",
+  "recordingStop": "Stop recording",
+  "previewTitle": "Preview your entry",
+  "previewBody": "Here's what we captured",
+  "previewMood": "Mood",
+  "previewCategory": "Category",
+  "previewBookmark": "Add a bookmark?",
+  "previewSave": "Save entry",
+  "timelineTitle": "Your journey",
+  "calendarTitle": "Calendar",
+  "calendarPrevious": "Previous month",
+  "calendarNext": "Next month",
+  "milestonesTitle": "Your milestones",
+  "milestoneUpcoming": "Upcoming",
+  "actionSearch": "Search",
+  "actionShare": "Share",
+  "actionBookmark": "Bookmark",
+  "filterAll": "All",
+  "periodLabel": "Period",
+  "bookChapters": "Chapters",
+  "bookPages": "Pages",
+  "bookCompletion": "{percent}% complete",
+  "@bookCompletion": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "bookRead": "Read my book",
+  "chapterNumber": "Chapter {number}",
+  "@chapterNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "streakTitle": "Keep the streak!",
+  "streakPraise": "You are amazing!",
+  "streakRewards": "Rewards",
+  "stateNotDone": "Not done",
+  "achievementsTitle": "Achievements",
+  "insightsTitle": "Insights",
+  "insightsAi": "AI insight",
+  "mentorTitle": "AI mentor",
+  "mentorImprove": "Let's improve together"
 }

@@ -654,6 +654,630 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Soon you can speak or type your day here. This is not built yet.'**
   String get captureEmptyBody;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @stateOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get stateOff;
+
+  /// No description provided for @homeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s progress'**
+  String get homeToday;
+
+  /// No description provided for @homeLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry logged} other{{count} entries logged}}'**
+  String homeLogged(int count);
+
+  /// No description provided for @homeNothingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written yet today'**
+  String get homeNothingToday;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your settings'**
+  String get settingsLoadError;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me every day'**
+  String get reminderDaily;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get reminderTime;
+
+  /// No description provided for @reminderPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone notification'**
+  String get reminderPush;
+
+  /// No description provided for @reminderEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get reminderEmail;
+
+  /// No description provided for @reminderNotSentYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices are saved now. Sending reminders is not built yet.'**
+  String get reminderNotSentYet;
+
+  /// No description provided for @soundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder sound'**
+  String get soundTitle;
+
+  /// No description provided for @soundChime.
+  ///
+  /// In en, this message translates to:
+  /// **'Chime'**
+  String get soundChime;
+
+  /// No description provided for @soundDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone default'**
+  String get soundDefault;
+
+  /// No description provided for @soundSilent.
+  ///
+  /// In en, this message translates to:
+  /// **'Silent'**
+  String get soundSilent;
+
+  /// No description provided for @languageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageTitle;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & security'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyAiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI processing'**
+  String get privacyAiTitle;
+
+  /// No description provided for @privacyAiBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you say or type may be sent to AI providers to turn it into text, find what matters and write your book.'**
+  String get privacyAiBody;
+
+  /// No description provided for @privacyStorageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private storage'**
+  String get privacyStorageTitle;
+
+  /// No description provided for @privacyStorageBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries, voice and photos are stored in the cloud. Only you can open them in the app.'**
+  String get privacyStorageBody;
+
+  /// No description provided for @privacyReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You approve first'**
+  String get privacyReviewTitle;
+
+  /// No description provided for @privacyReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You see every entry before it is saved. Your original words are kept beside the polished version.'**
+  String get privacyReviewBody;
+
+  /// No description provided for @privacyRemindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get privacyRemindersTitle;
+
+  /// No description provided for @privacyRemindersBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you turn them on, reminders can come as a notification or by email.'**
+  String get privacyRemindersBody;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & support'**
+  String get helpTitle;
+
+  /// No description provided for @helpCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The email code does not arrive'**
+  String get helpCodeTitle;
+
+  /// No description provided for @helpCodeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the spam folder and the address on Profile. You can ask for a new code after one minute. A code works for 10 minutes.'**
+  String get helpCodeBody;
+
+  /// No description provided for @helpPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I forgot my password'**
+  String get helpPasswordTitle;
+
+  /// No description provided for @helpPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out, open Log in and choose Forgot password. We send a code to your email. Saving a new password signs out all your phones.'**
+  String get helpPasswordBody;
+
+  /// No description provided for @helpThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing the colours'**
+  String get helpThemeTitle;
+
+  /// No description provided for @helpThemeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings, then Theme. Your choice follows you to a new phone.'**
+  String get helpThemeBody;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About us'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak or write about your day. Beyond Diary turns your days into the story of your life.'**
+  String get aboutBody;
+
+  /// No description provided for @aboutLicences.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source licences'**
+  String get aboutLicences;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @fieldTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tagline'**
+  String get fieldTagline;
+
+  /// No description provided for @taglineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A few words about you'**
+  String get taglineHint;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profileSaved;
+
+  /// No description provided for @onboardingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your life.\nYour story.\nYour legacy.'**
+  String get onboardingTitle;
+
+  /// No description provided for @onboardingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day you live is a chapter worth remembering.'**
+  String get onboardingBody;
+
+  /// No description provided for @onboardingBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s begin'**
+  String get onboardingBegin;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingCaptureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak or type'**
+  String get onboardingCaptureTitle;
+
+  /// No description provided for @onboardingCaptureBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the diary about your day in your own words. A minute is enough.'**
+  String get onboardingCaptureBody;
+
+  /// No description provided for @onboardingBookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch your book grow'**
+  String get onboardingBookTitle;
+
+  /// No description provided for @onboardingBookBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your days become chapters of your own biography.'**
+  String get onboardingBookBody;
+
+  /// No description provided for @onboardingPrivacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Private by design'**
+  String get onboardingPrivacyTitle;
+
+  /// No description provided for @onboardingPrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'AI providers process what you say and type.\nYour diary is stored privately in the cloud.\nReminders can come as notifications or email.\nSaving your book as a file needs Premium.'**
+  String get onboardingPrivacyBody;
+
+  /// No description provided for @onboardingCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get onboardingCreate;
+
+  /// No description provided for @onboardingHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get onboardingHaveAccount;
+
+  /// No description provided for @onboardingProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String onboardingProgress(int page, int total);
+
+  /// No description provided for @privacyPremiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your book as a file'**
+  String get privacyPremiumTitle;
+
+  /// No description provided for @privacyPremiumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your book in the app is free. Saving or printing it as a file needs Premium.'**
+  String get privacyPremiumBody;
+
+  /// No description provided for @moodGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get moodGreat;
+
+  /// No description provided for @moodGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get moodGood;
+
+  /// No description provided for @moodOkay.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get moodOkay;
+
+  /// No description provided for @moodNotGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Not good'**
+  String get moodNotGood;
+
+  /// No description provided for @moodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood tracker'**
+  String get moodTitle;
+
+  /// No description provided for @moodSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood summary'**
+  String get moodSummary;
+
+  /// No description provided for @moodTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch a day to see its mood'**
+  String get moodTouch;
+
+  /// No description provided for @moodChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood chart with {count} days recorded'**
+  String moodChart(int count);
+
+  /// No description provided for @promptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your day?'**
+  String get promptTitle;
+
+  /// No description provided for @promptBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the highlights of your day.'**
+  String get promptBody;
+
+  /// No description provided for @promptStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak or type'**
+  String get promptStart;
+
+  /// No description provided for @recordingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m listening...'**
+  String get recordingTitle;
+
+  /// No description provided for @recordingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak about your day'**
+  String get recordingBody;
+
+  /// No description provided for @recordingStopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the button to stop'**
+  String get recordingStopHint;
+
+  /// No description provided for @recordingStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get recordingStop;
+
+  /// No description provided for @previewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview your entry'**
+  String get previewTitle;
+
+  /// No description provided for @previewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Here\'s what we captured'**
+  String get previewBody;
+
+  /// No description provided for @previewMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get previewMood;
+
+  /// No description provided for @previewCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get previewCategory;
+
+  /// No description provided for @previewBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a bookmark?'**
+  String get previewBookmark;
+
+  /// No description provided for @previewSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save entry'**
+  String get previewSave;
+
+  /// No description provided for @timelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey'**
+  String get timelineTitle;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @calendarPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get calendarPrevious;
+
+  /// No description provided for @calendarNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get calendarNext;
+
+  /// No description provided for @milestonesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your milestones'**
+  String get milestonesTitle;
+
+  /// No description provided for @milestoneUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get milestoneUpcoming;
+
+  /// No description provided for @actionSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get actionSearch;
+
+  /// No description provided for @actionShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get actionShare;
+
+  /// No description provided for @actionBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get actionBookmark;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @periodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get periodLabel;
+
+  /// No description provided for @bookChapters.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapters'**
+  String get bookChapters;
+
+  /// No description provided for @bookPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages'**
+  String get bookPages;
+
+  /// No description provided for @bookCompletion.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% complete'**
+  String bookCompletion(int percent);
+
+  /// No description provided for @bookRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read my book'**
+  String get bookRead;
+
+  /// No description provided for @chapterNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter {number}'**
+  String chapterNumber(int number);
+
+  /// No description provided for @streakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the streak!'**
+  String get streakTitle;
+
+  /// No description provided for @streakPraise.
+  ///
+  /// In en, this message translates to:
+  /// **'You are amazing!'**
+  String get streakPraise;
+
+  /// No description provided for @streakRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Rewards'**
+  String get streakRewards;
+
+  /// No description provided for @stateNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done'**
+  String get stateNotDone;
+
+  /// No description provided for @achievementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements'**
+  String get achievementsTitle;
+
+  /// No description provided for @insightsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Insights'**
+  String get insightsTitle;
+
+  /// No description provided for @insightsAi.
+  ///
+  /// In en, this message translates to:
+  /// **'AI insight'**
+  String get insightsAi;
+
+  /// No description provided for @mentorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI mentor'**
+  String get mentorTitle;
+
+  /// No description provided for @mentorImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s improve together'**
+  String get mentorImprove;
 }
 
 class _AppLocalizationsDelegate

@@ -94,7 +94,7 @@ class AuthHeading extends StatelessWidget {
   const AuthHeading({
     required this.title,
     required this.body,
-    this.art = AppArt.boyCelebrating,
+    this.art = AppArt.portraitLavender,
     super.key,
   });
 
@@ -124,25 +124,7 @@ class AuthHeading extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: AppSpacing.lg),
-        Container(
-          width: 112,
-          height: 112,
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: context.colors.levelSurface,
-          ),
-          foregroundDecoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(color: context.colors.brandText, width: 1.5),
-          ),
-          padding: const EdgeInsets.only(top: AppSpacing.sm),
-          child: AppArtwork(
-            art,
-            fit: BoxFit.cover,
-            alignment: Alignment.topCenter,
-          ),
-        ),
+        AppArtwork(art, width: 96, height: 96),
       ],
     ),
   );

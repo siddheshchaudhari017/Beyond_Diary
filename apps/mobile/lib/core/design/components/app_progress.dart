@@ -3,6 +3,7 @@ import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
+import 'package:beyond_diary/core/design/components/night_scope.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -120,26 +121,28 @@ class StreakCard extends StatelessWidget {
   const StreakCard({
     required this.days,
     required this.message,
-    this.art,
     this.onTap,
     super.key,
   });
 
   final int days;
   final String message;
-  final AppArt? art;
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      NightScope(child: Builder(builder: _build));
+
+  Widget _build(BuildContext context) {
     final c = context.colors;
     return _PictureCard(
       color: c.streakSurface,
-      art: art,
+      // Board 1 draws the boy; board 2 only the flame.
+      art: c.nightAccents ? null : AppArt.boyWriting,
       onTap: onTap,
       child: Row(
         children: [
-          Icon(AppIcons.streak, size: 40, color: c.streak),
+          const AppArtwork(AppArt.flame, height: 56, width: 48),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
@@ -147,7 +150,9 @@ class StreakCard extends StatelessWidget {
               children: [
                 Text(
                   AppLocalizations.of(context).streakDays(days),
-                  style: context.text.headlineSmall?.copyWith(color: c.streak),
+                  style: context.text.headlineSmall?.copyWith(
+                    color: c.nightAccents ? c.textPrimary : c.streak,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(message, style: context.text.bodyMedium),
@@ -167,7 +172,6 @@ class LevelCard extends StatelessWidget {
     required this.xp,
     this.title,
     this.xpGoal,
-    this.art,
     this.onTap,
     super.key,
   });
@@ -178,41 +182,45 @@ class LevelCard extends StatelessWidget {
 
   /// Null until the points for each level are decided (D-19).
   final int? xpGoal;
-  final AppArt? art;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // Large text needs the whole width.
+    final picture = MediaQuery.textScalerOf(context).scale(1) < 1.5;
     return _PictureCard(
       color: context.colors.levelSurface,
-      art: art,
+      art: null,
       onTap: onTap,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  l10n.levelNumber(level),
-                  style: context.text.titleMedium,
-                ),
-              ),
-              if (onTap != null)
-                Icon(AppIcons.forward, color: context.colors.textSecondary),
-            ],
-          ),
-          if (title != null) Text(title!, style: context.text.bodyMedium),
-          const SizedBox(height: AppSpacing.sm),
-          if (xpGoal case final goal?) ...[
-            AppProgressBar(current: xp, goal: goal),
-            const SizedBox(height: AppSpacing.sm),
+          if (picture) ...[
+            const AppArtwork(AppArt.boyPortrait, height: 80, width: 56),
+            const SizedBox(width: AppSpacing.lg),
           ],
-          Text(
-            xpGoal == null ? l10n.xpTotal(xp) : l10n.xpProgress(xp, xpGoal!),
-            style: context.text.labelMedium,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.levelNumber(level), style: context.text.titleMedium),
+                if (title != null) Text(title!, style: context.text.bodyMedium),
+                const SizedBox(height: AppSpacing.sm),
+                if (xpGoal case final goal?) ...[
+                  AppProgressBar(current: xp, goal: goal),
+                  const SizedBox(height: AppSpacing.sm),
+                ],
+                Text(
+                  xpGoal == null
+                      ? l10n.xpTotal(xp)
+                      : l10n.xpProgress(xp, xpGoal!),
+                  style: context.text.labelMedium,
+                ),
+              ],
+            ),
           ),
+          if (onTap != null)
+            Icon(AppIcons.forward, color: context.colors.textSecondary),
         ],
       ),
     );

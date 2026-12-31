@@ -78,9 +78,29 @@ Faults found and fixed: submitting with the keyboard showed no progress; failure
 
 During one run the computer ran out of memory and the database restarted by itself. The affected checks were repeated alone and passed.
 
+## Sprint 5 results
+
+Same computer, PostgreSQL 16.15.
+
+| Check | Result |
+|---|---|
+| Server: unit, API and database tests | 35, 14 and 46 passed |
+| Server: types, lint and formatting | Passed |
+| App tests, three themes, including reference images | 377 passed |
+| App analyser and formatting | Passed |
+| Real API: register, save choices, refuse wrong values, new log in keeps the choices, no access without a session | Passed |
+| Deliberate app faults | 8 of 8 caught |
+| All 18 screens beside board 2, in three themes | Compared by eye from the reference images |
+| Rebuilt web app: onboarding pressed through in Edge, no console errors | Passed. Headless Chrome did not start on this computer |
+| Sending reminders | **Not built:** Sprint 11. The page says so |
+| Android, iOS, real screen reader | **Not run** |
+| PostgreSQL 17, Docker, GitHub checks | **Not run** |
+
+Flutter's contrast check misread a few thin or one-digit texts on the sample screens. Their colours pass the exact palette test. Those texts now use a bolder style, and the chart's axis numbers are hidden from screen readers because the chart has its own description.
+
 ## Product test cases
 
-None has been run on a device yet. TC-25 has an automated widget test and still needs a phone.
+None has been run on a device yet. TC-01, TC-24 and TC-25 have automated widget tests and still need a phone.
 
 | Suite | Source | Cases | Pass | Fail | Blocked | Not run |
 |---|---|---|---|---|---|---|

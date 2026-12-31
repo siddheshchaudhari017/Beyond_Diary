@@ -11,7 +11,9 @@ Every recommendation below is a **proposal, not an approved value**.
 | Item | Status |
 |---|---|
 | OD-01, 02, 06, 07, 08 and the section 4 corrections | Recommendation accepted; see D-13, D-14a, D-29 to D-34 in the decision log |
-| OD-03 dark theme | Closed: navy on every screen (D-35) |
+| OD-03 dark theme | Closed: board 2 is the default Light theme; Dark is navy on every screen (D-35, D-43) |
+| OD-13, 18, 19, 20 | Closed: D-44 |
+| OD-17 Invite Friends, OD-28 magical shortcuts | Accepted, but hidden until a store link and the features exist (D-44) |
 | OD-04 artwork and font | **Partly open.** The owner asked for the board images to be used, so pictures are cut from them (D-42). Original files are still wanted, and the right to use the artwork must be confirmed before release. Figtree stands in for the unnamed font |
 | OD-10, 11, 12 account questions | Closed: D-38 and D-39 |
 | Database for shared testing and production (new) | Recommendation: Neon, using its direct connection address. Tests stay on the local database. Not set up yet; decided with hosting (D-12) |

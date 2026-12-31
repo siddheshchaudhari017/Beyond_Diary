@@ -9,10 +9,12 @@ class Profile {
     required this.emailVerified,
     required this.premium,
     required this.entries,
+    required this.entriesToday,
     required this.streak,
     required this.milestones,
     required this.level,
     required this.xp,
+    this.tagline,
   });
 
   factory Profile.fromJson(Map<String, dynamic> json) {
@@ -24,6 +26,8 @@ class Profile {
       emailVerified: json['emailVerified'] as bool,
       premium: json['accountType'] == 'premium',
       entries: stats['entries'] as int,
+      entriesToday: stats['entriesToday'] as int,
+      tagline: json['tagline'] as String?,
       streak: stats['streak'] as int,
       milestones: stats['milestones'] as int,
       level: progress['level'] as int,
@@ -36,6 +40,10 @@ class Profile {
   final bool emailVerified;
   final bool premium;
   final int entries;
+
+  /// By the user's own timezone.
+  final int entriesToday;
+  final String? tagline;
   final int streak;
   final int milestones;
   final int level;

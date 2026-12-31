@@ -19,7 +19,7 @@ Start here for every task. This file replaces re-reading the whole codebase and 
 
 ## Status
 
-Updated: 31 December 2026. Branch: `feature/sprint-4-accounts`. Nothing has been pushed.
+Updated: 31 December 2026. Branch: `feature/sprint-5-onboarding-home`. Nothing has been pushed.
 
 | Sprint | Done | State |
 |---|---|---|
@@ -28,10 +28,10 @@ Updated: 31 December 2026. Branch: `feature/sprint-4-accounts`. Nothing has been
 | 2 Design system | 7/8 | Waiting for artwork (S2-06) |
 | 3 Server and database | 7/7 | Completed |
 | 4 Accounts | 6/8 | Completed except real Google and Apple sign-in, kept for the end (D-41) |
-| 5 Onboarding, Home, Settings | 0/5 | **Next**, after approval. Home and Profile are partly built |
-| 6 to 16 | 0 | Pending; see `SPRINT_BACKLOG.md` |
+| 5 Onboarding, Home, Settings | 5/5 | Completed |
+| 6 to 16 | 0 | Sprint 6 is **next**, after approval. Screens 4 to 16 are already drawn as views; see the map |
 
-Last test run (Sprint 4): Flutter 190 passed, some comparing images; API 35 unit, 14 endpoint and 42 database passed (PostgreSQL 16). Never run: PostgreSQL 17, Docker, Android build, iOS, GitHub checks.
+Last test run (Sprint 5): Flutter 377 passed, some comparing images; API 35 unit, 14 endpoint and 46 database passed (PostgreSQL 16). Never run: PostgreSQL 17, Docker, Android build, iOS, GitHub checks.
 
 ## Waiting for the owner
 
@@ -63,6 +63,8 @@ Last test run (Sprint 4): Flutter 190 passed, some comparing images; API 35 unit
 | `apps/mobile/lib/core/network/`, `core/storage/` | API client with single token refresh; secure token store |
 | `apps/mobile/lib/features/auth/` | Sign up, log in, email code, password reset |
 | `apps/mobile/lib/features/home/`, `profile/` | Home and Profile, from `GET /v1/me` |
+| `apps/mobile/lib/features/onboarding/`, `settings/` | First start; preferences, pickers, reminder, privacy, help, about |
+| `apps/mobile/lib/features/{capture,journal,book,progress,insights}/*_views.dart` | Board screens 4 to 16, drawn only; data comes as parameters. Connect them in their sprint |
 | `apps/mobile/lib/features/shell/` | Bottom bar; "not built yet" page |
 | `apps/mobile/lib/features/gallery/` | Development-only gallery and sample data |
 | `apps/mobile/lib/l10n/app_en.arb` | All interface text. The Dart files beside it are generated |
@@ -95,7 +97,8 @@ Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/0
 - Codes are sent by email. Mailpit (http://localhost:8025) receives them until production SMTP exists
 - Google and Apple use mock accounts until the end of the project
 - In a wide browser the app is shown in a phone frame (`phone_frame.dart`)
-- Themes are `cartoon` and `dark`; raw colours only in `app_colors.dart`, enforced by a test
+- Board 2 is the main design. Themes are `light` (default), `dark` and `cartoon`; `NightScope` marks the parts that stay navy in Light (D-43). Raw colours only in `app_colors.dart`, enforced by a test
+- Preferences are saved on the server; a choice shows only after it is saved (D-44)
 - New screens reuse the shared components and meet the ten Playbook points (UI guide section 7)
 
 ## Commands
@@ -132,9 +135,10 @@ S:/dev/pg/Library/bin/pg_ctl -D S:/dev/pg-data -l S:/dev/pg-data/server.log star
 - The API uses ES modules: local imports end in `.js`.
 - `nest-cli.json` keeps `deleteOutDir` off, because the API and worker watch modes share `dist`.
 - In a bottom bar, `Center` and `Column` fill the screen unless given `heightFactor: 1` or `MainAxisSize.min`.
-- Flutter's contrast check can misread thin 13-point text. Use `labelMedium` for small coloured text.
+- Flutter's contrast check can misread thin small text. Use `titleSmall` or `titleMedium`; the palette test has the exact values.
 - Memory is short: never run a Flutter build and the database tests together. PostgreSQL crashed once from this.
 - The preview at `S:/dev/beyond-diary-web-preview` is a copy. After app changes, copy `lib`, `assets`, `pubspec.*` and `l10n.yaml` there and run `flutter build web --profile --no-wasm-dry-run --dart-define=API_BASE_URL=http://localhost:3000`.
 - In PowerShell 5, `Start-Process -Wait` also waits for child processes, so never use it to start a server.
 - Do not pipe the output of `dev.ps1 -Light`; the hidden servers keep the pipe open.
+- Headless Chrome may not start here; Edge does. Drive it from Node through `--remote-debugging-port`.
 - Android builds fail on this computer until the Android SDK is installed.

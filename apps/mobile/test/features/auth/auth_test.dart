@@ -35,6 +35,16 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// From Profile.
+  Future<void> logOut(WidgetTester tester) async {
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Log out'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Log out'));
+    await tester.pumpAndSettle();
+  }
+
   Future<void> openLogIn(WidgetTester tester) async {
     await pumpApp(tester, api: api, signedIn: false);
     await tap(tester, 'Log in');
@@ -275,7 +285,7 @@ void main() {
       await tester.tap(find.text('Profile').last);
       await tester.pumpAndSettle();
       expect(find.text('Asha Rao'), findsOneWidget);
-      await tap(tester, 'Log out');
+      await logOut(tester);
       expect(find.byType(LogInPage), findsOneWidget);
       expect(api.sent('auth/logout').single.token, 'access-0');
 
@@ -288,7 +298,7 @@ void main() {
       await tester.tap(find.text('Profile').last);
       await tester.pumpAndSettle();
       api.offline = true;
-      await tap(tester, 'Log out');
+      await logOut(tester);
       expect(find.byType(LogInPage), findsOneWidget);
     });
 
@@ -301,7 +311,7 @@ void main() {
       await pumpApp(tester, api: api);
       await tester.tap(find.text('Profile').last);
       await tester.pumpAndSettle();
-      await tap(tester, 'Log out');
+      await logOut(tester);
 
       api
         ..user = {
@@ -310,7 +320,12 @@ void main() {
           'email': 'ravi@example.com',
           'emailVerified': true,
           'accountType': 'premium',
-          'stats': {'entries': 0, 'streak': 0, 'milestones': 0},
+          'stats': {
+            'entries': 0,
+            'entriesToday': 0,
+            'streak': 0,
+            'milestones': 0,
+          },
           'gamification': {'level': 1, 'xp': 0},
         }
         ..on('me', (_) async {
@@ -366,6 +381,7 @@ void main() {
         tester,
       ) async {
         SharedPreferences.setMockInitialValues({'theme': theme.name});
+        api.preferences['theme'] = theme.name;
         setScreen(tester, const Size(320, 568));
         tester.platformDispatcher.textScaleFactorTestValue = 2;
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
@@ -389,6 +405,7 @@ void main() {
         await tester.pumpAndSettle();
         await check();
         await tester.ensureVisible(find.text('Confirm email'));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Confirm email'));
         await tester.pumpAndSettle();
         await check();
@@ -397,6 +414,7 @@ void main() {
 
       testWidgets('${theme.name} screens', (tester) async {
         SharedPreferences.setMockInitialValues({'theme': theme.name});
+        api.preferences['theme'] = theme.name;
         setScreen(tester, const Size(390, 844));
         Future<void> matches(String name) => expectLater(
           find.byType(BeyondDiaryApp),
@@ -413,6 +431,8 @@ void main() {
         await tester.tap(find.text('Profile').last);
         await tester.pumpAndSettle();
         await matches('profile');
+        await tester.ensureVisible(find.text('Confirm email'));
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Confirm email'));
         await tester.pumpAndSettle();
         await matches('verify_email');

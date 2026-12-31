@@ -75,11 +75,11 @@ Priority: **M** = Must, **S** = Should. "Depends" lists tasks or decisions. Modu
 
 | Done | ID | Task | Pri | Depends | Module | Acceptance criteria |
 |---|---|---|---|---|---|---|
-| [ ] | S5-01 | Onboarding, with AI processing notice | M | S2-05 | M1 | Shown on first install only (TC-01) |
-| [ ] | S5-02 | Home | M | S4-07, OD-20, OD-28 | M2 | Matches board; new user sees true zero values (TC-29). **Partly built in Sprint 4** |
-| [ ] | S5-03 | Preferences API | M | S4-07 | M2 | Values validated and saved |
-| [ ] | S5-04 | Settings and pickers | M | S5-03, OD-13, OD-19 | M2 | Every visible row works (TC-24, TC-25) |
-| [ ] | S5-05 | Profile and Edit Profile | M | S4-07, OD-17, OD-18 | M2 | Changes remain after restart. **Profile partly built in Sprint 4** |
+| [x] | S5-01 | Onboarding, with AI processing notice | M | S2-05 | M1 | Shown on first install only (TC-01) |
+| [x] | S5-02 | Home | M | S4-07, OD-20, OD-28 | M2 | Matches board; new user sees true zero values (TC-29) |
+| [x] | S5-03 | Preferences API | M | S4-07 | M2 | Values validated and saved |
+| [x] | S5-04 | Settings and pickers | M | S5-03, OD-13, OD-19 | M2 | Every visible row works (TC-24, TC-25) |
+| [x] | S5-05 | Profile and Edit Profile | M | S4-07, OD-17, OD-18 | M2 | Changes remain after restart. |
 
 ## Sprint 6: Capture
 

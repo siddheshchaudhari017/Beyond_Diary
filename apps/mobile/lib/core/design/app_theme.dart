@@ -3,8 +3,9 @@ import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum AppThemeChoice {
-  cartoon(AppColors.cartoon, Brightness.light),
-  dark(AppColors.dark, Brightness.dark);
+  light(AppColors.light, Brightness.light),
+  dark(AppColors.dark, Brightness.dark),
+  cartoon(AppColors.cartoon, Brightness.light);
 
   const AppThemeChoice(this.colors, this.brightness);
 
@@ -26,6 +27,7 @@ TextStyle _style(double size, FontWeight weight, double height, Color color) =>
 
 ThemeData _buildTheme(AppColors c, Brightness brightness) {
   final text = TextTheme(
+    headlineLarge: _style(34, FontWeight.w700, 1.25, c.textPrimary),
     headlineMedium: _style(28, FontWeight.w700, 1.2, c.textPrimary),
     headlineSmall: _style(24, FontWeight.w700, 1.25, c.textPrimary),
     titleLarge: _style(20, FontWeight.w700, 1.3, c.textPrimary),

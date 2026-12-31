@@ -31,6 +31,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.rail,
     required this.onRail,
     required this.highlight,
+    this.nightAccents = true,
   });
 
   /// Board 1: cream and purple.
@@ -59,9 +60,38 @@ class AppColors extends ThemeExtension<AppColors> {
     rail: Color(0xFF2A7D3E),
     onRail: Color(0xFFFFFFFF),
     highlight: Color(0xFFB86E00),
+    nightAccents: false,
   );
 
-  /// Board 2's navy, used for every screen.
+  /// Board 2: white and blue, with a few night-blue parts (see `NightScope`).
+  static const light = AppColors(
+    background: Color(0xFFF8F9FD),
+    surface: Color(0xFFFFFFFF),
+    surfaceMuted: Color(0xFFECEFFA),
+    textPrimary: Color(0xFF14182B),
+    textSecondary: Color(0xFF565D74),
+    border: Color(0xFFE1E6F2),
+    controlBorder: Color(0xFF8089A6),
+    brand: Color(0xFF3F55C6),
+    brandEnd: Color(0xFF2F46AE),
+    onBrand: Color(0xFFFFFFFF),
+    brandText: Color(0xFF2F46AE),
+    focus: Color(0xFF2F46AE),
+    success: Color(0xFF1B7138),
+    successSurface: Color(0xFFE9F8F0),
+    warning: Color(0xFF855600),
+    warningSurface: Color(0xFFFFF5DC),
+    error: Color(0xFFB3261E),
+    errorSurface: Color(0xFFFDEBEA),
+    streak: Color(0xFFB0301A),
+    streakSurface: Color(0xFFFFF1E3),
+    levelSurface: Color(0xFFEDF1FC),
+    rail: Color(0xFF1762B8),
+    onRail: Color(0xFFFFFFFF),
+    highlight: Color(0xFFB86E00),
+  );
+
+  /// The navy of board 2's night screens, used for every screen.
   static const dark = AppColors(
     background: Color(0xFF04162F),
     surface: Color(0xFF0B2244),
@@ -123,6 +153,21 @@ class AppColors extends ThemeExtension<AppColors> {
 
   /// Stars and rewards.
   final Color highlight;
+
+  /// Streaks, book and mentor use night blue in this theme.
+  final bool nightAccents;
+
+  /// Fixed in every theme: the "Read my book" button.
+  static const gold = Color(0xFFFBBB4F);
+  static const onGold = Color(0xFF231A05);
+
+  /// Behind onboarding. The last colour matches the edge of the picture.
+  LinearGradient get nightSky => const LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFF04122F), Color(0xFF082252), Color(0xFF04122B)],
+    stops: [0, 0.5, 0.85],
+  );
 
   LinearGradient get brandGradient => LinearGradient(
     begin: Alignment.topCenter,

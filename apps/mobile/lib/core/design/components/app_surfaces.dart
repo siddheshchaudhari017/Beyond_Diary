@@ -46,11 +46,15 @@ class AppListRow extends StatelessWidget {
     required this.onTap,
     this.icon,
     this.value,
+    this.danger = false,
     super.key,
   });
 
   final String label;
   final VoidCallback onTap;
+
+  /// Ends something, such as logging out. Opens nothing, so it has no arrow.
+  final bool danger;
   final IconData? icon;
   final String? value;
 
@@ -71,7 +75,7 @@ class AppListRow extends StatelessWidget {
                 child: Row(
                   children: [
                     if (icon != null) ...[
-                      Icon(icon, color: c.textSecondary),
+                      Icon(icon, color: danger ? c.error : c.textSecondary),
                       const SizedBox(width: AppSpacing.lg),
                     ],
                     // Wraps the value below the label when text is large.
@@ -81,7 +85,12 @@ class AppListRow extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         spacing: AppSpacing.md,
                         children: [
-                          Text(label, style: context.text.titleMedium),
+                          Text(
+                            label,
+                            style: context.text.titleMedium?.copyWith(
+                              color: danger ? c.error : null,
+                            ),
+                          ),
                           if (value != null)
                             Text(
                               value!,
@@ -92,8 +101,10 @@ class AppListRow extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Icon(AppIcons.forward, color: c.textSecondary),
+                    if (!danger) ...[
+                      const SizedBox(width: AppSpacing.sm),
+                      Icon(AppIcons.forward, color: c.textSecondary),
+                    ],
                   ],
                 ),
               ),
@@ -191,6 +202,63 @@ class AppChoiceChips<T> extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// A card led by an icon, for lists of things with a name and one detail.
+class IconCard extends StatelessWidget {
+  const IconCard({
+    required this.icon,
+    required this.title,
+    required this.body,
+    this.trailing,
+    this.onTap,
+    super.key,
+  });
+
+  final IconData icon;
+  final String title;
+  final String body;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return AppCard(
+      onTap: onTap,
+      child: Row(
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: c.levelSurface,
+              borderRadius: AppRadii.medium,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.sm),
+              child: Icon(icon, color: c.brandText),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.lg),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: context.text.titleMedium),
+                Text(
+                  body,
+                  style: context.text.bodyMedium?.copyWith(
+                    color: c.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          ?trailing,
+          if (onTap != null) Icon(AppIcons.forward, color: c.textSecondary),
+        ],
+      ),
     );
   }
 }

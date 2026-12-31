@@ -8,7 +8,14 @@ enum AppArt {
   boyThinking('boy_thinking'),
   boyWriting('boy_writing'),
   openBook('open_book'),
-  bookCover('book_cover');
+  bookCover('book_cover'),
+  bookCoverDark('book_cover_dark'),
+  campfire('campfire'),
+  flame('flame'),
+  robot('robot'),
+  boyPortrait('boy_portrait'),
+  portraitLavender('portrait_lavender'),
+  portraitPeach('portrait_peach');
 
   const AppArt(this._file);
 

@@ -1,6 +1,6 @@
 # API Documentation
 
-Updated: 31 December 2026 (Sprint 4). Health, accounts and `/me` are implemented.
+Updated: 31 December 2026 (Sprint 5). Health, accounts, `/me` and preferences are implemented.
 
 Request and response formats are defined in [08-api-documentation.md](../02-design/08-api-documentation.md), which remains the contract. This file tracks implementation status and lists corrections. The interactive reference is at `/docs`, outside production only.
 
@@ -18,7 +18,7 @@ Request and response formats are defined in [08-api-documentation.md](../02-desi
 | Health | `GET /health`, `GET /ready` | 1, 3 | Completed |
 | Auth | `POST /auth/register`, `/login`, `/google`, `/apple`, `/refresh`, `/logout`, `/verify-email`, `/verify-email/resend`, `/forgot-password`, `/reset-password` | 4 | Completed; Google and Apple with mock accounts only |
 | User | `GET`, `PATCH /me` | 4 | Completed |
-| User | `GET`, `PATCH /me/preferences` | 5 | Pending |
+| User | `GET`, `PATCH /me/preferences` | 5 | Completed |
 | Media | `POST /media/sign-upload`, `/media/confirm`; `GET /media/{id}/sign-download` | 6 | Pending |
 | Capture | `POST /entries/preview`, `POST /entries` | 6, 7 | Pending |
 | Journal | `GET /entries`, `/entries/calendar`, `/entries/{id}`; `PATCH /entries/{id}`; `GET /milestones` | 8 | Pending |

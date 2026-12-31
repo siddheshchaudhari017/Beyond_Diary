@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### Sprint 5: 31 December 2026
+
+**Added**
+- Onboarding on the first start, with the notice about AI, storage, reminders and Premium.
+- Settings: reminder, sound, language, theme, privacy, help, about and log out. Choices are saved on the server and follow the user to a new phone.
+- Edit Profile, with name and tagline. Home shows today's entries.
+- `GET` and `PATCH /v1/me/preferences`.
+- Light theme from board 2, now the default. Dark and Cartoon remain.
+- Views for the other 13 board screens, in the development gallery with sample data only.
+
+**Changed**
+- Log out and the theme moved from Profile to Settings.
+- The preferences contract has no backup switch.
+
 ### Sprint 4: 31 December 2026
 
 **Added**

@@ -322,4 +322,346 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get captureEmptyBody =>
       'Soon you can speak or type your day here. This is not built yet.';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get stateOff => 'Off';
+
+  @override
+  String get homeToday => 'Today\'s progress';
+
+  @override
+  String homeLogged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries logged',
+      one: '1 entry logged',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeNothingToday => 'Nothing written yet today';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLoadError => 'Could not load your settings';
+
+  @override
+  String get reminderTitle => 'Daily reminder';
+
+  @override
+  String get reminderDaily => 'Remind me every day';
+
+  @override
+  String get reminderTime => 'Time';
+
+  @override
+  String get reminderPush => 'Phone notification';
+
+  @override
+  String get reminderEmail => 'Email';
+
+  @override
+  String get reminderNotSentYet =>
+      'Your choices are saved now. Sending reminders is not built yet.';
+
+  @override
+  String get soundTitle => 'Reminder sound';
+
+  @override
+  String get soundChime => 'Chime';
+
+  @override
+  String get soundDefault => 'Phone default';
+
+  @override
+  String get soundSilent => 'Silent';
+
+  @override
+  String get languageTitle => 'Language';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get privacyTitle => 'Privacy & security';
+
+  @override
+  String get privacyAiTitle => 'AI processing';
+
+  @override
+  String get privacyAiBody =>
+      'What you say or type may be sent to AI providers to turn it into text, find what matters and write your book.';
+
+  @override
+  String get privacyStorageTitle => 'Private storage';
+
+  @override
+  String get privacyStorageBody =>
+      'Your entries, voice and photos are stored in the cloud. Only you can open them in the app.';
+
+  @override
+  String get privacyReviewTitle => 'You approve first';
+
+  @override
+  String get privacyReviewBody =>
+      'You see every entry before it is saved. Your original words are kept beside the polished version.';
+
+  @override
+  String get privacyRemindersTitle => 'Reminders';
+
+  @override
+  String get privacyRemindersBody =>
+      'If you turn them on, reminders can come as a notification or by email.';
+
+  @override
+  String get helpTitle => 'Help & support';
+
+  @override
+  String get helpCodeTitle => 'The email code does not arrive';
+
+  @override
+  String get helpCodeBody =>
+      'Check the spam folder and the address on Profile. You can ask for a new code after one minute. A code works for 10 minutes.';
+
+  @override
+  String get helpPasswordTitle => 'I forgot my password';
+
+  @override
+  String get helpPasswordBody =>
+      'Log out, open Log in and choose Forgot password. We send a code to your email. Saving a new password signs out all your phones.';
+
+  @override
+  String get helpThemeTitle => 'Changing the colours';
+
+  @override
+  String get helpThemeBody =>
+      'Open Settings, then Theme. Your choice follows you to a new phone.';
+
+  @override
+  String get aboutTitle => 'About us';
+
+  @override
+  String get aboutBody =>
+      'Speak or write about your day. Beyond Diary turns your days into the story of your life.';
+
+  @override
+  String get aboutLicences => 'Open source licences';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get fieldTagline => 'Tagline';
+
+  @override
+  String get taglineHint => 'A few words about you';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get onboardingTitle => 'Your life.\nYour story.\nYour legacy.';
+
+  @override
+  String get onboardingBody =>
+      'Every day you live is a chapter worth remembering.';
+
+  @override
+  String get onboardingBegin => 'Let\'s begin';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingCaptureTitle => 'Speak or type';
+
+  @override
+  String get onboardingCaptureBody =>
+      'Tell the diary about your day in your own words. A minute is enough.';
+
+  @override
+  String get onboardingBookTitle => 'Watch your book grow';
+
+  @override
+  String get onboardingBookBody =>
+      'Your days become chapters of your own biography.';
+
+  @override
+  String get onboardingPrivacyTitle => 'Private by design';
+
+  @override
+  String get onboardingPrivacyBody =>
+      'AI providers process what you say and type.\nYour diary is stored privately in the cloud.\nReminders can come as notifications or email.\nSaving your book as a file needs Premium.';
+
+  @override
+  String get onboardingCreate => 'Create account';
+
+  @override
+  String get onboardingHaveAccount => 'I already have an account';
+
+  @override
+  String onboardingProgress(int page, int total) {
+    return 'Page $page of $total';
+  }
+
+  @override
+  String get privacyPremiumTitle => 'Your book as a file';
+
+  @override
+  String get privacyPremiumBody =>
+      'Reading your book in the app is free. Saving or printing it as a file needs Premium.';
+
+  @override
+  String get moodGreat => 'Great';
+
+  @override
+  String get moodGood => 'Good';
+
+  @override
+  String get moodOkay => 'Okay';
+
+  @override
+  String get moodNotGood => 'Not good';
+
+  @override
+  String get moodTitle => 'Mood tracker';
+
+  @override
+  String get moodSummary => 'Mood summary';
+
+  @override
+  String get moodTouch => 'Touch a day to see its mood';
+
+  @override
+  String moodChart(int count) {
+    return 'Mood chart with $count days recorded';
+  }
+
+  @override
+  String get promptTitle => 'How was your day?';
+
+  @override
+  String get promptBody => 'Share the highlights of your day.';
+
+  @override
+  String get promptStart => 'Speak or type';
+
+  @override
+  String get recordingTitle => 'I\'m listening...';
+
+  @override
+  String get recordingBody => 'Speak about your day';
+
+  @override
+  String get recordingStopHint => 'Tap the button to stop';
+
+  @override
+  String get recordingStop => 'Stop recording';
+
+  @override
+  String get previewTitle => 'Preview your entry';
+
+  @override
+  String get previewBody => 'Here\'s what we captured';
+
+  @override
+  String get previewMood => 'Mood';
+
+  @override
+  String get previewCategory => 'Category';
+
+  @override
+  String get previewBookmark => 'Add a bookmark?';
+
+  @override
+  String get previewSave => 'Save entry';
+
+  @override
+  String get timelineTitle => 'Your journey';
+
+  @override
+  String get calendarTitle => 'Calendar';
+
+  @override
+  String get calendarPrevious => 'Previous month';
+
+  @override
+  String get calendarNext => 'Next month';
+
+  @override
+  String get milestonesTitle => 'Your milestones';
+
+  @override
+  String get milestoneUpcoming => 'Upcoming';
+
+  @override
+  String get actionSearch => 'Search';
+
+  @override
+  String get actionShare => 'Share';
+
+  @override
+  String get actionBookmark => 'Bookmark';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get periodLabel => 'Period';
+
+  @override
+  String get bookChapters => 'Chapters';
+
+  @override
+  String get bookPages => 'Pages';
+
+  @override
+  String bookCompletion(int percent) {
+    return '$percent% complete';
+  }
+
+  @override
+  String get bookRead => 'Read my book';
+
+  @override
+  String chapterNumber(int number) {
+    return 'Chapter $number';
+  }
+
+  @override
+  String get streakTitle => 'Keep the streak!';
+
+  @override
+  String get streakPraise => 'You are amazing!';
+
+  @override
+  String get streakRewards => 'Rewards';
+
+  @override
+  String get stateNotDone => 'Not done';
+
+  @override
+  String get achievementsTitle => 'Achievements';
+
+  @override
+  String get insightsTitle => 'Insights';
+
+  @override
+  String get insightsAi => 'AI insight';
+
+  @override
+  String get mentorTitle => 'AI mentor';
+
+  @override
+  String get mentorImprove => 'Let\'s improve together';
 }

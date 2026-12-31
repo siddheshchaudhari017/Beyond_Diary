@@ -3,7 +3,7 @@ import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:material_ui/material_ui.dart';
 
-enum AppButtonStyle { primary, secondary, text }
+enum AppButtonStyle { primary, secondary, tonal, gold, text }
 
 /// The app's button.
 ///
@@ -60,6 +60,8 @@ class _AppButtonState extends State<AppButton> {
         ? c.textSecondary
         : primary
         ? c.onBrand
+        : widget.style == AppButtonStyle.gold
+        ? AppColors.onGold
         : c.brandText;
 
     return Semantics(
@@ -84,6 +86,9 @@ class _AppButtonState extends State<AppButton> {
               color: switch (widget.style) {
                 AppButtonStyle.primary => enabled ? null : c.surfaceMuted,
                 AppButtonStyle.secondary => c.surface,
+                AppButtonStyle.tonal => c.surfaceMuted,
+                AppButtonStyle.gold =>
+                  enabled ? AppColors.gold : c.surfaceMuted,
                 AppButtonStyle.text => null,
               },
               border: widget.style == AppButtonStyle.secondary

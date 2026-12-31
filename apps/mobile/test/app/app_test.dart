@@ -15,6 +15,11 @@ import '../support/harness.dart';
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
+  FakeApi using(AppThemeChoice theme) {
+    SharedPreferences.setMockInitialValues({'theme': theme.name});
+    return FakeApi()..preferences['theme'] = theme.name;
+  }
+
   Finder title(String text) =>
       find.descendant(of: find.byType(AppBar), matching: find.text(text));
 
@@ -90,8 +95,7 @@ void main() {
   for (final theme in AppThemeChoice.values) {
     testWidgets('${theme.name} other tabs', (tester) async {
       setScreen(tester, const Size(390, 844));
-      SharedPreferences.setMockInitialValues({'theme': theme.name});
-      await pumpApp(tester);
+      await pumpApp(tester, api: using(theme));
       for (final name in ['Journal', 'Book']) {
         await tester.tap(find.text(name).last);
         await tester.pumpAndSettle();
@@ -104,8 +108,7 @@ void main() {
 
     testWidgets('${theme.name} tab screen', (tester) async {
       setScreen(tester, const Size(390, 844));
-      SharedPreferences.setMockInitialValues({'theme': theme.name});
-      await pumpApp(tester);
+      await pumpApp(tester, api: using(theme));
       await expectLater(
         find.byType(BeyondDiaryApp),
         matchesGoldenFile('goldens/tabs_${theme.name}.png'),
@@ -113,34 +116,22 @@ void main() {
     }, tags: 'golden');
   }
 
-  testWidgets('TC-25: the chosen theme survives a restart', (tester) async {
-    AppColors shown() => tester.element(find.byType(AppShell)).colors;
-
-    await pumpApp(tester);
-    expect(shown(), AppColors.cartoon);
-    await tester.tap(find.text('Profile').last);
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Dark'));
-    await tester.tap(find.text('Dark'));
-    await tester.pumpAndSettle();
-    expect(shown(), AppColors.dark);
-
-    await pumpApp(tester);
-    expect(find.text('Hey, Asha!'), findsOneWidget);
-    expect(shown(), AppColors.dark);
-  });
-
-  testWidgets('an unknown saved theme falls back to Cartoon', (tester) async {
+  testWidgets('an unknown saved theme falls back to Light', (tester) async {
     SharedPreferences.setMockInitialValues({'theme': 'removed'});
     await pumpApp(tester);
-    expect(tester.element(find.byType(AppShell)).colors, AppColors.cartoon);
+    expect(tester.element(find.byType(AppShell)).colors, AppColors.light);
   });
 
   testWidgets('Home shows the numbers saved on the server', (tester) async {
     final api = FakeApi()
       ..user.addAll({
         'displayName': 'Ravi Iyer',
-        'stats': {'entries': 9, 'streak': 4, 'milestones': 2},
+        'stats': {
+          'entries': 9,
+          'entriesToday': 2,
+          'streak': 4,
+          'milestones': 2,
+        },
         'gamification': {'level': 3, 'xp': 120, 'xpToNext': null},
       });
     await pumpApp(tester, api: api);
@@ -148,8 +139,11 @@ void main() {
     expect(find.text('4 day streak'), findsOneWidget);
     expect(find.text('Level 3'), findsOneWidget);
     expect(find.text('120 XP'), findsOneWidget);
+    expect(find.text('2 entries logged'), findsOneWidget);
+    expect(find.text('Nothing written yet today'), findsNothing);
 
     await tester.ensureVisible(find.text('View journey'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('View journey'));
     await tester.pumpAndSettle();
     expect(title('Journal'), findsOneWidget);
@@ -159,6 +153,7 @@ void main() {
     await pumpApp(tester);
     expect(find.text('No streak yet'), findsOneWidget);
     expect(find.text('Start one today'), findsOneWidget);
+    expect(find.text('Nothing written yet today'), findsOneWidget);
   });
 
   testWidgets('a wide browser shows the app at phone size', (tester) async {

@@ -2,7 +2,7 @@
 
 Updated: 31 December 2026
 
-**Current stage:** Sprint 4 completed, except real Google and Apple sign-in. Sprint 5 waits for approval
+**Current stage:** Sprint 5 completed. Sprint 6 waits for approval
 
 Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.md). Update both files together.
 
@@ -15,7 +15,7 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 | 2 Design system | 7 | 8 | Artwork missing |
 | 3 Server and database | 7 | 7 | Completed |
 | 4 Accounts | 6 | 8 | Real Google and Apple sign-in left for the end |
-| 5 Onboarding, Home, Settings | 0 | 5 | Home and Profile partly built |
+| 5 Onboarding, Home, Settings | 5 | 5 | Completed |
 | 6 Capture | 0 | 7 | Pending |
 | 7 AI preview and save | 0 | 8 | Pending |
 | 8 Journal and progress | 0 | 6 | Pending |
@@ -27,7 +27,7 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 | 14 Magical features | 0 | 5 | Pending |
 | 15 Quality | 0 | 5 | Pending |
 | 16 Deployment | 0 | 5 | Pending |
-| **Total** | **31** | **105** | |
+| **Total** | **36** | **105** | |
 
 ## Sprint 1
 
@@ -72,6 +72,16 @@ Task details and acceptance criteria are in [SPRINT_BACKLOG.md](SPRINT_BACKLOG.m
 - [x] S4-06 Secure token storage and route guards
 - [x] S4-07 `GET` and `PATCH /me`
 - [x] S4-08 Password reset and email verification
+
+## Sprint 5
+
+- [x] S5-01 Onboarding, with the AI and privacy notice
+- [x] S5-02 Home, using board 2's design
+- [x] S5-03 Preferences API
+- [x] S5-04 Settings and pickers
+- [x] S5-05 Profile and Edit Profile
+
+The other 13 board screens are drawn as reusable views with sample data. They are visible only in the development gallery. Their tasks in Sprints 6 to 12 stay open until the features work.
 
 ## Blocked in later sprints
 
