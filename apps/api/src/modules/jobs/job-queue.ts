@@ -122,6 +122,8 @@ export class JobQueue implements BeforeApplicationShutdown {
       connectionTimeoutMillis: 3000,
       supervise: this.settings.supervise,
       schedule: this.settings.supervise,
+      // Workers wake as soon as a job is added, instead of at the next check.
+      useListenNotify: this.settings.supervise,
     });
     boss.on('error', (error) => this.logger.error(describeError(error)));
     return boss.start();
@@ -136,6 +138,7 @@ export class JobQueue implements BeforeApplicationShutdown {
       retryLimit: this.env.JOB_MAX_ATTEMPTS - 1,
       retryDelay: this.settings.retryDelaySeconds,
       retryBackoff: true,
+      notify: true,
       heartbeatSeconds: this.settings.heartbeatSeconds,
       deadLetter: FAILED_QUEUE,
     };

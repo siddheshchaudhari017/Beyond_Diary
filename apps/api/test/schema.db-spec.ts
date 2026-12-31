@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { cp, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { sql } from 'kysely';
@@ -30,11 +30,14 @@ describe('migrations', () => {
   });
 
   it('build an empty database once, even when started twice together', async () => {
+    const all = await readdir(directory);
     const runs = await Promise.all([
       migrate(database.url, directory),
       migrate(database.url, directory),
     ]);
-    expect(new Set(runs.map((names) => names.length))).toEqual(new Set([0, 2]));
+    expect(new Set(runs.map((names) => names.length))).toEqual(
+      new Set([0, all.length]),
+    );
   });
 
   it('refuse an edited file', async () => {
@@ -46,9 +49,9 @@ describe('migrations', () => {
   });
 
   it('leave nothing behind when a file fails', async () => {
-    const bad = join(directory, '0003_bad.sql');
+    const bad = join(directory, '9999_bad.sql');
     await writeFile(bad, 'CREATE TABLE half (id int); SELECT no_such_thing;');
-    await expect(migrate(database.url, directory)).rejects.toThrow(/0003_bad/);
+    await expect(migrate(database.url, directory)).rejects.toThrow(/9999_bad/);
     const { rows } = await sql<{ found: string | null }>`
       SELECT to_regclass('half')::text AS found
     `.execute(database.db);
@@ -56,7 +59,7 @@ describe('migrations', () => {
 
     await writeFile(bad, 'CREATE TABLE whole (id int);');
     await expect(migrate(database.url, directory)).resolves.toEqual([
-      '0003_bad.sql',
+      '9999_bad.sql',
     ]);
   });
 });

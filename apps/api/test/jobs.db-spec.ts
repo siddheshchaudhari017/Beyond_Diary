@@ -1,5 +1,5 @@
 import { Logger } from '@nestjs/common';
-import type { INestApplicationContext } from '@nestjs/common';
+import type { INestApplicationContext, Type } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { sql } from 'kysely';
 import { ConfigModule } from '../src/config/config.module.js';
@@ -57,7 +57,18 @@ describe('jobs', () => {
         imports: [
           ConfigModule.forRoot(env),
           DatabaseModule,
-          JobsModule.forWorker(handlers, { retryDelaySeconds: 0 }),
+          JobsModule.forWorker(
+            handlers.map(
+              (instance) =>
+                class {
+                  constructor() {
+                    return instance;
+                  }
+                } as Type<JobHandler>,
+            ),
+            [],
+            { retryDelaySeconds: 0 },
+          ),
         ],
       },
       { logger: false, abortOnError: false },
@@ -130,6 +141,16 @@ describe('jobs', () => {
     expect(JSON.stringify(stored)).not.toContain(SECRET);
     expect(logs.join('\n')).toContain(`broken ${fails} attempt 1 failed`);
     expect(logs.join('\n')).not.toContain(SECRET);
+  });
+
+  it('starts quickly and works through a backlog without pauses', async () => {
+    const worker = await startWorker(handler('many'));
+    const started = performance.now();
+    const ids = await Promise.all(
+      Array.from({ length: 25 }, () => enqueue(worker, { type: 'many' })),
+    );
+    await Promise.all(ids.map((id) => expectRow(id, { status: 'succeeded' })));
+    expect(performance.now() - started).toBeLessThan(10_000);
   });
 
   it('creates one job for one key, even when requested together', async () => {

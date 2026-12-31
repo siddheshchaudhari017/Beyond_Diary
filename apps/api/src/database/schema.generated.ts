@@ -82,6 +82,17 @@ export interface DeviceTokens {
   user_id: string;
 }
 
+export interface EmailCodes {
+  attempts: Generated<number>;
+  code_hash: string | null;
+  expires_at: Timestamp | null;
+  hour_started_at: Generated<Timestamp>;
+  purpose: string;
+  requested_at: Generated<Timestamp>;
+  requests_this_hour: Generated<number>;
+  user_id: string;
+}
+
 export interface Entries {
   audio_object_key: string | null;
   category: string | null;
@@ -272,6 +283,7 @@ export interface Users {
   deleted_at: Timestamp | null;
   display_name: string;
   email: string;
+  email_verified_at: Timestamp | null;
   id: Generated<string>;
   password_hash: string | null;
   photo_object_key: string | null;
@@ -287,6 +299,7 @@ export interface DB {
   chapters: Chapters;
   data_export_requests: DataExportRequests;
   device_tokens: DeviceTokens;
+  email_codes: EmailCodes;
   entries: Entries;
   future_letters: FutureLetters;
   gamification: Gamification;

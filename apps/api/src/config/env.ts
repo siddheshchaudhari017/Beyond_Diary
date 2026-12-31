@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 
+const DEVELOPMENT_SECRET = 'development-only-secret-not-for-deployment';
 const PLACEHOLDERS = new Set(['tbd', 'change-me', 'changeme']);
 
 const blankToUndefined = (value: unknown): unknown =>
@@ -35,7 +36,16 @@ const schema = z
     R2_ACCESS_KEY_ID: optional(text),
     R2_SECRET_ACCESS_KEY: optional(text),
     R2_BUCKET: optional(text),
+    JWT_ACCESS_TTL: optional(count),
+    JWT_REFRESH_TTL: optional(count),
+    EMAIL_CODE_TTL: optional(count),
     SMTP_HOST: optional(text),
+    SMTP_PORT: optional(count.max(65535)),
+    SMTP_USER: optional(text),
+    SMTP_PASS: optional(text),
+    SMTP_FROM: optional(text),
+    SOCIAL_LOGIN: optional(z.enum(['off', 'mock'])),
+    AUTH_RATE_LIMIT_PER_MINUTE: optional(count),
     RATE_LIMIT_PER_MINUTE: optional(count),
     JOB_MAX_ATTEMPTS: optional(count),
   })
@@ -51,6 +61,20 @@ const schema = z
         });
       }
     }
+    if (env.JWT_ACCESS_SECRET === DEVELOPMENT_SECRET) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['JWT_ACCESS_SECRET'],
+        message: 'is the public development value',
+      });
+    }
+    if (env.SOCIAL_LOGIN === 'mock') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['SOCIAL_LOGIN'],
+        message: `mock would let anyone sign in, so it is refused in ${env.NODE_ENV}`,
+      });
+    }
     const url = new URL(env.PUBLIC_API_BASE_URL);
     if (url.protocol !== 'https:' || url.hostname === 'localhost') {
       ctx.addIssue({
@@ -64,6 +88,16 @@ const schema = z
   // staging and production must set them.
   .transform((env) => ({
     ...env,
+    JWT_ACCESS_SECRET: env.JWT_ACCESS_SECRET ?? DEVELOPMENT_SECRET,
+    JWT_ACCESS_TTL: env.JWT_ACCESS_TTL ?? 15 * 60,
+    JWT_REFRESH_TTL: env.JWT_REFRESH_TTL ?? 30 * 24 * 60 * 60,
+    EMAIL_CODE_TTL: env.EMAIL_CODE_TTL ?? 10 * 60,
+    SMTP_HOST: env.SMTP_HOST ?? '127.0.0.1',
+    SMTP_PORT: env.SMTP_PORT ?? 1025,
+    SMTP_FROM: env.SMTP_FROM ?? 'Beyond Diary <no-reply@example.com>',
+    SOCIAL_LOGIN:
+      env.SOCIAL_LOGIN ?? (env.NODE_ENV === 'development' ? 'mock' : 'off'),
+    AUTH_RATE_LIMIT_PER_MINUTE: env.AUTH_RATE_LIMIT_PER_MINUTE ?? 10,
     RATE_LIMIT_PER_MINUTE: env.RATE_LIMIT_PER_MINUTE ?? 300,
     JOB_MAX_ATTEMPTS: env.JOB_MAX_ATTEMPTS ?? 3,
   }));
@@ -76,7 +110,15 @@ const REQUIRED_WHEN_DEPLOYED = [
   'R2_ACCESS_KEY_ID',
   'R2_SECRET_ACCESS_KEY',
   'R2_BUCKET',
+  'JWT_ACCESS_TTL',
+  'JWT_REFRESH_TTL',
+  'EMAIL_CODE_TTL',
   'SMTP_HOST',
+  'SMTP_PORT',
+  'SMTP_USER',
+  'SMTP_PASS',
+  'SMTP_FROM',
+  'AUTH_RATE_LIMIT_PER_MINUTE',
   'RATE_LIMIT_PER_MINUTE',
   'JOB_MAX_ATTEMPTS',
 ] as const;

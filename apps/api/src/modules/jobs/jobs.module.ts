@@ -1,4 +1,4 @@
-import { DynamicModule, Module } from '@nestjs/common';
+import { DynamicModule, Module, Provider, Type } from '@nestjs/common';
 import { JOB_HANDLERS } from './job-handler.js';
 import type { JobHandler } from './job-handler.js';
 import {
@@ -10,23 +10,40 @@ import type { QueueSettings } from './job-queue.js';
 import { JobRunner } from './job-runner.js';
 import { JobsRepository } from './jobs.repository.js';
 
+const shared = (settings: QueueSettings): Provider[] => [
+  JobQueue,
+  JobsRepository,
+  { provide: QUEUE_OPTIONS, useValue: settings },
+];
+
 @Module({})
 export class JobsModule {
-  /** Runs jobs. Later sprints add their handlers in the worker module. */
+  /** Adds jobs, but does not run them. */
+  static forApi(): DynamicModule {
+    return {
+      module: JobsModule,
+      providers: shared(DEFAULT_QUEUE_SETTINGS),
+      exports: [JobQueue, JobsRepository],
+    };
+  }
+
+  /** Runs jobs. `providers` holds what the handlers depend on. */
   static forWorker(
-    handlers: JobHandler[],
+    handlers: Type<JobHandler>[],
+    providers: Provider[] = [],
     settings: Partial<QueueSettings> = {},
   ): DynamicModule {
     return {
       module: JobsModule,
       providers: [
-        JobQueue,
+        ...shared({ ...DEFAULT_QUEUE_SETTINGS, supervise: true, ...settings }),
         JobRunner,
-        JobsRepository,
-        { provide: JOB_HANDLERS, useValue: handlers },
+        ...handlers,
+        ...providers,
         {
-          provide: QUEUE_OPTIONS,
-          useValue: { ...DEFAULT_QUEUE_SETTINGS, supervise: true, ...settings },
+          provide: JOB_HANDLERS,
+          useFactory: (...instances: JobHandler[]) => instances,
+          inject: handlers,
         },
       ],
       exports: [JobQueue, JobsRepository],

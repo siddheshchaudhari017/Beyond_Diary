@@ -74,3 +74,20 @@ export interface BillingPort {
     expiresAt: Date | null;
   } | null>;
 }
+
+export type SocialProvider = 'google' | 'apple';
+
+export const IDENTITY = Symbol('IDENTITY');
+export interface IdentityPort {
+  /** Null when the token is not genuine, is expired or is for another app. */
+  verify(
+    provider: SocialProvider,
+    idToken: string,
+    nonce?: string,
+  ): Promise<{
+    subject: string;
+    email: string;
+    emailVerified: boolean;
+    displayName?: string;
+  } | null>;
+}

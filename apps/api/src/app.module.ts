@@ -1,10 +1,14 @@
 import { DynamicModule, Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { AdaptersModule } from './adapters/adapters.module.js';
+import { limits } from './common/limits.js';
 import { ConfigModule } from './config/config.module.js';
 import type { Env } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
 import { HealthModule } from './modules/health/health.module.js';
+import { UsersModule } from './modules/users/users.module.js';
 
 @Module({})
 export class AppModule {
@@ -14,11 +18,11 @@ export class AppModule {
       imports: [
         ConfigModule.forRoot(env),
         DatabaseModule,
-        // Counted per address, in the memory of each server.
-        ThrottlerModule.forRoot([
-          { ttl: 60_000, limit: env.RATE_LIMIT_PER_MINUTE },
-        ]),
+        AdaptersModule,
+        ThrottlerModule.forRoot(limits(env)),
         HealthModule,
+        AuthModule,
+        UsersModule,
       ],
       providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
     };

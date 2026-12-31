@@ -5,10 +5,12 @@ import { sql } from 'kysely';
 import { AppError } from '../../common/app-error.js';
 import { describeError } from '../../common/describe-error.js';
 import { DATABASE } from '../../database/database.module.js';
+import { Public } from '../auth/auth.guard.js';
 import type { Database } from '../../database/database.module.js';
 
 @ApiTags('Health')
-@SkipThrottle()
+@Public()
+@SkipThrottle({ default: true })
 @Controller()
 export class HealthController {
   private readonly logger = new Logger('Health');

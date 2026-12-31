@@ -17,6 +17,9 @@ import { FAILED_QUEUE, JobQueue } from './job-queue.js';
 
 type Message = { jobId: string };
 
+/** Takes the next job at once while more are waiting. */
+const WORK = { burstWhenBatchFull: true };
+
 /** Runs jobs in the worker and keeps the user-visible `jobs` row up to date. */
 @Injectable()
 export class JobRunner implements OnApplicationBootstrap {
@@ -36,7 +39,7 @@ export class JobRunner implements OnApplicationBootstrap {
     });
     for (const handler of this.handlers) {
       await this.queue.ensureQueue(handler.type);
-      await boss.work<Message>(handler.type, async ([message]) => {
+      await boss.work<Message>(handler.type, WORK, async ([message]) => {
         if (message) await this.run(handler, message.data.jobId);
       });
     }

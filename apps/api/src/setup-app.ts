@@ -17,6 +17,11 @@ export function setupApp(app: INestApplication): void {
   app.setGlobalPrefix('v1', { exclude: ['health', 'ready'] });
   app.enableShutdownHooks();
 
+  // Lets the app run in a browser during development. Phones do not need it.
+  if (env.NODE_ENV === 'development') {
+    app.enableCors({ origin: /^http:\/\/localhost:\d+$/ });
+  }
+
   // Not published in production, where it would only help an attacker.
   if (env.NODE_ENV !== 'production') {
     const config = new DocumentBuilder()

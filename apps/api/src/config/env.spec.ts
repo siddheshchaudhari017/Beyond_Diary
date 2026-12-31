@@ -17,7 +17,15 @@ const production = {
   R2_ACCESS_KEY_ID: 'id',
   R2_SECRET_ACCESS_KEY: 'secret',
   R2_BUCKET: 'bucket',
+  JWT_ACCESS_TTL: '900',
+  JWT_REFRESH_TTL: '86400',
+  EMAIL_CODE_TTL: '600',
   SMTP_HOST: 'smtp.example.com',
+  SMTP_PORT: '587',
+  SMTP_USER: 'user',
+  SMTP_PASS: 'pass',
+  SMTP_FROM: 'diary@example.com',
+  AUTH_RATE_LIMIT_PER_MINUTE: '10',
   RATE_LIMIT_PER_MINUTE: '60',
   JOB_MAX_ATTEMPTS: '5',
 };
@@ -47,6 +55,19 @@ describe('parseEnv', () => {
     expect(() =>
       parseEnv({ ...development, DATABASE_URL: 'mysql://localhost/db' }),
     ).toThrow(/DATABASE_URL/);
+  });
+
+  it('refuses mock sign-in and the development secret when deployed', () => {
+    expect(() => parseEnv({ ...production, SOCIAL_LOGIN: 'mock' })).toThrow(
+      /SOCIAL_LOGIN/,
+    );
+    expect(parseEnv(production).SOCIAL_LOGIN).toBe('off');
+    expect(() =>
+      parseEnv({
+        ...production,
+        JWT_ACCESS_SECRET: parseEnv(development).JWT_ACCESS_SECRET,
+      }),
+    ).toThrow(/JWT_ACCESS_SECRET/);
   });
 
   it('accepts complete production settings', () => {

@@ -4,6 +4,7 @@ import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { z } from 'zod';
 import { AppError } from '../src/common/app-error.js';
+import { Public } from '../src/modules/auth/auth.guard.js';
 import { createTestApp } from './support/test-app.js';
 
 const SECRET = 'SECRET-diary-text';
@@ -12,6 +13,7 @@ const schema = z.strictObject({
   tags: z.array(z.string().max(3)),
 });
 
+@Public()
 @Controller('sample')
 class SampleController {
   @Post()
@@ -158,7 +160,15 @@ describe('API reference', () => {
       R2_ACCESS_KEY_ID: 'x',
       R2_SECRET_ACCESS_KEY: 'x',
       R2_BUCKET: 'x',
+      JWT_ACCESS_TTL: '900',
+      JWT_REFRESH_TTL: '86400',
+      EMAIL_CODE_TTL: '600',
       SMTP_HOST: 'x',
+      SMTP_PORT: '587',
+      SMTP_USER: 'x',
+      SMTP_PASS: 'x',
+      SMTP_FROM: 'x@example.com',
+      AUTH_RATE_LIMIT_PER_MINUTE: '10',
       RATE_LIMIT_PER_MINUTE: '60',
       JOB_MAX_ATTEMPTS: '3',
     });
