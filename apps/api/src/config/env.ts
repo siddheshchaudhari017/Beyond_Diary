@@ -45,6 +45,9 @@ const schema = z
     AUDIO_MAX_BYTES: optional(count),
     PHOTO_MAX_BYTES: optional(count),
     PHOTOS_PER_ENTRY: optional(count),
+    SEARCH_MIN_SCORE: optional(z.coerce.number().min(0).max(1)),
+    BOOK_WORDS_PER_PAGE: optional(count),
+    BIOGRAPHY_COMPLETE_DAYS: optional(count),
     XP_PER_ENTRY: optional(count),
     XP_PER_LEVEL: optional(count),
     JWT_ACCESS_TTL: optional(count),
@@ -122,6 +125,11 @@ const schema = z
     AUDIO_MAX_BYTES: env.AUDIO_MAX_BYTES ?? 25 * 1024 * 1024,
     PHOTO_MAX_BYTES: env.PHOTO_MAX_BYTES ?? 10 * 1024 * 1024,
     PHOTOS_PER_ENTRY: env.PHOTOS_PER_ENTRY ?? 5,
+    // Provisional until search quality is measured on real samples.
+    SEARCH_MIN_SCORE: env.SEARCH_MIN_SCORE ?? 0.15,
+    // D-48: a full year of recorded days makes a complete book.
+    BOOK_WORDS_PER_PAGE: env.BOOK_WORDS_PER_PAGE ?? 250,
+    BIOGRAPHY_COMPLETE_DAYS: env.BIOGRAPHY_COMPLETE_DAYS ?? 365,
     XP_PER_ENTRY: env.XP_PER_ENTRY ?? 20,
     XP_PER_LEVEL: env.XP_PER_LEVEL ?? 100,
   }));

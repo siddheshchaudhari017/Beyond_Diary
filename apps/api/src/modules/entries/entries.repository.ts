@@ -9,6 +9,7 @@ import type { Env } from '../../config/env.js';
 import { DATABASE } from '../../database/database.module.js';
 import type { Database } from '../../database/database.module.js';
 import { isNamed, isSupported } from '../capture/faithfulness.js';
+import { MemoryJobs } from '../memories/memory-jobs.js';
 import type { EditEntry, ListEntries } from './entries.schemas.js';
 import { headline } from './headline.js';
 
@@ -20,6 +21,7 @@ export class EntriesRepository {
     @Inject(DATABASE) private readonly db: Database,
     @Inject(OBJECT_STORAGE) private readonly storage: ObjectStoragePort,
     @Inject(ENV) private readonly env: Env,
+    private readonly jobs: MemoryJobs,
   ) {}
 
   /** Newest first. The cursor marks the last entry already shown. */
@@ -152,16 +154,11 @@ export class EntriesRepository {
     };
   }
 
-  /** Returns the memory whose text changed, or null. */
-  edit(
-    userId: string,
-    entryId: string,
-    changes: EditEntry,
-  ): Promise<string | null> {
+  edit(userId: string, entryId: string, changes: EditEntry): Promise<void> {
     return this.db.transaction().execute(async (trx) => {
       const before = await trx
         .selectFrom('entries')
-        .select('refined_text')
+        .select(['refined_text', 'entry_date'])
         .where('id', '=', entryId)
         .where('user_id', '=', userId)
         .forUpdate()
@@ -181,14 +178,14 @@ export class EntriesRepository {
         .execute();
 
       const text = changes.refinedText;
-      if (text === undefined || text === before.refined_text) return null;
+      if (text === undefined || text === before.refined_text) return;
       const memory = await trx
         .selectFrom('memories')
         .select(['id', 'events', 'people'])
         .where('entry_id', '=', entryId)
         .where('user_id', '=', userId)
         .executeTakeFirst();
-      if (!memory) return null;
+      if (!memory) return;
       const events = (memory.events as string[]).filter((event) =>
         isSupported(event, text),
       );
@@ -206,7 +203,10 @@ export class EntriesRepository {
         .where('id', '=', memory.id)
         .where('user_id', '=', userId)
         .execute();
-      return memory.id;
+      await this.jobs.changed(trx, userId, {
+        entryDate: before.entry_date,
+        memoryId: memory.id,
+      });
     });
   }
 
@@ -235,12 +235,15 @@ export class EntriesRepository {
             .where('entries.user_id', '=', userId),
         )
         .execute();
-      const { numDeletedRows } = await trx
+      const removed = await trx
         .deleteFrom('entries')
         .where('id', '=', entryId)
         .where('user_id', '=', userId)
-        .executeTakeFirstOrThrow();
-      if (numDeletedRows === 0n) throw new AppError('NOT_FOUND', 'Not found');
+        .returning('entry_date')
+        .executeTakeFirst();
+      if (!removed) throw new AppError('NOT_FOUND', 'Not found');
+      // The book must not keep telling what the user removed.
+      await this.jobs.changed(trx, userId, { entryDate: removed.entry_date });
       return media.map((item) => item.object_key);
     });
     // If this fails, the rows remain and the cleanup job tries again.

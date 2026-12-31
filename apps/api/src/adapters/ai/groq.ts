@@ -1,11 +1,8 @@
-import { Logger } from '@nestjs/common';
 import { z } from 'zod';
 import { AppError } from '../../common/app-error.js';
 import type { Env } from '../../config/env.js';
 import type { LlmPort, SpeechToTextPort } from '../ports.js';
-
-const BASE = 'https://api.groq.com/openai/v1';
-const ATTEMPTS = 2;
+import { AiClient } from './ai-client.js';
 
 const chatReply = z.object({
   choices: z.array(z.object({ message: z.object({ content: z.string() }) })),
@@ -23,55 +20,18 @@ const EXTENSIONS: Record<string, string> = {
   'audio/ogg': 'ogg',
 };
 
-/** Logs duration and status only. Diary text never reaches the logs. */
-class GroqClient {
-  private readonly logger = new Logger('Groq');
-
-  constructor(private readonly env: Env) {}
-
-  async post(
-    path: string,
-    body: () => BodyInit,
-    headers: Record<string, string> = {},
-  ): Promise<unknown> {
-    for (let attempt = 1; ; attempt++) {
-      const started = Date.now();
-      let status = 0;
-      try {
-        const response = await fetch(BASE + path, {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${this.env.GROQ_API_KEY}`,
-            ...headers,
-          },
-          body: body(),
-          signal: AbortSignal.timeout(this.env.AI_TIMEOUT_MS),
-        });
-        status = response.status;
-        if (response.ok) {
-          const reply: unknown = await response.json();
-          this.logger.log(`${path} ok in ${Date.now() - started} ms`);
-          return reply;
-        }
-        await response.body?.cancel();
-      } catch {
-        // Handled below: no connection, a timeout or a broken reply.
-      }
-      this.logger.warn(`${path} failed with ${status || 'no reply'}`);
-      const worthRepeating = status === 0 || status === 429 || status >= 500;
-      if (!worthRepeating || attempt === ATTEMPTS) {
-        throw new AppError('AI_UNAVAILABLE', 'The AI service is not available');
-      }
-      await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
-    }
-  }
-}
+const client = (env: Env) =>
+  new AiClient('Groq', {
+    base: 'https://api.groq.com/openai/v1',
+    key: env.GROQ_API_KEY,
+    timeoutMs: env.AI_TIMEOUT_MS,
+  });
 
 export class GroqLlm implements LlmPort {
-  private readonly client: GroqClient;
+  private readonly client: AiClient;
 
   constructor(private readonly env: Env) {
-    this.client = new GroqClient(env);
+    this.client = client(env);
   }
 
   async completeJson(
@@ -80,7 +40,7 @@ export class GroqLlm implements LlmPort {
     userPayload: string,
     schema?: object,
   ): Promise<unknown> {
-    const body = JSON.stringify({
+    const request = {
       model: this.env.GROQ_LLM_MODEL,
       temperature: 0.2,
       messages: [
@@ -93,11 +53,9 @@ export class GroqLlm implements LlmPort {
             json_schema: { name: promptVersion, strict: true, schema },
           }
         : { type: 'json_object' },
-    });
+    };
     const reply = chatReply.safeParse(
-      await this.client.post('/chat/completions', () => body, {
-        'Content-Type': 'application/json',
-      }),
+      await this.client.postJson('/chat/completions', request),
     );
     // Undefined fails the caller's own check, which then asks for a repair.
     const content = reply.data?.choices[0]?.message.content;
@@ -110,10 +68,10 @@ export class GroqLlm implements LlmPort {
 }
 
 export class GroqSpeechToText implements SpeechToTextPort {
-  private readonly client: GroqClient;
+  private readonly client: AiClient;
 
   constructor(private readonly env: Env) {
-    this.client = new GroqClient(env);
+    this.client = client(env);
   }
 
   async transcribe(

@@ -1,3 +1,4 @@
+import { CohereEmbedding } from '../src/adapters/ai/cohere.js';
 import { GroqLlm, GroqSpeechToText } from '../src/adapters/ai/groq.js';
 import { R2Storage } from '../src/adapters/storage/r2-storage.js';
 import { testEnv } from './support/test-app.js';
@@ -53,6 +54,39 @@ describe('outside services', () => {
       code: 'AI_UNAVAILABLE',
     });
     expect(fetched).toHaveBeenCalledTimes(1);
+  });
+
+  it('tells Cohere which texts are documents and which are questions', async () => {
+    const vector = Array.from({ length: 1536 }, () => 0.5);
+    fetched.mockImplementation(async (_url, init) => {
+      const { texts } = JSON.parse(init!.body as string);
+      return Response.json({ embeddings: { float: texts.map(() => vector) } });
+    });
+    const cohere = new CohereEmbedding(env);
+    const { vectors } = await cohere.embedDocuments(
+      Array.from({ length: 100 }, (_, i) => `entry ${i}`),
+    );
+    expect(vectors).toHaveLength(100);
+    expect((await cohere.embedQuery('when?')).vector).toEqual(vector);
+    const sent = fetched.mock.calls.map(([, init]) =>
+      JSON.parse(init!.body as string),
+    );
+    expect(sent.map((body) => [body.texts.length, body.input_type])).toEqual([
+      [96, 'search_document'],
+      [4, 'search_document'],
+      [1, 'search_query'],
+    ]);
+    expect(sent[0]).toMatchObject({
+      model: 'embed-v4.0',
+      output_dimension: 1536,
+    });
+    // Vectors of another size must never be stored.
+    fetched.mockImplementation(async () =>
+      Response.json({ embeddings: { float: [[1, 2]] } }),
+    );
+    await expect(cohere.embedQuery('when?')).rejects.toMatchObject({
+      code: 'AI_UNAVAILABLE',
+    });
   });
 
   it('sends a recording to Whisper', async () => {

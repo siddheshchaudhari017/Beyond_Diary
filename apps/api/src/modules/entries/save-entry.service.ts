@@ -10,6 +10,7 @@ import type { DB } from '../../database/schema.generated.js';
 import type { Extraction } from '../capture/extraction.js';
 import { isNamed, isSupported } from '../capture/faithfulness.js';
 import { GamificationService } from '../gamification/gamification.service.js';
+import { MemoryJobs } from '../memories/memory-jobs.js';
 import type { SaveEntry } from './entries.schemas.js';
 import { headline } from './headline.js';
 
@@ -19,6 +20,7 @@ export class SaveEntryService {
     @Inject(DATABASE) private readonly db: Database,
     @Inject(ENV) private readonly env: Env,
     private readonly gamification: GamificationService,
+    private readonly jobs: MemoryJobs,
   ) {}
 
   /** Turns a preview into an entry, once. */
@@ -139,7 +141,11 @@ export class SaveEntryService {
         .execute();
 
       const rewards = await this.gamification.recordEntry(trx, userId, user);
-      return { entryId: entry.id, memoryId, rewards };
+      await this.jobs.changed(trx, userId, {
+        entryDate: entry.entry_date,
+        memoryId,
+      });
+      return { entryId: entry.id, rewards };
     });
   }
 

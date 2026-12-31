@@ -34,9 +34,17 @@ export function isNamed(person: string, source: string): boolean {
   return name.length > 0 && name.every((word) => known.has(word));
 }
 
+/** The words that carry meaning, without words such as "the". */
+export const tellingWords = (text: string): string[] => [
+  ...new Set(words(text).filter((word) => !COMMON.has(word))),
+];
+
 /** True when the polished text adds a name, a number or a lot of new text. */
-export function addsFacts(refined: string, source: string): boolean {
-  if (refined.length > source.length * 2 + 200) return true;
+export const addsFacts = (refined: string, source: string): boolean =>
+  refined.length > source.length * 2 + 200 || addsNames(refined, source);
+
+/** True when the text has a name or a number that the source does not have. */
+export function addsNames(refined: string, source: string): boolean {
   const known = new Set(words(source));
   if ((refined.match(/\d+/g) ?? []).some((n) => !source.includes(n))) {
     return true;

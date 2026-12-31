@@ -11,6 +11,8 @@ import { HealthModule } from './modules/health/health.module.js';
 import { CaptureModule } from './modules/capture/capture.module.js';
 import { EntriesModule } from './modules/entries/entries.module.js';
 import { MediaModule } from './modules/media/media.module.js';
+import { BiographyModule } from './modules/biography/biography.module.js';
+import { SearchModule } from './modules/search/search.module.js';
 import { UsersModule } from './modules/users/users.module.js';
 
 @Module({})
@@ -29,6 +31,8 @@ export class AppModule {
         MediaModule.forRoot(env),
         CaptureModule,
         EntriesModule,
+        SearchModule,
+        BiographyModule,
       ],
       providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
     };

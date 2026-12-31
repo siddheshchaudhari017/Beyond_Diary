@@ -2,10 +2,16 @@ import { Global, Module } from '@nestjs/common';
 import { ENV } from '../config/config.module.js';
 import type { Env } from '../config/env.js';
 import { MockIdentity } from './identity/mock-identity.js';
+import { CohereEmbedding } from './ai/cohere.js';
 import { GroqLlm, GroqSpeechToText } from './ai/groq.js';
-import { MissingLlm, MissingSpeechToText } from './ai/missing.js';
+import {
+  MissingEmbedding,
+  MissingLlm,
+  MissingSpeechToText,
+} from './ai/missing.js';
 import { SmtpMail } from './mail/smtp-mail.js';
 import {
+  EMBEDDING,
   IDENTITY,
   LLM,
   MAIL,
@@ -40,6 +46,12 @@ import { R2Storage } from './storage/r2-storage.js';
           : new MissingSpeechToText(),
     },
     {
+      provide: EMBEDDING,
+      inject: [ENV],
+      useFactory: (env: Env) =>
+        env.COHERE_API_KEY ? new CohereEmbedding(env) : new MissingEmbedding(),
+    },
+    {
       provide: IDENTITY,
       inject: [ENV],
       // Null until real Google and Apple sign-in are added.
@@ -47,6 +59,6 @@ import { R2Storage } from './storage/r2-storage.js';
         env.SOCIAL_LOGIN === 'mock' ? new MockIdentity() : null,
     },
   ],
-  exports: [MAIL, IDENTITY, OBJECT_STORAGE, LLM, SPEECH_TO_TEXT],
+  exports: [MAIL, IDENTITY, OBJECT_STORAGE, LLM, SPEECH_TO_TEXT, EMBEDDING],
 })
 export class AdaptersModule {}
