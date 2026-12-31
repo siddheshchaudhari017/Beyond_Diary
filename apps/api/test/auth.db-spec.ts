@@ -126,8 +126,9 @@ describe('accounts', () => {
         displayName: 'Aanya',
         timezone: 'Asia/Kolkata',
         photoUrl: null,
+        tagline: null,
         accountType: 'free',
-        stats: { entries: 0, streak: 0, milestones: 0 },
+        stats: { entries: 0, entriesToday: 0, streak: 0, milestones: 0 },
         gamification: { level: 1, xp: 0, xpToNext: null },
       });
       for (const table of ['preferences', 'biographies'] as const) {
@@ -456,6 +457,114 @@ describe('accounts', () => {
         .set('Authorization', `Bearer ${owner.accessToken}`)
         .send({})
         .expect(400);
+    });
+
+    it("counts entries of today in the user's own timezone", async () => {
+      const owner = await register();
+      const stranger = await register();
+      const add = (userId: string, day: string) =>
+        db
+          .insertInto('entries')
+          .values({
+            user_id: userId,
+            entry_date: day,
+            input_type: 'text',
+            raw_text: 'x',
+            refined_text: 'x',
+          })
+          .execute();
+      const [zone] = await sql<{ name: string; today: string; before: string }>`
+        SELECT name,
+          (now() AT TIME ZONE name)::date::text AS today,
+          ((now() AT TIME ZONE name)::date - 1)::text AS before
+        FROM (VALUES ('Pacific/Kiritimati'), ('Pacific/Pago_Pago')) AS z(name)
+        WHERE (now() AT TIME ZONE name)::date <> (now() AT TIME ZONE 'UTC')::date
+      `
+        .execute(db)
+        .then(({ rows }) => rows);
+      // One of these two is always on a different day from UTC.
+      await db
+        .updateTable('users')
+        .set({ timezone: zone!.name })
+        .where('id', '=', owner.user.id)
+        .execute();
+      await add(owner.user.id, zone!.today);
+      await add(owner.user.id, zone!.before);
+      await add(stranger.user.id, zone!.today);
+      const { body } = await me(owner.accessToken).expect(200);
+      expect(body.stats).toMatchObject({ entries: 2, entriesToday: 1 });
+    });
+
+    it('saves and removes a tagline', async () => {
+      const { accessToken } = await register();
+      const save = (tagline: string) =>
+        request(app.getHttpServer())
+          .patch('/v1/me')
+          .set('Authorization', `Bearer ${accessToken}`)
+          .send({ tagline });
+      expect((await save(' Dream. Plan. ').expect(200)).body.tagline).toBe(
+        'Dream. Plan.',
+      );
+      await save('x'.repeat(81)).expect(400);
+      expect((await save('').expect(200)).body.tagline).toBeNull();
+    });
+  });
+
+  describe('preferences', () => {
+    const call = (method: 'get' | 'patch', token?: string) => {
+      const sent = request(app.getHttpServer())[method]('/v1/me/preferences');
+      return token ? sent.set('Authorization', `Bearer ${token}`) : sent;
+    };
+
+    it('start with safe choices and change only for their owner', async () => {
+      const owner = await register();
+      const stranger = await register();
+      const first = await call('get', owner.accessToken).expect(200);
+      expect(first.body).toEqual({
+        language: 'en',
+        biographyStyle: 'storytelling',
+        theme: 'light',
+        reminderTime: null,
+        reminderSound: 'chime',
+        emailReminders: true,
+        pushReminders: true,
+      });
+
+      const changes = {
+        theme: 'dark',
+        reminderTime: '19:30',
+        reminderSound: 'silent',
+        emailReminders: false,
+      };
+      const changed = await call('patch', owner.accessToken)
+        .send({ ...changes, user_id: stranger.user.id })
+        .expect(200);
+      expect(changed.body).toEqual({ ...first.body, ...changes });
+      expect((await call('get', owner.accessToken)).body).toEqual(changed.body);
+      expect((await call('get', stranger.accessToken)).body).toEqual(
+        first.body,
+      );
+
+      const off = await call('patch', owner.accessToken)
+        .send({ reminderTime: null })
+        .expect(200);
+      expect(off.body).toMatchObject({ reminderTime: null, theme: 'dark' });
+    });
+
+    it('refuse unknown values and visitors', async () => {
+      const { accessToken } = await register();
+      for (const body of [
+        {},
+        { theme: 'pink' },
+        { language: 'xx' },
+        { reminderTime: '24:00' },
+        { reminderTime: '7:30' },
+        { emailReminders: 'yes' },
+      ]) {
+        await call('patch', accessToken).send(body).expect(400);
+      }
+      await call('get').expect(401);
+      await call('patch').send({ theme: 'dark' }).expect(401);
     });
   });
 

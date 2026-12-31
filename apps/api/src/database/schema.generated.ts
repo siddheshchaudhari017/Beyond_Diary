@@ -288,6 +288,7 @@ export interface Users {
   password_hash: string | null;
   photo_object_key: string | null;
   status: Generated<string>;
+  tagline: string | null;
   timezone: Generated<string>;
   updated_at: Generated<Timestamp>;
 }

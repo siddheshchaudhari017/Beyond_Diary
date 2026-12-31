@@ -4,10 +4,20 @@ import { z } from 'zod';
 import { CurrentUser } from '../auth/auth.guard.js';
 import { displayName, timezone } from '../auth/auth.schemas.js';
 import type { Identity } from '../auth/sessions.service.js';
+import {
+  PreferencesRepository,
+  preferencesSchema,
+} from './preferences.repository.js';
+import type { Preferences } from './preferences.repository.js';
 import { UsersRepository } from './users.repository.js';
 
 const updateSchema = z
-  .object({ displayName, timezone })
+  .object({
+    displayName,
+    timezone,
+    // An empty tagline removes it.
+    tagline: z.string().trim().max(80, 'Use at most 80 characters'),
+  })
   .partial()
   .refine((value) => Object.keys(value).length > 0, 'Nothing to change');
 
@@ -15,7 +25,10 @@ const updateSchema = z
 @ApiBearerAuth()
 @Controller('me')
 export class UsersController {
-  constructor(private readonly users: UsersRepository) {}
+  constructor(
+    private readonly users: UsersRepository,
+    private readonly preferences: PreferencesRepository,
+  ) {}
 
   @Get()
   get(@CurrentUser() { userId }: Identity) {
@@ -29,5 +42,19 @@ export class UsersController {
   ) {
     await this.users.update(userId, body);
     return this.users.profile(userId);
+  }
+
+  @Get('preferences')
+  getPreferences(@CurrentUser() { userId }: Identity) {
+    return this.preferences.get(userId);
+  }
+
+  @Patch('preferences')
+  async updatePreferences(
+    @CurrentUser() { userId }: Identity,
+    @Body({ schema: preferencesSchema }) body: Preferences,
+  ) {
+    await this.preferences.update(userId, body);
+    return this.preferences.get(userId);
   }
 }

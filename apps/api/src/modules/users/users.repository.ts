@@ -18,6 +18,7 @@ export class UsersRepository {
         'users.display_name',
         'users.email_verified_at',
         'users.timezone',
+        'users.tagline',
         'gamification.level',
         'gamification.xp',
         'gamification.streak',
@@ -26,6 +27,16 @@ export class UsersRepository {
           .select(sql<number>`count(*)::int`.as('count'))
           .whereRef('entries.user_id', '=', 'users.id')
           .as('entries'),
+        eb
+          .selectFrom('entries')
+          .select(sql<number>`count(*)::int`.as('count'))
+          .whereRef('entries.user_id', '=', 'users.id')
+          .where(
+            'entries.entry_date',
+            '=',
+            sql<string>`(now() AT TIME ZONE users.timezone)::date`,
+          )
+          .as('entries_today'),
         eb
           .selectFrom('milestones')
           .select(sql<number>`count(*)::int`.as('count'))
@@ -53,11 +64,13 @@ export class UsersRepository {
       emailVerified: user.email_verified_at !== null,
       displayName: user.display_name,
       timezone: user.timezone,
+      tagline: user.tagline,
       // Photos arrive with media upload in Sprint 6.
       photoUrl: null,
       accountType: user.premium ? 'premium' : 'free',
       stats: {
         entries: user.entries ?? 0,
+        entriesToday: user.entries_today ?? 0,
         streak: user.streak,
         milestones: user.milestones ?? 0,
       },
@@ -68,13 +81,14 @@ export class UsersRepository {
 
   async update(
     userId: string,
-    changes: { displayName?: string; timezone?: string },
+    changes: { displayName?: string; timezone?: string; tagline?: string },
   ): Promise<void> {
     await this.db
       .updateTable('users')
       .set({
         display_name: changes.displayName,
         timezone: changes.timezone,
+        tagline: changes.tagline === '' ? null : changes.tagline,
         updated_at: new Date(),
       })
       .where('id', '=', userId)
