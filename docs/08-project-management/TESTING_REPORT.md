@@ -86,7 +86,7 @@ Same computer, PostgreSQL 16.15.
 |---|---|
 | Server: unit, API and database tests | 35, 14 and 46 passed |
 | Server: types, lint and formatting | Passed |
-| App tests, three themes, including reference images | 377 passed |
+| App tests, three themes, including reference images | 379 passed |
 | App analyser and formatting | Passed |
 | Real API: register, save choices, refuse wrong values, new log in keeps the choices, no access without a session | Passed |
 | Deliberate app faults | 8 of 8 caught |

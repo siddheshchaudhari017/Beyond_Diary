@@ -5,7 +5,7 @@
 ### Sprint 5: 31 December 2026
 
 **Added**
-- Onboarding on the first start, with the notice about AI, storage, reminders and Premium.
+- Onboarding on the first start, and at every website visit until signed in (D-45), with the notice about AI, storage, reminders and Premium.
 - Settings: reminder, sound, language, theme, privacy, help, about and log out. Choices are saved on the server and follow the user to a new phone.
 - Edit Profile, with name and tagline. Home shows today's entries.
 - `GET` and `PATCH /v1/me/preferences`.

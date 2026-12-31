@@ -7,7 +7,6 @@ import 'package:beyond_diary/features/auth/presentation/sign_up_page.dart';
 import 'package:beyond_diary/features/auth/presentation/verify_email_page.dart';
 import 'package:beyond_diary/features/gallery/gallery_page.dart';
 import 'package:beyond_diary/features/home/home_page.dart';
-import 'package:beyond_diary/core/design/theme_controller.dart';
 import 'package:beyond_diary/features/onboarding/onboarding_page.dart';
 import 'package:beyond_diary/features/profile/edit_profile_page.dart';
 import 'package:beyond_diary/features/profile/profile_page.dart';
@@ -54,16 +53,16 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref
     ..listen(authControllerProvider, (_, next) => auth.value = next)
     ..onDispose(auth.dispose);
-  bool seen() =>
-      ref.read(sharedPreferencesProvider).getBool(Onboarding.key) ?? false;
   final router = GoRouter(
     initialLocation: AppRoutes.home,
     refreshListenable: auth,
     redirect: (_, state) {
       final isGuestPage = AppRoutes._guest.contains(state.matchedLocation);
       return switch (auth.value) {
-        AuthState.guest when !isGuestPage =>
-          seen() ? AppRoutes.signUp : AppRoutes.welcome,
+        // Also when the address names another page, such as /sign-up.
+        AuthState.guest when !ref.read(onboardingProvider).seen =>
+          state.matchedLocation == AppRoutes.welcome ? null : AppRoutes.welcome,
+        AuthState.guest when !isGuestPage => AppRoutes.signUp,
         AuthState.signedOut when !isGuestPage => AppRoutes.logIn,
         AuthState.registered when isGuestPage => AppRoutes.verifyEmail,
         AuthState.signedIn when isGuestPage => AppRoutes.home,

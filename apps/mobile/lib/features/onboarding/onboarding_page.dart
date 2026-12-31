@@ -6,13 +6,34 @@ import 'package:beyond_diary/core/design/components/app_button.dart';
 import 'package:beyond_diary/core/design/components/night_scope.dart';
 import 'package:beyond_diary/core/design/theme_controller.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Shown once, before the first sign-up on this installation.
-abstract final class Onboarding {
+/// A phone shows onboarding once per installation. The website shows it at
+/// every visit by someone who is not signed in, as the owner asked (D-45).
+final onboardEveryVisitProvider = Provider((_) => kIsWeb);
+
+final onboardingProvider = Provider(Onboarding.new);
+
+class Onboarding {
+  Onboarding(this._ref);
+
   static const key = 'onboarded';
+
+  final Ref _ref;
+  bool _seenThisVisit = false;
+
+  bool get seen =>
+      _seenThisVisit ||
+      !_ref.read(onboardEveryVisitProvider) &&
+          (_ref.read(sharedPreferencesProvider).getBool(key) ?? false);
+
+  Future<void> finish() {
+    _seenThisVisit = true;
+    return _ref.read(sharedPreferencesProvider).setBool(key, true);
+  }
 }
 
 /// Board screen 1, followed by three pages that the boards only hint at with
@@ -49,7 +70,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
   }
 
   Future<void> _finish(String route) async {
-    await ref.read(sharedPreferencesProvider).setBool(Onboarding.key, true);
+    await ref.read(onboardingProvider).finish();
     if (mounted) context.go(route);
   }
 

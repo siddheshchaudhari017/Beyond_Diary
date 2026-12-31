@@ -55,6 +55,7 @@
 | D-42 | Pictures | Cut from the approved boards until the originals arrive (OD-04) | 31 Dec 2026 |
 | D-43 | Main design | Board 2, as the owner asked. Themes: Light (board 2, default), Dark (navy everywhere) and Cartoon (board 1). In Light, onboarding, streak, book and mentor stay navy, as drawn. Replaces D-35 for the default look | 31 Dec 2026 |
 | D-44 | Settings and Profile gaps | No backup switch, since everything is on the server (OD-19); data export is free (OD-13); optional tagline (OD-18); the Home bell opens reminder settings (OD-20). Invite Friends waits for a store link (OD-17); magical shortcuts wait for their features (OD-28) | 31 Dec 2026 |
+| D-45 | Onboarding on the website | Shown at every visit until the person signs in, whatever address is opened. Phones still show it once per installation (TC-01) | 31 Dec 2026 |
 | D-34 | Schema and API corrections | DB-01 to DB-11 and API-G1 to API-G11 in `docs/08-project-management/` | 31 Dec 2026 |
 
 D-13, D-14a and D-29 to D-34 were recommended in the Sprint 0 report and are recorded as accepted by the owner's instruction to start Sprint 1. D-35 to D-37 were recommended and are recorded as accepted by the owner's instruction to use the best suitable answers. D-44 follows the same instruction. The owner can still change any of them.

@@ -31,7 +31,7 @@ Updated: 31 December 2026. Branch: `feature/sprint-5-onboarding-home`. Nothing h
 | 5 Onboarding, Home, Settings | 5/5 | Completed |
 | 6 to 16 | 0 | Sprint 6 is **next**, after approval. Screens 4 to 16 are already drawn as views; see the map |
 
-Last test run (Sprint 5): Flutter 377 passed, some comparing images; API 35 unit, 14 endpoint and 46 database passed (PostgreSQL 16). Never run: PostgreSQL 17, Docker, Android build, iOS, GitHub checks.
+Last test run (Sprint 5): Flutter 379 passed, some comparing images; API 35 unit, 14 endpoint and 46 database passed (PostgreSQL 16). Never run: PostgreSQL 17, Docker, Android build, iOS, GitHub checks.
 
 ## Waiting for the owner
 
@@ -99,6 +99,7 @@ Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/0
 - In a wide browser the app is shown in a phone frame (`phone_frame.dart`)
 - Board 2 is the main design. Themes are `light` (default), `dark` and `cartoon`; `NightScope` marks the parts that stay navy in Light (D-43). Raw colours only in `app_colors.dart`, enforced by a test
 - Preferences are saved on the server; a choice shows only after it is saved (D-44)
+- Onboarding shows once per phone installation, but at every website visit until signed in (D-45)
 - New screens reuse the shared components and meet the ten Playbook points (UI guide section 7)
 
 ## Commands

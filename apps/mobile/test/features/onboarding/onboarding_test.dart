@@ -51,6 +51,34 @@ void main() {
     expect(find.byType(LogInPage), findsOneWidget);
   });
 
+  testWidgets('the website shows it at every visit until signed in', (
+    tester,
+  ) async {
+    setScreen(tester, const Size(390, 844));
+    for (var visit = 0; visit < 2; visit++) {
+      await pumpApp(tester, signedIn: false, website: true);
+      expect(find.byType(OnboardingPage), findsOneWidget);
+      await press(tester, "Let's begin");
+      await press(tester, 'Next');
+      await press(tester, 'Next');
+      await press(tester, 'Create account');
+      expect(find.byType(SignUpPage), findsOneWidget);
+      await press(tester, 'Log in');
+      expect(find.byType(LogInPage), findsOneWidget);
+    }
+    await pumpApp(tester, website: true);
+    expect(find.byType(OnboardingPage), findsNothing);
+  });
+
+  testWidgets('an address that names Sign up still starts with it', (
+    tester,
+  ) async {
+    tester.platformDispatcher.defaultRouteNameTestValue = '/sign-up';
+    addTearDown(tester.platformDispatcher.clearDefaultRouteNameTestValue);
+    await pumpApp(tester, signedIn: false, website: true);
+    expect(find.byType(OnboardingPage), findsOneWidget);
+  });
+
   testWidgets('someone signed in never sees it', (tester) async {
     await pumpApp(tester, firstStart: true);
     expect(find.byType(OnboardingPage), findsNothing);

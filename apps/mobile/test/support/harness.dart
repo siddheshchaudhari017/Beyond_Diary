@@ -6,6 +6,7 @@ import 'package:beyond_diary/core/design/theme_controller.dart';
 import 'package:beyond_diary/core/network/api_client.dart';
 import 'package:beyond_diary/core/storage/token_store.dart';
 import 'package:beyond_diary/features/auth/data/auth_repository.dart';
+import 'package:beyond_diary/features/onboarding/onboarding_page.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -38,6 +39,7 @@ Future<void> pumpApp(
   FakeApi? api,
   bool? signedIn = true,
   bool firstStart = false,
+  bool website = false,
 }) async {
   // A tap that hits nothing is a mistake in the test or the layout.
   WidgetController.hitTestWarningShouldBeFatal = true;
@@ -62,6 +64,7 @@ Future<void> pumpApp(
         publicConfigProvider.overrideWithValue(
           PublicConfig.parse(apiBaseUrl: 'http://api.test', isRelease: false),
         ),
+        onboardEveryVisitProvider.overrideWithValue(website),
         tokenStoreProvider.overrideWithValue(tokens),
         httpAdapterProvider.overrideWithValue(api ?? FakeApi()),
         timezoneProvider.overrideWithValue(() async => 'Asia/Kolkata'),
