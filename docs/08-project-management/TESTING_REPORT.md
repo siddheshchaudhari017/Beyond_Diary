@@ -166,3 +166,17 @@ Evidence:
 ## Known issues
 
 None recorded for the application. Design gaps are in [OPEN_DECISIONS.md](OPEN_DECISIONS.md).
+
+## Journey road, fire and Premium card
+
+| Check | Result |
+|---|---|
+| All Flutter tests, one after another | 494 passed |
+| API: unit, endpoint, database (PostgreSQL 16) | 86, 16 and 108 passed |
+| Signs, one push per day, wheel, several entries in a day, paging, failed page, empty diary, Today and Start signs | Passed |
+| Contrast, touch areas, small and wide screens, double text size, three themes | Passed |
+| Edge at phone size with 64 invented entries: road, entry, fire, Premium page | Passed |
+| Time between two pictures while the road moves in Edge | 14 ms in the middle, 21 ms for 95% |
+| A real phone, a real finger, a screen reader | **Not run** |
+
+Faults found and fixed: the card covered the signs, so they could not be touched; a mouse could not pull the road; thin text missed the contrast target.

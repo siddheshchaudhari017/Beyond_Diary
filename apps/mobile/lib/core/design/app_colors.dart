@@ -232,6 +232,139 @@ class MicColors {
   static const buttonRing = Color(0xFFF7C9CF);
 }
 
+/// The road of the Journey tab. It has a day and a night.
+class JourneyColors {
+  const JourneyColors._({
+    required this.skyLow,
+    required this.hillFar,
+    required this.hillNear,
+    required this.ground,
+    required this.groundLow,
+    required this.road,
+    required this.roadLow,
+    required this.curb,
+    required this.curbShade,
+    required this.lane,
+    required this.cloud,
+    required this.leaf,
+    required this.leafLight,
+    required this.trunk,
+    required this.rock,
+    required this.night,
+  });
+
+  static const _day = JourneyColors._(
+    skyLow: Color(0xFFDDE8FF),
+    hillFar: Color(0xFFCFE3D0),
+    hillNear: Color(0xFFBBDCAE),
+    ground: Color(0xFFD6EBC2),
+    groundLow: Color(0xFFF3F0DC),
+    road: Color(0xFF57515F),
+    roadLow: Color(0xFF443F4C),
+    curb: Color(0xFFF4EFEA),
+    curbShade: Color(0xFFBDB4B4),
+    lane: Color(0xFFF7F2EA),
+    cloud: Color(0xFFFFFFFF),
+    leaf: Color(0xFF63A53C),
+    leafLight: Color(0xFF8CC658),
+    trunk: Color(0xFF8A5A36),
+    rock: Color(0xFFA7A3AE),
+    night: false,
+  );
+  static const _night = JourneyColors._(
+    skyLow: Color(0xFF2B4A86),
+    hillFar: Color(0xFF1E3B68),
+    hillNear: Color(0xFF1B4557),
+    ground: Color(0xFF1C4A50),
+    groundLow: Color(0xFF12333F),
+    road: Color(0xFF4A4E66),
+    roadLow: Color(0xFF35394E),
+    curb: Color(0xFFA9B4CC),
+    curbShade: Color(0xFF6B7690),
+    lane: Color(0xFFE6EAF6),
+    cloud: Color(0xFF6F8CC4),
+    leaf: Color(0xFF2F7550),
+    leafLight: Color(0xFF479766),
+    trunk: Color(0xFF6A4A36),
+    rock: Color(0xFF6E7790),
+    night: true,
+  );
+
+  static JourneyColors of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark ? _night : _day;
+
+  final Color skyLow;
+  final Color hillFar;
+  final Color hillNear;
+  final Color ground;
+  final Color groundLow;
+  final Color road;
+  final Color roadLow;
+  final Color curb;
+  final Color curbShade;
+  final Color lane;
+  final Color cloud;
+  final Color leaf;
+  final Color leafLight;
+  final Color trunk;
+  final Color rock;
+  final bool night;
+
+  /// Road signs look the same by day and by night.
+  static const sign = Color(0xFFFFCB2E);
+  static const signLow = Color(0xFFF9B115);
+  static const signInk = Color(0xFF3A2606);
+  static const start = Color(0xFF2F8A4A);
+  static const startLow = Color(0xFF1F6E38);
+  static const startInk = Color(0xFFFFFFFF);
+  static const blank = Color(0xFFE9E4D8);
+  static const blankLow = Color(0xFFD9D2C2);
+  static const blankInk = Color(0xFF5F5A4E);
+  static const post = Color(0xFF6D7080);
+  static const postLight = Color(0xFF9A9DAC);
+  static const glow = Color(0xFFFFD84A);
+  static const shadow = Color(0xFF1C1A2E);
+}
+
+/// The boy who points at a day. The same colours as in the board's pictures.
+abstract final class BoyColors {
+  static const ink = Color(0xFF1B1210);
+  static const skin = Color(0xFFFDC57F);
+  static const skinShade = Color(0xFFF0A764);
+  static const cheek = Color(0xFFF08A5D);
+  static const flush = Color(0xFFE2563C);
+  static const hair = Color(0xFF4A2C28);
+  static const hairLight = Color(0xFF6B4239);
+  static const hoodie = Color(0xFF34313F);
+  static const hoodieLight = Color(0xFF4B4759);
+  static const white = Color(0xFFFFFFFF);
+  static const mouth = Color(0xFF7A2420);
+  static const tongue = Color(0xFFEF6A5A);
+  static const water = Color(0xFF6BB8F2);
+  static const heart = Color(0xFFE94F6F);
+  static const spark = Color(0xFFFFB81F);
+  static const steam = Color(0xFFB9B4C4);
+}
+
+/// The living flame of the streak page, from the outside in.
+abstract final class FireColors {
+  static const outer = Color(0xFFF2552C);
+  static const middle = Color(0xFFFF8A2A);
+  static const inner = Color(0xFFFFC53D);
+  static const core = Color(0xFFFFF3B8);
+  static const glow = Color(0xFFFF9A3D);
+}
+
+/// Everything that belongs to Premium.
+abstract final class PremiumColors {
+  static const start = Color(0xFFFFE29A);
+  static const end = Color(0xFFF6AE3A);
+  static const ink = Color(0xFF3A2606);
+  static const badge = Color(0xFF3A2606);
+  static const onBadge = Color(0xFFFFE29A);
+  static const shine = Color(0xFFFFFFFF);
+}
+
 /// Fixed by Google for its logo, in both themes.
 abstract final class GoogleColors {
   static const blue = Color(0xFF4285F4);

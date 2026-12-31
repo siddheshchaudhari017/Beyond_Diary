@@ -16,7 +16,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navHome => 'Home';
 
   @override
-  String get navJournal => 'Journal';
+  String get navJournal => 'Journey';
 
   @override
   String get navAdd => 'Add entry';
@@ -943,6 +943,74 @@ class AppLocalizationsEn extends AppLocalizations {
   String get journalWrite => 'Write an entry';
 
   @override
+  String get journeyTagline =>
+      'A visual journey of your life, one memory at a time';
+
+  @override
+  String get journeyReadMore => 'Read more';
+
+  @override
+  String get journeyToday => 'Today';
+
+  @override
+  String get journeyTodayBody =>
+      'Nothing written yet today. What will you remember about it?';
+
+  @override
+  String get journeyFirstBody =>
+      'Your road starts here. Every day you write puts up a new sign.';
+
+  @override
+  String get journeySoon => 'Soon';
+
+  @override
+  String get journeyStart => 'Start';
+
+  @override
+  String get journeyStartTitle => 'This is where it all began';
+
+  @override
+  String get journeyStartBody =>
+      'You have reached the first day of your diary.';
+
+  @override
+  String get journeyBackToNow => 'Back to the newest day';
+
+  @override
+  String get journeyLoading => 'Loading earlier days';
+
+  @override
+  String get journeySwipe => 'Swipe up for earlier days';
+
+  @override
+  String get journeyNextEntry => 'Next entry of this day';
+
+  @override
+  String journeyCount(int number, int total) {
+    return '$number of $total';
+  }
+
+  @override
+  String get journeyMemories => 'Total memories';
+
+  @override
+  String get journeyMood => 'Overall mood';
+
+  @override
+  String journeyMostly(String mood) {
+    return 'Mostly $mood';
+  }
+
+  @override
+  String get journeyMilestone => 'Latest milestone';
+
+  @override
+  String get journeyNone => 'None yet';
+
+  @override
+  String get flameTouch => 'Touch the fire';
+
+  @override
   String get calendarNoEntry => 'No entry on this day';
 
   @override
@@ -1350,6 +1418,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get premiumTitle => 'Premium';
+
+  @override
+  String get premiumBadge => 'PREMIUM';
+
+  @override
+  String get premiumSaveBody =>
+      'Your life story as a book to print or give away';
 
   @override
   String get premiumLoadError => 'Could not load your plan';

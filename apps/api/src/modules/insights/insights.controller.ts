@@ -4,12 +4,17 @@ import { z } from 'zod';
 import { CurrentUser } from '../auth/auth.guard.js';
 import type { Identity } from '../auth/sessions.service.js';
 import { InsightsService } from './insights.service.js';
-import { PERIODS } from './period.js';
+import { ALL_TIME, PERIODS } from './period.js';
 
 const periodSchema = z.object({
   period: z.enum(PERIODS).default('this_month'),
 });
 type PeriodQuery = z.infer<typeof periodSchema>;
+
+const moodPeriodSchema = z.object({
+  period: z.enum([...PERIODS, ALL_TIME]).default('this_month'),
+});
+type MoodPeriodQuery = z.infer<typeof moodPeriodSchema>;
 
 @ApiTags('Insights')
 @ApiBearerAuth()
@@ -28,7 +33,7 @@ export class InsightsController {
   @Get('mood')
   mood(
     @CurrentUser() { userId }: Identity,
-    @Query({ schema: periodSchema }) { period }: PeriodQuery,
+    @Query({ schema: moodPeriodSchema }) { period }: MoodPeriodQuery,
   ) {
     return this.service.mood(userId, period);
   }

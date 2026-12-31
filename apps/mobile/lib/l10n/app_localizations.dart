@@ -106,7 +106,7 @@ abstract class AppLocalizations {
   /// No description provided for @navJournal.
   ///
   /// In en, this message translates to:
-  /// **'Journal'**
+  /// **'Journey'**
   String get navJournal;
 
   /// No description provided for @navAdd.
@@ -1795,6 +1795,126 @@ abstract class AppLocalizations {
   /// **'Write an entry'**
   String get journalWrite;
 
+  /// No description provided for @journeyTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'A visual journey of your life, one memory at a time'**
+  String get journeyTagline;
+
+  /// No description provided for @journeyReadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get journeyReadMore;
+
+  /// No description provided for @journeyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get journeyToday;
+
+  /// No description provided for @journeyTodayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing written yet today. What will you remember about it?'**
+  String get journeyTodayBody;
+
+  /// No description provided for @journeyFirstBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your road starts here. Every day you write puts up a new sign.'**
+  String get journeyFirstBody;
+
+  /// No description provided for @journeySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon'**
+  String get journeySoon;
+
+  /// No description provided for @journeyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get journeyStart;
+
+  /// No description provided for @journeyStartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is where it all began'**
+  String get journeyStartTitle;
+
+  /// No description provided for @journeyStartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the first day of your diary.'**
+  String get journeyStartBody;
+
+  /// No description provided for @journeyBackToNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the newest day'**
+  String get journeyBackToNow;
+
+  /// No description provided for @journeyLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading earlier days'**
+  String get journeyLoading;
+
+  /// No description provided for @journeySwipe.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe up for earlier days'**
+  String get journeySwipe;
+
+  /// No description provided for @journeyNextEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Next entry of this day'**
+  String get journeyNextEntry;
+
+  /// No description provided for @journeyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{number} of {total}'**
+  String journeyCount(int number, int total);
+
+  /// No description provided for @journeyMemories.
+  ///
+  /// In en, this message translates to:
+  /// **'Total memories'**
+  String get journeyMemories;
+
+  /// No description provided for @journeyMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall mood'**
+  String get journeyMood;
+
+  /// No description provided for @journeyMostly.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly {mood}'**
+  String journeyMostly(String mood);
+
+  /// No description provided for @journeyMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest milestone'**
+  String get journeyMilestone;
+
+  /// No description provided for @journeyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None yet'**
+  String get journeyNone;
+
+  /// No description provided for @flameTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Touch the fire'**
+  String get flameTouch;
+
   /// No description provided for @calendarNoEntry.
   ///
   /// In en, this message translates to:
@@ -2436,6 +2556,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Premium'**
   String get premiumTitle;
+
+  /// No description provided for @premiumBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'PREMIUM'**
+  String get premiumBadge;
+
+  /// No description provided for @premiumSaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your life story as a book to print or give away'**
+  String get premiumSaveBody;
 
   /// No description provided for @premiumLoadError.
   ///

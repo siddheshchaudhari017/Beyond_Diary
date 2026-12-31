@@ -69,6 +69,8 @@ class _PictureCard extends StatelessWidget {
     required this.child,
   });
 
+  static const _height = 164.0;
+
   final Color color;
   final AppArt? art;
   final VoidCallback? onTap;
@@ -91,17 +93,17 @@ class _PictureCard extends StatelessWidget {
               bottom: 0,
               child: AppArtwork(
                 art!,
-                width: 112,
+                width: 132,
                 alignment: AlignmentDirectional.bottomEnd,
               ),
             ),
           ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 112),
+            constraints: BoxConstraints(minHeight: roomy ? _height : 112),
             child: Padding(
               padding: EdgeInsetsDirectional.fromSTEB(
                 AppSpacing.lg,
                 AppSpacing.lg,
-                art != null && roomy ? 132 : AppSpacing.lg,
+                art != null && roomy ? 136 : AppSpacing.lg,
                 AppSpacing.lg,
               ),
               child: Align(
@@ -142,12 +144,12 @@ class StreakCard extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          const AppArtwork(AppArt.flame, height: 56, width: 48),
-          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                const AppArtwork(AppArt.flame, height: 76),
+                const SizedBox(height: AppSpacing.sm),
                 Text(
                   AppLocalizations.of(context).streakDays(days),
                   style: context.text.headlineSmall?.copyWith(
@@ -196,8 +198,8 @@ class LevelCard extends StatelessWidget {
       child: Row(
         children: [
           if (picture) ...[
-            const AppArtwork(AppArt.boyPortrait, height: 80, width: 56),
-            const SizedBox(width: AppSpacing.lg),
+            const AppArtwork(AppArt.boyCelebrating, height: 140, width: 140),
+            const SizedBox(width: AppSpacing.md),
           ],
           Expanded(
             child: Column(

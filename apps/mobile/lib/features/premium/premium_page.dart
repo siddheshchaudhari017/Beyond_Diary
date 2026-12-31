@@ -11,6 +11,7 @@ import 'package:beyond_diary/core/design/components/async_view.dart';
 import 'package:beyond_diary/core/design/error_text.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
 import 'package:beyond_diary/features/premium/premium.dart';
+import 'package:beyond_diary/features/premium/premium_card.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -28,7 +29,24 @@ class PremiumPage extends ConsumerWidget {
     return AppPage(
       title: l10n.premiumTitle,
       children: [
-        const AppArtwork(AppArt.openBook, height: 180),
+        const PremiumPanel(
+          child: Padding(
+            padding: EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              children: [
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: PremiumBadge(),
+                ),
+                AppArtwork(
+                  AppArt.openBook,
+                  height: 170,
+                  width: double.infinity,
+                ),
+              ],
+            ),
+          ),
+        ),
         const SizedBox(height: AppSpacing.lg),
         AsyncView(
           value: plan,

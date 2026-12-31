@@ -6,6 +6,9 @@ export const PERIODS = [
 ] as const;
 export type Period = (typeof PERIODS)[number];
 
+/** Everything ever written. Offered for moods, which need no AI. */
+export const ALL_TIME = 'all_time';
+
 /** Both days belong to the period. Dates are `YYYY-MM-DD`. */
 export type Range = { start: string; end: string; days: number };
 

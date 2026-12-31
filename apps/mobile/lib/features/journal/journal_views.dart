@@ -13,7 +13,35 @@ import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Board screen 7.
+/// Search, bookmarks and calendar, at the top of the Journey tab.
+List<Widget> journeyActions(
+  AppLocalizations l10n, {
+  required VoidCallback? onSearch,
+  required VoidCallback onCalendar,
+  required bool bookmarksOnly,
+  required ValueChanged<bool> onBookmarksOnly,
+}) => [
+  if (onSearch != null)
+    AppIconButton(
+      icon: AppIcons.search,
+      label: l10n.actionSearch,
+      onPressed: onSearch,
+    ),
+  AppIconButton(
+    icon: bookmarksOnly ? AppIcons.starSelected : AppIcons.star,
+    label: l10n.journalSavedOnly,
+    selected: bookmarksOnly,
+    onPressed: () => onBookmarksOnly(!bookmarksOnly),
+  ),
+  AppIconButton(
+    icon: AppIcons.calendar,
+    label: l10n.calendarTitle,
+    onPressed: onCalendar,
+  ),
+];
+
+/// Board screen 7: the days one below the other. The Journey tab shows them
+/// this way when the road does not fit (see `JourneyView`).
 class TimelineView extends StatelessWidget {
   const TimelineView({
     required this.entries,
@@ -47,25 +75,13 @@ class TimelineView extends StatelessWidget {
       title: l10n.timelineTitle,
       onNearEnd: onNearEnd,
       onRefresh: onRefresh,
-      actions: [
-        if (onSearch != null)
-          AppIconButton(
-            icon: AppIcons.search,
-            label: l10n.actionSearch,
-            onPressed: onSearch,
-          ),
-        AppIconButton(
-          icon: bookmarksOnly ? AppIcons.starSelected : AppIcons.star,
-          label: l10n.journalSavedOnly,
-          selected: bookmarksOnly,
-          onPressed: () => onBookmarksOnly(!bookmarksOnly),
-        ),
-        AppIconButton(
-          icon: AppIcons.calendar,
-          label: l10n.calendarTitle,
-          onPressed: onCalendar,
-        ),
-      ],
+      actions: journeyActions(
+        l10n,
+        onSearch: onSearch,
+        onCalendar: onCalendar,
+        bookmarksOnly: bookmarksOnly,
+        onBookmarksOnly: onBookmarksOnly,
+      ),
       itemCount: entries.length + (status == null ? 0 : 1),
       itemBuilder: (context, index) {
         if (index == entries.length) return status!;

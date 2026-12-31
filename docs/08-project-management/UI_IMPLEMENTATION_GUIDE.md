@@ -16,7 +16,7 @@ Screens 1 to 3, 17 and 18 work. Screens 4 to 16 are drawn as views in their feat
 
 ## 2. Screens
 
-Bottom bar: **Home, Journal, + (Add), Book, Profile**.
+Bottom bar: **Home, Journey, + (Add), Book, Profile**.
 
 | # | Screen | Main content | Story | Sprint |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Bottom bar: **Home, Journal, + (Add), Book, Profile**.
 | 4 | Daily Prompt | Three guided questions, Speak or Type | US-05 | 6 |
 | 5 | Voice Recording | Listening state, timer, stop | US-04 | 6 |
 | 6 | Entry Preview | Text, mood, category, bookmark, Save | US-06 | 7 |
-| 7 | Journal | Date rail, entry cards, category, star, search | US-08 | 8 |
+| 7 | Journey | Road with a sign for each day, boy with the day's mood, card, search (D-54). The board's date rail is the fallback | US-08 | 8 |
 | 8 | Calendar | Month, mood colours, selected day | US-08 | 8 |
 | 9 | Milestones | Trophy and list | US-09 | 8 |
 | 10 | Insights | Period, mood, productive days, learnings, AI insight | US-11 | 12 |
@@ -110,7 +110,8 @@ On 31 December 2026 the owner asked for the board images to be used. These were 
 | `book_cover.png` | Board 1, screen 11, with the sample name removed | Empty Book in Cartoon |
 | `campfire.png` | Board 2, screen 1 | Onboarding |
 | `portrait_lavender.png`, `portrait_peach.png` | Board 2, screens 2 and 18 | Sign up, Log in |
-| `flame.png` | Board 2, screen 13, number removed | Streak card and page |
+| `flame.png` | Board 2, screen 13, number removed | Streak card |
+| Drawn in code | `journey_boy.dart`, `journey_road.dart`, `living_flame.dart` | Journey boy and road, fire of the streak page |
 | `boy_portrait.png` | Board 2, screen 3 | Level card. Small and soft |
 | `book_cover_dark.png` | Board 2, screen 11, sample name removed | Onboarding, Book |
 | `robot.png` | Board 2, screen 16, head only | Onboarding, insights and mentor |

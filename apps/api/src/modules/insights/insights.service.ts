@@ -9,7 +9,7 @@ import type { Mood } from '../../common/diary-options.js';
 import { DATABASE } from '../../database/database.module.js';
 import type { Database } from '../../database/database.module.js';
 import { JobQueue } from '../jobs/job-queue.js';
-import { rangeOf } from './period.js';
+import { ALL_TIME, rangeOf } from './period.js';
 import type { Period, Range } from './period.js';
 
 export const REFRESH_INSIGHT = 'refresh_insight';
@@ -76,8 +76,12 @@ export class InsightsService {
     };
   }
 
-  async mood(userId: string, period: Period) {
-    const range = rangeOf(period, await this.today(userId));
+  async mood(userId: string, period: Period | typeof ALL_TIME) {
+    const today = await this.today(userId);
+    const range =
+      period === ALL_TIME
+        ? { start: '1900-01-01', end: today }
+        : rangeOf(period, today);
     const points = await this.moods(userId, range);
     const summary: Record<string, number> = {};
     for (const { mood } of points) summary[mood] = (summary[mood] ?? 0) + 1;
@@ -116,7 +120,7 @@ export class InsightsService {
   }
 
   /** How each day ended. Days without a mood are missing, never guessed. */
-  private async moods(userId: string, range: Range) {
+  private async moods(userId: string, range: Pick<Range, 'start' | 'end'>) {
     const rows = await this.db
       .selectFrom('entries')
       .distinctOn('entry_date')

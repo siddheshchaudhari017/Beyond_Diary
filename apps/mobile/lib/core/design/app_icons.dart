@@ -6,8 +6,8 @@ import 'package:material_ui/material_ui.dart';
 abstract final class AppIcons {
   static const home = Icons.home_outlined;
   static const homeSelected = Icons.home_rounded;
-  static const journal = Icons.article_outlined;
-  static const journalSelected = Icons.article_rounded;
+  static const journal = Icons.signpost_outlined;
+  static const journalSelected = Icons.signpost_rounded;
   static const book = Icons.menu_book_outlined;
   static const bookSelected = Icons.menu_book_rounded;
   static const profile = Icons.account_circle_outlined;
@@ -94,6 +94,9 @@ abstract final class AppIcons {
   static const podcast = Icons.podcasts_rounded;
   static const send = Icons.send_rounded;
   static const premium = Icons.workspace_premium_outlined;
+  static const today = Icons.edit_calendar_rounded;
+  static const start = Icons.flag_rounded;
+  static const scrollUp = Icons.keyboard_double_arrow_up_rounded;
   static const chosen = Icons.check_box_rounded;
   static const notChosen = Icons.check_box_outline_blank_rounded;
 }

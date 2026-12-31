@@ -1,4 +1,5 @@
-import 'package:beyond_diary/core/design/app_art.dart';
+import 'dart:math';
+
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -8,6 +9,7 @@ import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/core/design/components/motion.dart';
 import 'package:beyond_diary/core/design/components/night_scope.dart';
+import 'package:beyond_diary/features/progress/living_flame.dart';
 import 'package:beyond_diary/features/progress/progress.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
@@ -47,8 +49,23 @@ class StreakView extends StatelessWidget {
     return AppPage(
       title: l10n.streakTitle,
       children: [
-        const AppArtwork(AppArt.flame, height: 180),
-        const SizedBox(height: AppSpacing.md),
+        LivingFlame(
+          height: 300,
+          power: days == 0 ? 0 : 0.4 + 0.6 * min(days, 30) / 30,
+          label: l10n.flameTouch,
+          child: days == 0
+              ? null
+              : Text(
+                  '$days',
+                  textScaler: TextScaler.noScaling,
+                  style: context.text.headlineLarge?.copyWith(
+                    color: AppColors.onGold,
+                    fontSize: 44,
+                    height: 1,
+                  ),
+                ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
         Text(
           l10n.streakDays(days),
           style: context.text.headlineMedium,
@@ -70,25 +87,28 @@ class StreakView extends StatelessWidget {
           children: [
             for (final (i, done) in week.indexed)
               Expanded(
-                child: Semantics(
-                  label:
-                      '${DateFormat.EEEE(locale).format(DateTime(2024, 1, 1 + i))}'
-                      ', ${done ? l10n.stateDone : l10n.stateNotDone}',
-                  excludeSemantics: true,
-                  child: Column(
-                    children: [
-                      Icon(
-                        done ? AppIcons.done : AppIcons.notDone,
-                        size: 32,
-                        color: done ? c.brandText : c.controlBorder,
-                      ),
-                      const SizedBox(height: AppSpacing.xs),
-                      Text(
-                        DateFormat.EEEEE(locale)
-                            .format(DateTime(2024, 1, 1 + i)),
-                        style: context.text.labelMedium,
-                      ),
-                    ],
+                child: AppEntrance(
+                  order: i,
+                  child: Semantics(
+                    label:
+                        '${DateFormat.EEEE(locale).format(DateTime(2024, 1, 1 + i))}'
+                        ', ${done ? l10n.stateDone : l10n.stateNotDone}',
+                    excludeSemantics: true,
+                    child: Column(
+                      children: [
+                        Icon(
+                          done ? AppIcons.done : AppIcons.notDone,
+                          size: 32,
+                          color: done ? c.brandText : c.controlBorder,
+                        ),
+                        const SizedBox(height: AppSpacing.xs),
+                        Text(
+                          DateFormat.EEEEE(locale)
+                              .format(DateTime(2024, 1, 1 + i)),
+                          style: context.text.labelMedium,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),

@@ -306,6 +306,23 @@ describe('reminders, insights and mentor', () => {
       expect(body.points).toEqual([{ date: `${year}-01-01`, mood: 'sad' }]);
       expect(body.summary).toEqual({ sad: 1 });
     });
+
+    it('gives the moods of the whole diary, without asking the AI', async () => {
+      const user = await register(app);
+      const other = await register(app);
+      await addEntry(db, user.id, {
+        date: '2019-03-04',
+        text: 'a',
+        mood: 'calm',
+      });
+      await addEntry(db, user.id, { date: today, text: 'b', mood: 'happy' });
+      await addEntry(db, other.id, { date: today, text: 'c', mood: 'sad' });
+      const { body } = await user
+        .call('get', 'mood?period=all_time')
+        .expect(200);
+      expect(body.summary).toEqual({ calm: 1, happy: 1 });
+      await user.call('get', 'insights?period=all_time').expect(400);
+    });
   });
 
   describe('mentor', () => {

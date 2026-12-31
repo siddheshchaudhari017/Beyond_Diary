@@ -81,6 +81,22 @@ final moodProvider = FutureProvider.autoDispose.family<Map<int, Mood>, Period>((
   };
 });
 
+/// The mood most recorded days ended with, over the whole diary.
+final overallMoodProvider = FutureProvider.autoDispose<Feeling?>((ref) async {
+  ref.watch(diaryChangesProvider);
+  final json = await ref.watch(apiClientProvider).get('mood?period=all_time');
+  final counts = json['summary'] as Map<String, dynamic>;
+  Feeling? most;
+  var highest = 0;
+  for (final MapEntry(:key, :value) in counts.entries) {
+    if (value case final int count when count > highest) {
+      highest = count;
+      most = Feeling.from(key);
+    }
+  }
+  return most;
+});
+
 enum MentorReplyKind { answer, tooLittle, support }
 
 typedef MentorReply = ({

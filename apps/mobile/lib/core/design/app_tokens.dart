@@ -40,6 +40,14 @@ abstract final class AppSizes {
 abstract final class AppMotion {
   static const Duration _quick = Duration(milliseconds: 150);
 
+  /// Turned off in tests, which wait until nothing moves any more.
+  @visibleForTesting
+  static bool endless = true;
+
+  /// Whether movement that never ends may run, such as fire or breathing.
+  static bool alive(BuildContext context) =>
+      endless && !MediaQuery.disableAnimationsOf(context);
+
   /// Zero when the user has asked the phone to reduce motion.
   static Duration quick(BuildContext context) =>
       MediaQuery.disableAnimationsOf(context) ? Duration.zero : _quick;

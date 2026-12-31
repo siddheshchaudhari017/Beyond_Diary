@@ -27,7 +27,7 @@ Request and response formats are defined in [08-api-documentation.md](../02-desi
 | Biography | `GET /biography`; chapter list, read and edit; `POST /biography/regenerate` | 10 | Completed |
 | Jobs | `GET /jobs/{id}` | 10 | Completed |
 | Devices | `PUT`, `DELETE /devices/push-token` | 11 | Completed; no app uses it yet |
-| Insights | `GET /insights`, `GET /mood`, `POST /mentor/messages` | 12 | Completed; 503 without an AI key |
+| Insights | `GET /insights`, `GET /mood` (also `period=all_time`), `POST /mentor/messages` | 12 | Completed; 503 without an AI key |
 | Billing | `POST /billing/verify`, `GET /billing/entitlement` | 13 | Test purchases only |
 | Export | `POST /biography/export`, `GET /biography/exports/{id}` | 13 | Completed |
 | Privacy | `POST /me/export-data`, `GET /me/export-data/{id}`, `DELETE /me` | 13 | Completed |

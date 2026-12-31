@@ -152,7 +152,20 @@ class _Explore extends StatelessWidget {
                   onTap: () => context.push(path),
                   child: Column(
                     children: [
-                      Icon(icon, size: 32, color: context.colors.brandText),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: context.colors.levelSurface,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(AppSpacing.lg),
+                          child: Icon(
+                            icon,
+                            size: 44,
+                            color: context.colors.brandText,
+                          ),
+                        ),
+                      ),
                       const SizedBox(height: AppSpacing.sm),
                       Text(
                         label,

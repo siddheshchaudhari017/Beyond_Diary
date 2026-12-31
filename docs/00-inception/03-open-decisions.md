@@ -64,6 +64,7 @@
 | D-51 | Movie and podcast | Both play on the device: an animated recap, and the phone's own reading voice. No video is generated and nothing is sent to another company (OD-26) | 31 Dec 2026 |
 | D-52 | Deleting an account | Access ends at once. The worker removes files and rows for good after about 20 minutes, when old upload links can no longer work (D-24). Backups keep copies until they expire | 31 Dec 2026 |
 | D-53 | Home shortcuts | "Explore your story" below Today's Progress (OD-28) | 31 Dec 2026 |
+| D-54 | Journey tab | By the owner's picture: the Journal tab is now a road called Journey. One yellow sign for each day, newest first, three in view, and a boy whose face shows the mood of that day. Days without a mood are not guessed. Replaces board screen 7, which stays as a list for screen readers, very large text and very low screens. The numbers below show the *latest* milestone, because nothing in the diary says which one is the biggest | 31 Dec 2026 |
 | D-34 | Schema and API corrections | DB-01 to DB-11 and API-G1 to API-G11 in `docs/08-project-management/` | 31 Dec 2026 |
 
 D-13, D-14a and D-29 to D-34 were recommended in the Sprint 0 report and are recorded as accepted by the owner's instruction to start Sprint 1. D-35 to D-37 were recommended and are recorded as accepted by the owner's instruction to use the best suitable answers. D-44, D-46 and D-48 to D-53 follow the same instruction. The owner can still change any of them.

@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Journey road: 31 December 2026
+
+**Added**
+- The Journal tab is now Journey: a road with a sign for each day. Scrolling brings earlier days closer, and a boy with a face for each of the nine moods points at the open one (D-54). Without an entry today there is a Today sign; the first day ends at a green Start sign.
+- `GET /v1/mood` accepts `period=all_time`, for the overall mood. It never asks the AI.
+- A moving fire on the streak page that flares up when touched.
+
+**Changed**
+- Larger pictures and icons on Home.
+- "Save as PDF" is a golden Premium card that opens the Premium page.
+
 ### Sprints 6 to 16: 31 December 2026
 
 **Added**

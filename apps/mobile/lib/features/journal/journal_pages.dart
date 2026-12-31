@@ -8,13 +8,16 @@ import 'package:beyond_diary/core/design/components/app_status_view.dart';
 import 'package:beyond_diary/core/design/components/async_view.dart';
 import 'package:beyond_diary/core/design/error_text.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
+import 'package:beyond_diary/features/insights/insights.dart';
 import 'package:beyond_diary/features/journal/journal_views.dart';
+import 'package:beyond_diary/features/journal/journey_view.dart';
+import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The Journal tab.
+/// The Journey tab.
 class JournalPage extends ConsumerStatefulWidget {
   const JournalPage({super.key});
 
@@ -31,24 +34,28 @@ class _JournalPageState extends ConsumerState<JournalPage> {
     final provider = journalProvider(_bookmarksOnly);
     final loaded = ref.watch(provider);
     final pages = loaded.value;
-    return TimelineView(
+    void bookmarks(bool value) => setState(() => _bookmarksOnly = value);
+    void loadMore() => ref.read(provider.notifier).loadMore();
+    Future<void> refresh() async {
+      try {
+        ref.invalidate(provider);
+        await ref.read(provider.future);
+      } on Object {
+        // The entries already shown stay.
+      }
+    }
+
+    final list = TimelineView(
       entries: pages?.entries ?? const [],
       onEntry: (entry) => context.push(AppRoutes.entry(entry.id)),
       onSearch: () => context.push(AppRoutes.search),
       onCalendar: () => context.push(AppRoutes.calendar),
       bookmarksOnly: _bookmarksOnly,
-      onBookmarksOnly: (value) => setState(() => _bookmarksOnly = value),
+      onBookmarksOnly: bookmarks,
       onNearEnd: () {
-        if (pages?.error == null) ref.read(provider.notifier).loadMore();
+        if (pages?.error == null) loadMore();
       },
-      onRefresh: () async {
-        try {
-          ref.invalidate(provider);
-          await ref.read(provider.future);
-        } on Object {
-          // The entries already shown stay.
-        }
-      },
+      onRefresh: refresh,
       status: pages == null
           ? AsyncView(
               value: loaded,
@@ -67,6 +74,48 @@ class _JournalPageState extends ConsumerState<JournalPage> {
           : pages.loading
           ? const AppStatusView.loading()
           : null,
+    );
+    if (pages == null || (_bookmarksOnly && pages.entries.isEmpty)) return list;
+
+    final now = DateTime.now();
+    final milestones = ref.watch(milestonesProvider).value;
+    return JourneyView(
+      // Another list starts at its own first sign.
+      key: ValueKey(_bookmarksOnly),
+      stops: JourneyStop.from(
+        pages.entries,
+        today: _bookmarksOnly ? null : DateTime(now.year, now.month, now.day),
+        end: pages.error != null
+            ? JourneyEnd.error
+            : pages.cursor != null
+            ? JourneyEnd.loading
+            : pages.entries.isEmpty
+            ? JourneyEnd.none
+            : JourneyEnd.start,
+      ),
+      stats: (
+        memories: ref.watch(profileProvider).value?.entries,
+        mood: ref.watch(overallMoodProvider).value,
+        milestone: milestones?.firstOrNull?.title,
+      ),
+      actions: journeyActions(
+        l10n,
+        onSearch: () => context.push(AppRoutes.search),
+        onCalendar: () => context.push(AppRoutes.calendar),
+        bookmarksOnly: _bookmarksOnly,
+        onBookmarksOnly: bookmarks,
+      ),
+      list: list,
+      onEntry: (entry) => context.push(AppRoutes.entry(entry.id)),
+      onWrite: () => context.push(AppRoutes.capture),
+      onMood: () => context.push(AppRoutes.mood),
+      onMilestones: () => context.push(AppRoutes.milestones),
+      onRetry: loadMore,
+      problem: pages.error == null ? null : errorText(l10n, pages.error),
+      onNearEnd: () {
+        if (pages.error == null) loadMore();
+      },
+      onRefresh: refresh,
     );
   }
 

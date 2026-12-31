@@ -34,7 +34,7 @@ Updated: 31 December 2026. Branch: `feature/sprint-9-search` (holds Sprints 9 to
 | 13 Premium | 4/6 | Real store receipts, renewals, refunds: not built |
 | 15 Quality, 16 Deployment | 1/5, 0/5 | Phones, targets, people, a host |
 
-Last test run: Flutter 483 passed; API 86 unit, 16 endpoint and 107 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
+Last test run: Flutter 494 passed; API 86 unit, 16 endpoint and 108 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
 
 ## Waiting for the owner
 
@@ -68,6 +68,7 @@ Last test run: Flutter 483 passed; API 86 unit, 16 endpoint and 107 database pas
 | `apps/mobile/lib/features/home/`, `profile/` | Home and Profile, from `GET /v1/me` |
 | `apps/mobile/lib/features/onboarding/`, `settings/` | First start; preferences, pickers, reminder, privacy, help, about |
 | `apps/mobile/lib/features/{capture,journal,progress}/` | Recording, preview, saving; journal, calendar, milestones; streak and badges. `*_views.dart` only draw |
+| `journal/journey_{view,road,boy}.dart`, `progress/living_flame.dart`, `premium/premium_card.dart` | In `features/`: the Journey road (D-54), fire, golden Premium card; all drawn in code |
 | `apps/mobile/lib/features/book/` | Reader: `page_curl.dart`, `paginator.dart`, `reader.dart`; data in `book.dart` |
 | `apps/mobile/lib/features/{search,insights,premium,magical}/` | Search; insights, mood, mentor; Premium, PDF, data export; time machine, letters, movie, podcast |
 | `apps/mobile/lib/core/device/` | Microphone, photos, files, share sheet, reading voice; fakes in `test/support/fake_device.dart` |
@@ -103,6 +104,7 @@ Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/0
 - In a wide browser the app is shown in a phone frame (`phone_frame.dart`)
 - Themes: `cartoon` (default, D-47), `light` (board 2) and `dark`. `NightScope` marks the parts that stay navy in Light. Raw colours only in `app_colors.dart`, enforced by a test
 - Preferences are saved on the server; a choice shows only after it is saved (D-44)
+- The Journal tab is called Journey and is a road; `TimelineView` is its fallback list (D-54)
 - Onboarding shows once per phone installation, but on the website at every visit until signed in and after logging out (D-45)
 - New screens reuse the shared components and meet the ten Playbook points (UI guide section 7)
 
@@ -139,9 +141,9 @@ S:/dev/pg/Library/bin/pg_ctl -D S:/dev/pg-data -l S:/dev/pg-data/server.log star
 - Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`. Material is a separate package in this Flutter version.
 - The API uses ES modules: local imports end in `.js`.
 - `nest-cli.json` keeps `deleteOutDir` off, because the API and worker watch modes share `dist`.
-- In a bottom bar, `Center` and `Column` fill the screen unless given `heightFactor: 1` or `MainAxisSize.min`.
 - Flutter's contrast check can misread thin small text. Use `titleSmall` or `titleMedium`; the palette test has the exact values.
-- `psql` on Windows ignores options written after the address.
+- Movement that never ends must ask `AppMotion.alive`; tests turn it off, or `pumpAndSettle` never returns.
+- A `CustomPaint` with a painter catches touches unless its `hitTest` returns false.
 - On the website the speech plugin ignores new words until the old ones have ended; `speaker.dart` waits.
 - Memory is short: never run two Flutter compilers together, and never run a Flutter build and the database tests together. PostgreSQL crashed once from this.
 - The preview at `S:/dev/beyond-diary-web-preview` is a copy. After app changes, copy `lib`, `assets`, `pubspec.*` and `l10n.yaml` there and run `flutter build web --profile --no-wasm-dry-run --dart-define=API_BASE_URL=http://localhost:3000`.

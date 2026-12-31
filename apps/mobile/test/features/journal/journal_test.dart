@@ -1,6 +1,12 @@
 import 'package:beyond_diary/core/design/app_icons.dart';
+import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/core/design/components/entry_card.dart';
+import 'package:beyond_diary/features/journal/diary_options.dart';
+import 'package:beyond_diary/features/journal/journey_boy.dart';
+import 'package:beyond_diary/features/journal/journey_view.dart';
+import 'package:beyond_diary/features/progress/living_flame.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,66 +32,269 @@ void main() {
   Future<void> openJournal(WidgetTester tester) async {
     setScreen(tester, const Size(390, 844));
     await pumpApp(tester, api: api);
-    await tap(tester, find.text('Journal').last);
+    await tap(tester, find.text('Journey').last);
   }
+
+  String daysAgo(int days) {
+    final now = DateTime.now();
+    return DateTime.utc(
+      now.year,
+      now.month,
+      now.day - days,
+    ).toIso8601String().substring(0, 10);
+  }
+
+  /// One push with a finger, long enough for the next sign only.
+  Future<void> earlier(WidgetTester tester) async {
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -110));
+    await tester.pumpAndSettle(const Duration(milliseconds: 50));
+  }
+
+  /// Everything on the road is always in view, so nothing has to scroll.
+  Future<void> touch(WidgetTester tester, Finder what) async {
+    await tester.tap(what);
+    await tester.pumpAndSettle(const Duration(milliseconds: 50));
+  }
+
+  Finder signs() => find.byWidgetPredicate(
+    (widget) => widget.runtimeType.toString() == '_Sign',
+  );
+
+  testWidgets('today comes first and every push shows an earlier day', (
+    tester,
+  ) async {
+    for (var i = 0; i < 5; i++) {
+      api.addEntry('$i', date: daysAgo(i * 2), title: 'Day number $i');
+    }
+    await openJournal(tester);
+    expect(signs(), findsNWidgets(3));
+    for (var i = 0; i < 5; i++) {
+      expect(find.text('Day number $i'), findsOneWidget);
+      if (i > 0) expect(find.text('Day number ${i - 1}'), findsNothing);
+      await earlier(tester);
+    }
+    expect(find.text('This is where it all began'), findsOneWidget);
+    await touch(tester, find.text('Back to the newest day'));
+    expect(find.text('Day number 0'), findsOneWidget);
+
+    await touch(tester, find.text('Read more'));
+    expect(find.byTooltip('Delete'), findsOneWidget);
+  });
+
+  testWidgets('touching a sign ahead walks there', (tester) async {
+    for (var i = 0; i < 4; i++) {
+      api.addEntry('$i', date: daysAgo(i), title: 'Day number $i');
+    }
+    await openJournal(tester);
+    // The farthest sign is drawn first.
+    await touch(tester, signs().first);
+    expect(find.text('Day number 2'), findsOneWidget);
+  });
+
+  testWidgets('a wheel comes to rest at a sign', (tester) async {
+    for (var i = 0; i < 4; i++) {
+      api.addEntry('$i', date: daysAgo(i), title: 'Day number $i');
+    }
+    await openJournal(tester);
+    final wheel = TestPointer(1, PointerDeviceKind.mouse)
+      ..hover(tester.getCenter(find.byType(CustomScrollView)));
+    await tester.sendEventToBinding(wheel.scroll(const Offset(0, 53)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 50));
+    expect(find.text('Day number 1'), findsOneWidget);
+    final scroll = tester.state<ScrollableState>(
+      find.descendant(
+        of: find.byType(CustomScrollView),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    expect(scroll.position.pixels % 150, 0);
+  });
+
+  testWidgets('a day with several entries has one sign and shows each', (
+    tester,
+  ) async {
+    api
+      ..addEntry('1', date: daysAgo(0), title: 'In the evening', mood: 'sad')
+      ..addEntry('2', date: daysAgo(0), title: 'In the morning')
+      ..addEntry('3', date: daysAgo(1), title: 'The day before');
+    await openJournal(tester);
+    expect(find.text('In the evening'), findsOneWidget);
+    expect(find.text('Sad'), findsOneWidget);
+    expect(find.text('In the morning'), findsNothing);
+    await touch(tester, find.text('1 of 2'));
+    expect(find.text('In the morning'), findsOneWidget);
+    expect(find.text('2 of 2'), findsOneWidget);
+    await earlier(tester);
+    expect(find.text('The day before'), findsOneWidget);
+  });
+
+  testWidgets('a day without an entry still has its sign today', (
+    tester,
+  ) async {
+    api.addEntry('1', date: daysAgo(3), title: 'Three days ago');
+    await openJournal(tester);
+    expect(find.textContaining('Nothing written yet today.'), findsOneWidget);
+    await earlier(tester);
+    expect(find.text('Three days ago'), findsOneWidget);
+    expect(find.text('Happy'), findsOneWidget);
+  });
 
   testWidgets('scrolling loads every entry once (API-17)', (tester) async {
     for (var i = 0; i < 45; i++) {
-      api.addEntry('$i', title: 'Entry number $i');
+      api.addEntry('$i', date: daysAgo(i), title: 'Entry number $i');
     }
     await openJournal(tester);
-    final last = find.text('Entry number 44');
-    await tester.scrollUntilVisible(
-      last,
-      400,
-      scrollable: find
-          .descendant(
-            of: find.byType(CustomScrollView),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
-    expect(last, findsOneWidget);
+    for (var i = 0; i < 12; i++) {
+      await tester.fling(
+        find.byType(CustomScrollView),
+        const Offset(0, -400),
+        3000,
+      );
+      await tester.pumpAndSettle(const Duration(milliseconds: 50));
+    }
+    expect(find.text('This is where it all began'), findsOneWidget);
     expect(
-      [for (final r in api.sent('entries')) r.query['cursor']],
+      [
+        for (final r in api.sent('entries'))
+          if (r.query['date'] == null) r.query['cursor'],
+      ],
       [null, '20', '40'],
     );
   });
 
   testWidgets('a failed next page can be tried again', (tester) async {
     for (var i = 0; i < 25; i++) {
-      api.addEntry('$i', title: 'Entry number $i');
+      api.addEntry('$i', date: daysAgo(i), title: 'Entry number $i');
     }
     await openJournal(tester);
     api.offline = true;
-    await tester.fling(
-      find.byType(EntryCard).first,
-      const Offset(0, -4000),
-      6000,
-    );
-    await tester.pumpAndSettle();
+    Future<void> toTheEnd() async {
+      for (var i = 0; i < 6; i++) {
+        await tester.fling(
+          find.byType(CustomScrollView),
+          const Offset(0, -400),
+          3000,
+        );
+        await tester.pumpAndSettle(const Duration(milliseconds: 50));
+      }
+    }
+
+    await toTheEnd();
     expect(find.text('Could not load older entries'), findsOneWidget);
     api.offline = false;
     await tap(tester, find.text('Try again'));
-    await tester.fling(
-      find.byType(EntryCard).last,
-      const Offset(0, -4000),
-      6000,
-    );
-    await tester.pumpAndSettle();
-    expect(find.text('Entry number 24'), findsOneWidget);
+    expect(find.text('Entry number 20'), findsOneWidget);
+    await toTheEnd();
+    expect(find.text('This is where it all began'), findsOneWidget);
   });
 
   testWidgets('an empty journal invites to write; bookmarks explain', (
     tester,
   ) async {
     await openJournal(tester);
-    expect(find.text('Your journey starts here'), findsOneWidget);
+    expect(find.textContaining('Your road starts here.'), findsOneWidget);
+    expect(find.text('Soon'), findsNWidgets(2));
     await tap(tester, find.byTooltip('Bookmarks only'));
     expect(find.text('No bookmarks yet'), findsOneWidget);
     await tap(tester, find.byTooltip('Bookmarks only'));
     await tap(tester, find.text('Write an entry'));
     expect(find.text('How was your day?'), findsOneWidget);
+  });
+
+  testWidgets('the numbers below the road come from the server', (
+    tester,
+  ) async {
+    api
+      ..addEntry('1', date: daysAgo(0))
+      ..user['stats'] = {
+        'entries': 64,
+        'entriesToday': 1,
+        'streak': 1,
+        'milestones': 1,
+      }
+      ..on(
+        'mood',
+        (_) => (
+          200,
+          {
+            'points': <Object?>[],
+            'summary': {'sad': 2, 'calm': 5},
+          },
+        ),
+      )
+      ..on(
+        'milestones',
+        (_) => (
+          200,
+          {
+            'items': [
+              {'id': 'm', 'title': 'Got placed', 'occurredOn': '2026-05-25'},
+            ],
+          },
+        ),
+      );
+    await openJournal(tester);
+    expect(find.text('64'), findsOneWidget);
+    expect(find.text('Mostly Calm'), findsOneWidget);
+    expect(api.sent('mood').single.query['period'], 'all_time');
+    await touch(tester, find.text('Got placed'));
+    expect(find.text('Your milestones'), findsOneWidget);
+  });
+
+  testWidgets('a screen reader and very large text get a plain list', (
+    tester,
+  ) async {
+    api
+      ..addEntry('1', date: daysAgo(0), title: 'First words')
+      ..addEntry('2', date: daysAgo(1), title: 'Second words');
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await openJournal(tester);
+    expect(find.byType(EntryCard), findsNWidgets(2));
+    expect(signs(), findsNothing);
+  });
+
+  testWidgets('the road and the fire live, and stop for reduced motion', (
+    tester,
+  ) async {
+    AppMotion.endless = true;
+    addTearDown(() => AppMotion.endless = false);
+    final stops = JourneyStop.from(
+      const [],
+      today: DateTime(2026, 5, 25),
+      end: JourneyEnd.none,
+    );
+    Widget road() => JourneyView(
+      stops: stops,
+      stats: (memories: null, mood: null, milestone: null),
+      actions: const [],
+      list: const SizedBox(),
+      onEntry: (_) {},
+      onWrite: () {},
+      onMood: () {},
+      onMilestones: () {},
+      onRetry: () {},
+    );
+    setScreen(tester, const Size(390, 844));
+    for (final child in [
+      road(),
+      const Scaffold(body: LivingFlame(power: 1, label: 'Fire')),
+    ]) {
+      await pumpThemed(tester, child, fullPage: true);
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.binding.hasScheduledFrame, isTrue);
+      await pumpThemed(tester, child, fullPage: true, reduceMotion: true);
+      await tester.pumpAndSettle();
+      expect(tester.binding.hasScheduledFrame, isFalse);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  test('every feeling gives the boy a face of his own', () {
+    final faces = {
+      for (final feeling in [...Feeling.values, null]) faceNameForTest(feeling),
+    };
+    expect(faces.length, Feeling.values.length + 1);
   });
 
   testWidgets('no connection shows an error with a way back', (tester) async {
@@ -94,10 +303,11 @@ void main() {
     api
       ..offline = true
       ..addEntry('1');
-    await tap(tester, find.text('Journal').last);
+    await tap(tester, find.text('Journey').last);
     expect(find.text('Could not load your entries'), findsOneWidget);
     api.offline = false;
     await tap(tester, find.text('Try again'));
+    await earlier(tester);
     expect(find.text('A quiet day'), findsOneWidget);
   });
 
@@ -105,7 +315,8 @@ void main() {
       '(TC-09, TC-30, TC-36)', (tester) async {
     api.addEntry('1', photos: ['http://api.test/photo'], audioUrl: 'http://a');
     await openJournal(tester);
-    await tap(tester, find.text('A quiet day'));
+    await earlier(tester);
+    await touch(tester, find.text('Read more'));
     expect(find.text('Monday, May 25, 2026'), findsOneWidget);
     expect(find.text('my words for 1'), findsNothing);
     await tap(tester, find.text('Your original words'));
@@ -136,7 +347,7 @@ void main() {
     await tap(tester, find.byTooltip('Delete'));
     expect(find.text('Delete this entry?'), findsOneWidget);
     await tap(tester, find.text('Delete').last);
-    expect(find.text('Your journey starts here'), findsOneWidget);
+    expect(find.textContaining('Your road starts here.'), findsOneWidget);
     expect(api.entries, isEmpty);
   });
 

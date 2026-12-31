@@ -20,6 +20,7 @@ import 'package:beyond_diary/core/network/api_exception.dart';
 import 'package:beyond_diary/features/book/book.dart';
 import 'package:beyond_diary/features/book/reader.dart';
 import 'package:beyond_diary/features/book/reading_settings.dart';
+import 'package:beyond_diary/features/premium/premium_card.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -108,17 +109,11 @@ class BookView extends StatelessWidget {
                   return null;
                 },
         ),
-        const SizedBox(height: AppSpacing.sm),
-        AppButton(
-          label: l10n.bookSave,
-          style: AppButtonStyle.text,
-          icon: AppIcons.download,
-          onPressed: facts.chapters == 0
-              ? null
-              : () {
-                  onSave();
-                  return null;
-                },
+        const SizedBox(height: AppSpacing.lg),
+        PremiumCard(
+          title: l10n.bookSave,
+          body: l10n.premiumSaveBody,
+          onTap: facts.chapters == 0 ? null : onSave,
         ),
       ],
     );
@@ -240,7 +235,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
         _More.edit: AppIcons.edit,
         _More.share: AppIcons.share,
         _More.again: AppIcons.again,
-        _More.save: AppIcons.download,
+        _More.save: AppIcons.premium,
       },
       selected: null,
     );

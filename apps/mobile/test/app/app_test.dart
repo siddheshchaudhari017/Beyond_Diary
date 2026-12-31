@@ -41,7 +41,7 @@ void main() {
     );
 
     for (final (name, heading) in const [
-      ('Journal', 'Your journey'),
+      ('Journey', 'Your journey'),
       ('Book', 'Book'),
       ('Profile', 'Profile'),
     ]) {
@@ -56,7 +56,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester);
-    await tester.tap(find.text('Journal').last);
+    await tester.tap(find.text('Journey').last);
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Add entry'));
     await tester.pumpAndSettle();
@@ -100,14 +100,13 @@ void main() {
     testWidgets('${theme.name} other tabs', (tester) async {
       setScreen(tester, const Size(390, 844));
       await pumpApp(tester, api: using(theme));
-      for (final name in ['Journal', 'Book']) {
-        await tester.tap(find.text(name).last);
-        await tester.pumpAndSettle();
-        await expectLater(
-          find.byType(BeyondDiaryApp),
-          matchesGoldenFile('goldens/${name.toLowerCase()}_${theme.name}.png'),
-        );
-      }
+      // The Journey tab shows today's date; the gallery has its picture.
+      await tester.tap(find.text('Book').last);
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(BeyondDiaryApp),
+        matchesGoldenFile('goldens/book_${theme.name}.png'),
+      );
     }, tags: 'golden');
 
     testWidgets('${theme.name} tab screen', (tester) async {

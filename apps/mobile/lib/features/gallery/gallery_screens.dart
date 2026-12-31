@@ -12,7 +12,9 @@ import 'package:beyond_diary/features/insights/insights_views.dart';
 import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/features/journal/journal_views.dart';
+import 'package:beyond_diary/features/journal/journey_view.dart';
 import 'package:beyond_diary/features/progress/progress_views.dart';
+import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -184,13 +186,33 @@ class _SampleScreenPageState extends State<SampleScreenPage> {
       onView: () => _tapped('View entry'),
       onDone: () => _tapped('Done'),
     ),
-    SampleScreen.timeline => TimelineView(
-      entries: _entries,
+    SampleScreen.timeline => JourneyView(
+      stops: JourneyStop.from(
+        _entries,
+        today: DateTime(2026, 5, 25),
+        end: JourneyEnd.start,
+      ),
+      stats: (memories: 64, mood: Feeling.happy, milestone: 'Got placed'),
+      actions: journeyActions(
+        AppLocalizations.of(context),
+        onSearch: () => _tapped('Search'),
+        onCalendar: () => _tapped('Calendar'),
+        bookmarksOnly: _bookmarksOnly,
+        onBookmarksOnly: (value) => setState(() => _bookmarksOnly = value),
+      ),
+      list: TimelineView(
+        entries: _entries,
+        onEntry: (entry) => _tapped(entry.title),
+        onSearch: () => _tapped('Search'),
+        onCalendar: () => _tapped('Calendar'),
+        bookmarksOnly: _bookmarksOnly,
+        onBookmarksOnly: (value) => setState(() => _bookmarksOnly = value),
+      ),
       onEntry: (entry) => _tapped(entry.title),
-      onSearch: () => _tapped('Search'),
-      onCalendar: () => _tapped('Calendar'),
-      bookmarksOnly: _bookmarksOnly,
-      onBookmarksOnly: (value) => setState(() => _bookmarksOnly = value),
+      onWrite: () => _tapped('Write an entry'),
+      onMood: () => _tapped('Overall mood'),
+      onMilestones: () => _tapped('Latest milestone'),
+      onRetry: () => _tapped('Try again'),
     ),
     SampleScreen.calendar => CalendarView(
       month: _month,
