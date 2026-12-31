@@ -5,6 +5,7 @@ import type { Env } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
 import { EmailCodesService } from './modules/auth/email-codes.service.js';
 import { SendEmailCodeHandler } from './modules/auth/send-email-code.handler.js';
+import { CleanupService } from './modules/media/cleanup.service.js';
 import { HeartbeatService } from './modules/heartbeat/heartbeat.service.js';
 import { JobsModule } from './modules/jobs/jobs.module.js';
 
@@ -19,7 +20,7 @@ export class WorkerModule {
         AdaptersModule,
         JobsModule.forWorker([SendEmailCodeHandler], [EmailCodesService]),
       ],
-      providers: [HeartbeatService],
+      providers: [HeartbeatService, CleanupService],
     };
   }
 }

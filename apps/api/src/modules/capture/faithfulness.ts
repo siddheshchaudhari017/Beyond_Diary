@@ -1,0 +1,47 @@
+/**
+ * Checks AI output against the user's own words (document 10, section 9.2).
+ * Whatever has no support is left out, so it is never shown as a fact.
+ */
+const words = (text: string): string[] =>
+  text.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+
+// Too common to prove anything.
+const COMMON = new Set(
+  (
+    'a an and the of in on at to for from with by my your his her our their ' +
+    'i me we you he she it they is was were are be been had has have did do ' +
+    'this that first new day today got get went'
+  ).split(' '),
+);
+
+/** "completed", "completing" and "complete" count as the same word. */
+const stem = (word: string): string =>
+  word.length > 5 ? word.slice(0, 5) : word;
+
+export function isSupported(claim: string, source: string): boolean {
+  const known = new Set(words(source).map(stem));
+  const claimed = words(claim);
+  const telling = claimed.filter((word) => !COMMON.has(word));
+  const checked = telling.length > 0 ? telling : claimed;
+  if (checked.length === 0) return false;
+  const found = checked.filter((word) => known.has(stem(word))).length;
+  return found / checked.length >= 0.5;
+}
+
+export function isNamed(person: string, source: string): boolean {
+  const known = new Set(words(source));
+  const name = words(person).filter((word) => !COMMON.has(word));
+  return name.length > 0 && name.every((word) => known.has(word));
+}
+
+/** True when the polished text adds a name, a number or a lot of new text. */
+export function addsFacts(refined: string, source: string): boolean {
+  if (refined.length > source.length * 2 + 200) return true;
+  const known = new Set(words(source));
+  if ((refined.match(/\d+/g) ?? []).some((n) => !source.includes(n))) {
+    return true;
+  }
+  // A capital inside a sentence marks a name. "I" is not one.
+  const names = refined.match(/(?<=[\p{Ll},;:] )\p{Lu}[\p{L}\p{M}]+/gu) ?? [];
+  return names.some((name) => !known.has(name.toLowerCase()));
+}

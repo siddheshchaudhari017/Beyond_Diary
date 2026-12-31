@@ -17,6 +17,8 @@ const updateSchema = z
     timezone,
     // An empty tagline removes it.
     tagline: z.string().trim().max(80, 'Use at most 80 characters'),
+    /** A confirmed `profile_photo`. Null removes the photo. */
+    photoMediaId: z.uuid().nullable(),
   })
   .partial()
   .refine((value) => Object.keys(value).length > 0, 'Nothing to change');

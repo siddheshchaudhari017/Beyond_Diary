@@ -36,6 +36,17 @@ const schema = z
     R2_ACCESS_KEY_ID: optional(text),
     R2_SECRET_ACCESS_KEY: optional(text),
     R2_BUCKET: optional(text),
+    STORAGE_DIR: optional(text),
+    GROQ_LLM_MODEL: optional(text),
+    GROQ_SPEECH_MODEL: optional(text),
+    AI_TIMEOUT_MS: optional(count),
+    PREVIEW_TTL: optional(count),
+    SIGNED_URL_TTL: optional(count),
+    AUDIO_MAX_BYTES: optional(count),
+    PHOTO_MAX_BYTES: optional(count),
+    PHOTOS_PER_ENTRY: optional(count),
+    XP_PER_ENTRY: optional(count),
+    XP_PER_LEVEL: optional(count),
     JWT_ACCESS_TTL: optional(count),
     JWT_REFRESH_TTL: optional(count),
     EMAIL_CODE_TTL: optional(count),
@@ -100,6 +111,19 @@ const schema = z
     AUTH_RATE_LIMIT_PER_MINUTE: env.AUTH_RATE_LIMIT_PER_MINUTE ?? 10,
     RATE_LIMIT_PER_MINUTE: env.RATE_LIMIT_PER_MINUTE ?? 300,
     JOB_MAX_ATTEMPTS: env.JOB_MAX_ATTEMPTS ?? 3,
+    STORAGE_DIR:
+      env.STORAGE_DIR ?? join(import.meta.dirname, '../../../../.data/media'),
+    // Decided in D-30, D-29 and D-46. Changing them needs no new code.
+    GROQ_LLM_MODEL: env.GROQ_LLM_MODEL ?? 'openai/gpt-oss-120b',
+    GROQ_SPEECH_MODEL: env.GROQ_SPEECH_MODEL ?? 'whisper-large-v3',
+    AI_TIMEOUT_MS: env.AI_TIMEOUT_MS ?? 30_000,
+    PREVIEW_TTL: env.PREVIEW_TTL ?? 24 * 60 * 60,
+    SIGNED_URL_TTL: env.SIGNED_URL_TTL ?? 10 * 60,
+    AUDIO_MAX_BYTES: env.AUDIO_MAX_BYTES ?? 25 * 1024 * 1024,
+    PHOTO_MAX_BYTES: env.PHOTO_MAX_BYTES ?? 10 * 1024 * 1024,
+    PHOTOS_PER_ENTRY: env.PHOTOS_PER_ENTRY ?? 5,
+    XP_PER_ENTRY: env.XP_PER_ENTRY ?? 20,
+    XP_PER_LEVEL: env.XP_PER_LEVEL ?? 100,
   }));
 
 const REQUIRED_WHEN_DEPLOYED = [

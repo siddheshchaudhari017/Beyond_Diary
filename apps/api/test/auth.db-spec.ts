@@ -129,7 +129,7 @@ describe('accounts', () => {
         tagline: null,
         accountType: 'free',
         stats: { entries: 0, entriesToday: 0, streak: 0, milestones: 0 },
-        gamification: { level: 1, xp: 0, xpToNext: null },
+        gamification: { level: 1, xp: 0, xpToNext: 100 },
       });
       for (const table of ['preferences', 'biographies'] as const) {
         await expect(
@@ -523,7 +523,7 @@ describe('accounts', () => {
       expect(first.body).toEqual({
         language: 'en',
         biographyStyle: 'storytelling',
-        theme: 'light',
+        theme: 'cartoon',
         reminderTime: null,
         reminderSound: 'chime',
         emailReminders: true,

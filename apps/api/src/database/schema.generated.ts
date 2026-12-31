@@ -120,6 +120,8 @@ export interface FutureLetters {
 }
 
 export interface Gamification {
+  best_streak: Generated<number>;
+  early_entries: Generated<number>;
   last_entry_date: string | null;
   level: Generated<number>;
   streak: Generated<number>;

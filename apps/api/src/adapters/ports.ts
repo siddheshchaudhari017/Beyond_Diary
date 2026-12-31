@@ -20,6 +20,8 @@ export interface LlmPort {
     promptVersion: string,
     systemPrompt: string,
     userPayload: string,
+    /** JSON Schema the reply should follow. */
+    schema?: object,
   ): Promise<unknown>;
 }
 

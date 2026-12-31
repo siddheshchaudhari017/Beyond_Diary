@@ -2,13 +2,43 @@ import { Global, Module } from '@nestjs/common';
 import { ENV } from '../config/config.module.js';
 import type { Env } from '../config/env.js';
 import { MockIdentity } from './identity/mock-identity.js';
+import { GroqLlm, GroqSpeechToText } from './ai/groq.js';
+import { MissingLlm, MissingSpeechToText } from './ai/missing.js';
 import { SmtpMail } from './mail/smtp-mail.js';
-import { IDENTITY, MAIL } from './ports.js';
+import {
+  IDENTITY,
+  LLM,
+  MAIL,
+  OBJECT_STORAGE,
+  SPEECH_TO_TEXT,
+} from './ports.js';
+import { LocalStorage } from './storage/local-storage.js';
+import { R2Storage } from './storage/r2-storage.js';
 
 @Global()
 @Module({
   providers: [
     { provide: MAIL, useClass: SmtpMail },
+    {
+      provide: OBJECT_STORAGE,
+      inject: [ENV],
+      useFactory: (env: Env) =>
+        env.R2_ENDPOINT ? new R2Storage(env) : new LocalStorage(env),
+    },
+    {
+      provide: LLM,
+      inject: [ENV],
+      useFactory: (env: Env) =>
+        env.GROQ_API_KEY ? new GroqLlm(env) : new MissingLlm(),
+    },
+    {
+      provide: SPEECH_TO_TEXT,
+      inject: [ENV],
+      useFactory: (env: Env) =>
+        env.GROQ_API_KEY
+          ? new GroqSpeechToText(env)
+          : new MissingSpeechToText(),
+    },
     {
       provide: IDENTITY,
       inject: [ENV],
@@ -17,6 +47,6 @@ import { IDENTITY, MAIL } from './ports.js';
         env.SOCIAL_LOGIN === 'mock' ? new MockIdentity() : null,
     },
   ],
-  exports: [MAIL, IDENTITY],
+  exports: [MAIL, IDENTITY, OBJECT_STORAGE, LLM, SPEECH_TO_TEXT],
 })
 export class AdaptersModule {}

@@ -8,6 +8,9 @@ import type { Env } from './config/env.js';
 import { DatabaseModule } from './database/database.module.js';
 import { AuthModule } from './modules/auth/auth.module.js';
 import { HealthModule } from './modules/health/health.module.js';
+import { CaptureModule } from './modules/capture/capture.module.js';
+import { EntriesModule } from './modules/entries/entries.module.js';
+import { MediaModule } from './modules/media/media.module.js';
 import { UsersModule } from './modules/users/users.module.js';
 
 @Module({})
@@ -23,6 +26,9 @@ export class AppModule {
         HealthModule,
         AuthModule,
         UsersModule,
+        MediaModule.forRoot(env),
+        CaptureModule,
+        EntriesModule,
       ],
       providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
     };

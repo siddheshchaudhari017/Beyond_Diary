@@ -32,6 +32,7 @@
     "@nestjs/platform-express": "^12.8.0",
     "@nestjs/swagger": "^12.2.0",
     "@nestjs/throttler": "^6.8.0",
+    "aws4fetch": "^1.0.20",
     "jose": "^6.3.1",
     "kysely": "^0.29.10",
     "nodemailer": "^11.4.1",
@@ -39,6 +40,7 @@
     "pg-boss": "^12.44.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {

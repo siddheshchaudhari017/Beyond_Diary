@@ -20,11 +20,17 @@ export const testEnv = (settings: Record<string, string> = {}) =>
 export async function createTestApp(
   settings: Record<string, string> = {},
   controllers: Type[] = [],
+  /** Replaces outside services with fakes. */
+  fakes: [token: symbol, fake: object][] = [],
 ): Promise<INestApplication<App>> {
-  const module = await Test.createTestingModule({
+  const builder = Test.createTestingModule({
     imports: [AppModule.forRoot(testEnv(settings))],
     controllers,
-  }).compile();
+  });
+  for (const [token, fake] of fakes) {
+    builder.overrideProvider(token).useValue(fake);
+  }
+  const module = await builder.compile();
   const app = module.createNestApplication<INestApplication<App>>();
   setupApp(app);
   await app.init();

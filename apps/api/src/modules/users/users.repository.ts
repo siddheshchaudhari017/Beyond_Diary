@@ -1,12 +1,25 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
 import { AppError } from '../../common/app-error.js';
+import { OBJECT_STORAGE } from '../../adapters/ports.js';
+import type { ObjectStoragePort } from '../../adapters/ports.js';
+import { ENV } from '../../config/config.module.js';
+import type { Env } from '../../config/env.js';
+import {
+  currentStreak,
+  GamificationService,
+} from '../gamification/gamification.service.js';
 import { DATABASE } from '../../database/database.module.js';
 import type { Database } from '../../database/database.module.js';
 
 @Injectable()
 export class UsersRepository {
-  constructor(@Inject(DATABASE) private readonly db: Database) {}
+  constructor(
+    @Inject(DATABASE) private readonly db: Database,
+    @Inject(OBJECT_STORAGE) private readonly storage: ObjectStoragePort,
+    @Inject(ENV) private readonly env: Env,
+    private readonly gamification: GamificationService,
+  ) {}
 
   async profile(userId: string) {
     const user = await this.db
@@ -19,7 +32,9 @@ export class UsersRepository {
         'users.email_verified_at',
         'users.timezone',
         'users.tagline',
-        'gamification.level',
+        'users.photo_object_key',
+        'gamification.last_entry_date',
+        sql<string>`(now() AT TIME ZONE users.timezone)::date`.as('today'),
         'gamification.xp',
         'gamification.streak',
         eb
@@ -65,30 +80,55 @@ export class UsersRepository {
       displayName: user.display_name,
       timezone: user.timezone,
       tagline: user.tagline,
-      // Photos arrive with media upload in Sprint 6.
-      photoUrl: null,
+      photoUrl: user.photo_object_key
+        ? await this.storage.signDownload(
+            user.photo_object_key,
+            this.env.SIGNED_URL_TTL,
+          )
+        : null,
       accountType: user.premium ? 'premium' : 'free',
       stats: {
         entries: user.entries ?? 0,
         entriesToday: user.entries_today ?? 0,
-        streak: user.streak,
+        streak: currentStreak(user.streak, user.last_entry_date, user.today),
         milestones: user.milestones ?? 0,
       },
-      // The XP needed for each level is not decided yet (D-19).
-      gamification: { level: user.level, xp: user.xp, xpToNext: null },
+      gamification: this.gamification.level(user.xp),
     };
   }
 
   async update(
     userId: string,
-    changes: { displayName?: string; timezone?: string; tagline?: string },
+    changes: {
+      displayName?: string;
+      timezone?: string;
+      tagline?: string;
+      photoMediaId?: string | null;
+    },
   ): Promise<void> {
+    let photo: string | null | undefined;
+    if (changes.photoMediaId) {
+      const media = await this.db
+        .selectFrom('media_objects')
+        .select('object_key')
+        .where('id', '=', changes.photoMediaId)
+        .where('user_id', '=', userId)
+        .where('purpose', '=', 'profile_photo')
+        .where('status', '=', 'ready')
+        .executeTakeFirst();
+      if (!media) throw new AppError('NOT_FOUND', 'Not found');
+      photo = media.object_key;
+    } else {
+      photo = changes.photoMediaId;
+    }
+    // The cleanup job removes the photo that this replaces.
     await this.db
       .updateTable('users')
       .set({
         display_name: changes.displayName,
         timezone: changes.timezone,
         tagline: changes.tagline === '' ? null : changes.tagline,
+        photo_object_key: photo,
         updated_at: new Date(),
       })
       .where('id', '=', userId)
