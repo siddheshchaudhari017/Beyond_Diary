@@ -1,4 +1,5 @@
 import 'package:beyond_diary/app/router.dart';
+import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
@@ -40,6 +41,11 @@ class _LogInPageState extends ConsumerState<LogInPage>
 
   @override
   Widget build(BuildContext context) => AppPage(
+    action: AuthSwitch(
+      question: l10n.noAccount,
+      action: l10n.signUpAction,
+      onTap: () => context.go(AppRoutes.signUp),
+    ),
     children: [
       Form(
         key: formKey,
@@ -47,7 +53,11 @@ class _LogInPageState extends ConsumerState<LogInPage>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              AuthHeading(title: l10n.logInTitle, body: l10n.logInSubtitle),
+              AuthHeading(
+                title: l10n.logInTitle,
+                body: l10n.logInSubtitle,
+                art: AppArt.boyThinking,
+              ),
               FormErrorSlot(formError),
               AppTextField(
                 label: l10n.fieldEmail,
@@ -88,12 +98,6 @@ class _LogInPageState extends ConsumerState<LogInPage>
                 onPressed: _logIn,
               ),
               SocialSignIn(submit: submit),
-              const SizedBox(height: AppSpacing.lg),
-              AuthSwitch(
-                question: l10n.noAccount,
-                action: l10n.signUpAction,
-                onTap: () => context.go(AppRoutes.signUp),
-              ),
             ],
           ),
         ),

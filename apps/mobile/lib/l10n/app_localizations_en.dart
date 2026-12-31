@@ -52,12 +52,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stateBookmarked => 'Bookmarked';
 
   @override
-  String get sectionPendingTitle => 'Not built yet';
-
-  @override
-  String get sectionPendingBody => 'This section arrives in a later sprint.';
-
-  @override
   String get openGallery => 'Design gallery';
 
   @override
@@ -76,6 +70,7 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count day streak',
       one: '1 day streak',
+      zero: 'No streak yet',
     );
     return '$_temp0';
   }
@@ -263,4 +258,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnknown => 'Something went wrong. Try again';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hey, $name!';
+  }
+
+  @override
+  String get homeInvitation => 'Ready to write today\'s chapter?';
+
+  @override
+  String get homeStreakStart => 'Start one today';
+
+  @override
+  String get homeStreakContinue => 'Keep it up!';
+
+  @override
+  String get homeWrite => 'Write today\'s entry';
+
+  @override
+  String get homeJourney => 'View journey';
+
+  @override
+  String xpTotal(int xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String get statEntries => 'Entries';
+
+  @override
+  String get statStreak => 'Streak';
+
+  @override
+  String get statMilestones => 'Milestones';
+
+  @override
+  String get accountType => 'Account type';
+
+  @override
+  String get accountFree => 'Free';
+
+  @override
+  String get accountPremium => 'Premium';
+
+  @override
+  String get journalEmptyTitle => 'Your journey starts here';
+
+  @override
+  String get journalEmptyBody =>
+      'Your entries will appear here, day by day. Writing is not built yet.';
+
+  @override
+  String get bookEmptyTitle => 'Your life story';
+
+  @override
+  String get bookEmptyBody =>
+      'Your entries will grow into chapters here. The book is not built yet.';
+
+  @override
+  String get captureEmptyTitle => 'How was your day?';
+
+  @override
+  String get captureEmptyBody =>
+      'Soon you can speak or type your day here. This is not built yet.';
 }

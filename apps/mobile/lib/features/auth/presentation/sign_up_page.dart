@@ -48,6 +48,11 @@ class _SignUpPageState extends ConsumerState<SignUpPage>
 
   @override
   Widget build(BuildContext context) => AppPage(
+    action: AuthSwitch(
+      question: l10n.haveAccount,
+      action: l10n.logInAction,
+      onTap: () => context.go(AppRoutes.logIn),
+    ),
     children: [
       Form(
         key: formKey,
@@ -97,12 +102,6 @@ class _SignUpPageState extends ConsumerState<SignUpPage>
                 onPressed: _signUp,
               ),
               SocialSignIn(submit: submit),
-              const SizedBox(height: AppSpacing.lg),
-              AuthSwitch(
-                question: l10n.haveAccount,
-                action: l10n.logInAction,
-                onTap: () => context.go(AppRoutes.logIn),
-              ),
             ],
           ),
         ),

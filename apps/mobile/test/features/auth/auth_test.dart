@@ -22,6 +22,13 @@ void main() {
   Finder button(String label) => find.widgetWithText(AppButton, label);
 
   Future<void> tap(WidgetTester tester, String label) async {
+    if (button(label).evaluate().isEmpty) {
+      await tester.scrollUntilVisible(
+        button(label),
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+    }
     await tester.ensureVisible(button(label));
     await tester.pumpAndSettle();
     await tester.tap(button(label));
@@ -86,7 +93,7 @@ void main() {
       await tap(tester, 'Confirm');
       expect(find.byType(VerifyEmailPage), findsNothing);
       expect(find.text('Email confirmed'), findsOneWidget);
-      expect(find.text('Home'), findsWidgets);
+      expect(find.text('Hey, Asha!'), findsOneWidget);
     });
 
     testWidgets('mistakes are explained before anything is sent', (
@@ -170,7 +177,7 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tap(tester, 'Log in');
       expect(find.byType(LogInPage), findsNothing);
-      expect(find.text('Home'), findsWidgets);
+      expect(find.text('Hey, Asha!'), findsOneWidget);
     });
 
     testWidgets('pressing done twice sends one request', (tester) async {
@@ -195,13 +202,32 @@ void main() {
       expect(find.byType(LogInPage), findsNothing);
     });
 
+    testWidgets('Google is ignored while a login is running', (tester) async {
+      api
+        ..on('auth/login', (_) async {
+          await Future<void>.delayed(const Duration(seconds: 1));
+          return api.session();
+        })
+        ..on('auth/google', (_) => api.session());
+      await openLogIn(tester);
+      await fillLogIn(tester);
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.tap(find.byTooltip('Google'));
+      await tester.pumpAndSettle();
+      expect(api.sent('auth/google'), isEmpty);
+      expect(find.byType(LogInPage), findsNothing);
+    });
+
     for (final name in ['Google', 'Apple']) {
       testWidgets('the $name test account opens Home', (tester) async {
         final path = 'auth/${name.toLowerCase()}';
         api.on(path, (_) => api.session());
         await openLogIn(tester);
         expect(find.textContaining('test account'), findsOneWidget);
-        await tap(tester, name);
+        await tester.ensureVisible(find.byTooltip(name));
+        await tester.tap(find.byTooltip(name));
+        await tester.pumpAndSettle();
         expect(api.sent(path).single.body, {
           'idToken': 'mock-${name.toLowerCase()}',
           'timezone': 'Asia/Kolkata',
@@ -283,6 +309,9 @@ void main() {
           'displayName': 'Ravi Iyer',
           'email': 'ravi@example.com',
           'emailVerified': true,
+          'accountType': 'premium',
+          'stats': {'entries': 0, 'streak': 0, 'milestones': 0},
+          'gamification': {'level': 1, 'xp': 0},
         }
         ..on('me', (_) async {
           await Future<void>.delayed(const Duration(seconds: 2));
@@ -303,8 +332,6 @@ void main() {
         ..on('me', (_) => FakeApi.failure(401, 'UNAUTHENTICATED'))
         ..on('auth/refresh', (_) => FakeApi.failure(401, 'UNAUTHENTICATED'));
       await pumpApp(tester, api: api);
-      await tester.tap(find.text('Profile').last);
-      await tester.pumpAndSettle();
       expect(find.byType(LogInPage), findsOneWidget);
     });
 

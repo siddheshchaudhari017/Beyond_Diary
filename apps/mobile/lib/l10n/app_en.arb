@@ -14,13 +14,11 @@
   "stateLocked": "Locked",
   "stateUnlocked": "Unlocked",
   "stateBookmarked": "Bookmarked",
-  "sectionPendingTitle": "Not built yet",
-  "sectionPendingBody": "This section arrives in a later sprint.",
   "openGallery": "Design gallery",
   "themeLabel": "Theme",
   "themeCartoon": "Cartoon",
   "themeDark": "Dark",
-  "streakDays": "{count, plural, =1{1 day streak} other{{count} day streak}}",
+  "streakDays": "{count, plural, =0{No streak yet} =1{1 day streak} other{{count} day streak}}",
   "@streakDays": {
     "placeholders": {
       "count": {
@@ -124,5 +122,38 @@
   "errorCodeTooSoon": "Wait a little before asking for another code",
   "errorOffline": "Could not connect. Check your internet and try again",
   "errorTooMany": "Too many tries. Wait a minute and try again",
-  "errorUnknown": "Something went wrong. Try again"
+  "errorUnknown": "Something went wrong. Try again",
+  "homeGreeting": "Hey, {name}!",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeInvitation": "Ready to write today's chapter?",
+  "homeStreakStart": "Start one today",
+  "homeStreakContinue": "Keep it up!",
+  "homeWrite": "Write today's entry",
+  "homeJourney": "View journey",
+  "xpTotal": "{xp} XP",
+  "@xpTotal": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "statEntries": "Entries",
+  "statStreak": "Streak",
+  "statMilestones": "Milestones",
+  "accountType": "Account type",
+  "accountFree": "Free",
+  "accountPremium": "Premium",
+  "journalEmptyTitle": "Your journey starts here",
+  "journalEmptyBody": "Your entries will appear here, day by day. Writing is not built yet.",
+  "bookEmptyTitle": "Your life story",
+  "bookEmptyBody": "Your entries will grow into chapters here. The book is not built yet.",
+  "captureEmptyTitle": "How was your day?",
+  "captureEmptyBody": "Soon you can speak or type your day here. This is not built yet."
 }

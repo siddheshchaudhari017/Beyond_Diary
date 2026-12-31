@@ -1,5 +1,6 @@
 import 'package:beyond_diary/app/app.dart';
 import 'package:beyond_diary/core/config/public_config.dart';
+import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_theme.dart';
 import 'package:beyond_diary/core/design/theme_controller.dart';
 import 'package:beyond_diary/core/network/api_client.dart';
@@ -13,6 +14,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_api.dart';
+
+/// Pictures load outside the test clock, so load them before looking.
+Future<void> loadArt(WidgetTester tester) => tester.runAsync(() async {
+  final context = tester.element(find.byType(Navigator).first);
+  await Future.wait([
+    for (final art in AppArt.values) precacheImage(art.image, context),
+  ]);
+});
 
 void setScreen(WidgetTester tester, Size size) {
   tester.view.devicePixelRatio = 1;
@@ -56,6 +65,7 @@ Future<void> pumpApp(
       child: const BeyondDiaryApp(),
     ),
   );
+  await loadArt(tester);
   await tester.pumpAndSettle();
 }
 

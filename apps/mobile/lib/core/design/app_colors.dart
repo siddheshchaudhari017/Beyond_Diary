@@ -130,6 +130,15 @@ class AppColors extends ThemeExtension<AppColors> {
     colors: [brand, brandEnd],
   );
 
+  /// Lifts the main action off the page.
+  List<BoxShadow> get brandShadow => [
+    BoxShadow(
+      color: brandEnd.withValues(alpha: 0.28),
+      blurRadius: 14,
+      offset: const Offset(0, 5),
+    ),
+  ];
+
   @override
   AppColors copyWith() => this;
 
@@ -137,6 +146,14 @@ class AppColors extends ThemeExtension<AppColors> {
   @override
   AppColors lerp(AppColors? other, double t) =>
       t < 0.5 || other == null ? this : other;
+}
+
+/// Fixed by Google for its logo, in both themes.
+abstract final class GoogleColors {
+  static const blue = Color(0xFF4285F4);
+  static const green = Color(0xFF34A853);
+  static const yellow = Color(0xFFFBBC05);
+  static const red = Color(0xFFEA4335);
 }
 
 extension AppColorsContext on BuildContext {

@@ -7,16 +7,39 @@ class Profile {
     required this.name,
     required this.email,
     required this.emailVerified,
+    required this.premium,
+    required this.entries,
+    required this.streak,
+    required this.milestones,
+    required this.level,
+    required this.xp,
   });
 
-  Profile.fromJson(Map<String, dynamic> json)
-    : name = json['displayName'] as String,
-      email = json['email'] as String,
-      emailVerified = json['emailVerified'] as bool;
+  factory Profile.fromJson(Map<String, dynamic> json) {
+    final stats = json['stats'] as Map<String, dynamic>;
+    final progress = json['gamification'] as Map<String, dynamic>;
+    return Profile(
+      name: json['displayName'] as String,
+      email: json['email'] as String,
+      emailVerified: json['emailVerified'] as bool,
+      premium: json['accountType'] == 'premium',
+      entries: stats['entries'] as int,
+      streak: stats['streak'] as int,
+      milestones: stats['milestones'] as int,
+      level: progress['level'] as int,
+      xp: progress['xp'] as int,
+    );
+  }
 
   final String name;
   final String email;
   final bool emailVerified;
+  final bool premium;
+  final int entries;
+  final int streak;
+  final int milestones;
+  final int level;
+  final int xp;
 }
 
 /// The signed-in user. Loaded again after every sign-in or sign-out, so one

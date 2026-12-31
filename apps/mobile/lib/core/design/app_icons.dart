@@ -35,5 +35,6 @@ abstract final class AppIcons {
   static const language = Icons.language_rounded;
   static const theme = Icons.palette_outlined;
   static const logOut = Icons.logout_rounded;
+  static const apple = Icons.apple;
   static const code = Icons.pin_outlined;
 }

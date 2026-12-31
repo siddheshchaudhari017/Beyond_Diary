@@ -19,6 +19,9 @@ class FakeApi implements HttpClientAdapter {
     'displayName': 'Asha Rao',
     'email': 'asha@example.com',
     'emailVerified': true,
+    'accountType': 'free',
+    'stats': {'entries': 0, 'streak': 0, 'milestones': 0},
+    'gamification': {'level': 1, 'xp': 0, 'xpToNext': null},
   };
 
   void on(String path, FutureOr<FakeReply> Function(FakeRequest) reply) =>

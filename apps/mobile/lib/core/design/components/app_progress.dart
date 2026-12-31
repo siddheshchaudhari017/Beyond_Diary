@@ -1,3 +1,4 @@
+import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -58,27 +59,87 @@ class AppProgressRing extends StatelessWidget {
   }
 }
 
+/// A card with a picture standing on its lower edge, as on board screen 3.
+class _PictureCard extends StatelessWidget {
+  const _PictureCard({
+    required this.color,
+    required this.art,
+    required this.onTap,
+    required this.child,
+  });
+
+  final Color color;
+  final AppArt? art;
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    // Large text needs the whole width.
+    final roomy = MediaQuery.textScalerOf(context).scale(1) < 1.5;
+    return AppCard(
+      color: color,
+      onTap: onTap,
+      padding: EdgeInsets.zero,
+      child: Stack(
+        children: [
+          if (art != null && roomy)
+            PositionedDirectional(
+              end: 0,
+              top: AppSpacing.sm,
+              bottom: 0,
+              child: AppArtwork(
+                art!,
+                width: 112,
+                alignment: AlignmentDirectional.bottomEnd,
+              ),
+            ),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 112),
+            child: Padding(
+              padding: EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.lg,
+                AppSpacing.lg,
+                art != null && roomy ? 132 : AppSpacing.lg,
+                AppSpacing.lg,
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                heightFactor: 1,
+                child: child,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class StreakCard extends StatelessWidget {
   const StreakCard({
     required this.days,
     required this.message,
+    this.art,
     this.onTap,
     super.key,
   });
 
   final int days;
   final String message;
+  final AppArt? art;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return AppCard(
+    return _PictureCard(
       color: c.streakSurface,
+      art: art,
       onTap: onTap,
       child: Row(
         children: [
-          Icon(AppIcons.streak, size: 48, color: c.streak),
+          Icon(AppIcons.streak, size: 40, color: c.streak),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
@@ -103,24 +164,29 @@ class StreakCard extends StatelessWidget {
 class LevelCard extends StatelessWidget {
   const LevelCard({
     required this.level,
-    required this.title,
     required this.xp,
-    required this.xpGoal,
+    this.title,
+    this.xpGoal,
+    this.art,
     this.onTap,
     super.key,
   });
 
   final int level;
-  final String title;
   final int xp;
-  final int xpGoal;
+  final String? title;
+
+  /// Null until the points for each level are decided (D-19).
+  final int? xpGoal;
+  final AppArt? art;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return AppCard(
+    return _PictureCard(
       color: context.colors.levelSurface,
+      art: art,
       onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,11 +203,16 @@ class LevelCard extends StatelessWidget {
                 Icon(AppIcons.forward, color: context.colors.textSecondary),
             ],
           ),
-          Text(title, style: context.text.bodyMedium),
-          const SizedBox(height: AppSpacing.md),
-          AppProgressBar(current: xp, goal: xpGoal),
+          if (title != null) Text(title!, style: context.text.bodyMedium),
           const SizedBox(height: AppSpacing.sm),
-          Text(l10n.xpProgress(xp, xpGoal), style: context.text.labelMedium),
+          if (xpGoal case final goal?) ...[
+            AppProgressBar(current: xp, goal: goal),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+          Text(
+            xpGoal == null ? l10n.xpTotal(xp) : l10n.xpProgress(xp, xpGoal!),
+            style: context.text.labelMedium,
+          ),
         ],
       ),
     );

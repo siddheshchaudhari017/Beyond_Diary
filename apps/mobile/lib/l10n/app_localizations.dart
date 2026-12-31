@@ -175,18 +175,6 @@ abstract class AppLocalizations {
   /// **'Bookmarked'**
   String get stateBookmarked;
 
-  /// No description provided for @sectionPendingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Not built yet'**
-  String get sectionPendingTitle;
-
-  /// No description provided for @sectionPendingBody.
-  ///
-  /// In en, this message translates to:
-  /// **'This section arrives in a later sprint.'**
-  String get sectionPendingBody;
-
   /// No description provided for @openGallery.
   ///
   /// In en, this message translates to:
@@ -214,7 +202,7 @@ abstract class AppLocalizations {
   /// No description provided for @streakDays.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 day streak} other{{count} day streak}}'**
+  /// **'{count, plural, =0{No streak yet} =1{1 day streak} other{{count} day streak}}'**
   String streakDays(int count);
 
   /// No description provided for @levelNumber.
@@ -552,6 +540,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again'**
   String get errorUnknown;
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey, {name}!'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeInvitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to write today\'s chapter?'**
+  String get homeInvitation;
+
+  /// No description provided for @homeStreakStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start one today'**
+  String get homeStreakStart;
+
+  /// No description provided for @homeStreakContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it up!'**
+  String get homeStreakContinue;
+
+  /// No description provided for @homeWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write today\'s entry'**
+  String get homeWrite;
+
+  /// No description provided for @homeJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'View journey'**
+  String get homeJourney;
+
+  /// No description provided for @xpTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String xpTotal(int xp);
+
+  /// No description provided for @statEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get statEntries;
+
+  /// No description provided for @statStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Streak'**
+  String get statStreak;
+
+  /// No description provided for @statMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get statMilestones;
+
+  /// No description provided for @accountType.
+  ///
+  /// In en, this message translates to:
+  /// **'Account type'**
+  String get accountType;
+
+  /// No description provided for @accountFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get accountFree;
+
+  /// No description provided for @accountPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get accountPremium;
+
+  /// No description provided for @journalEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey starts here'**
+  String get journalEmptyTitle;
+
+  /// No description provided for @journalEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries will appear here, day by day. Writing is not built yet.'**
+  String get journalEmptyBody;
+
+  /// No description provided for @bookEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your life story'**
+  String get bookEmptyTitle;
+
+  /// No description provided for @bookEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your entries will grow into chapters here. The book is not built yet.'**
+  String get bookEmptyBody;
+
+  /// No description provided for @captureEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your day?'**
+  String get captureEmptyTitle;
+
+  /// No description provided for @captureEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Soon you can speak or type your day here. This is not built yet.'**
+  String get captureEmptyBody;
 }
 
 class _AppLocalizationsDelegate

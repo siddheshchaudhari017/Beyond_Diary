@@ -1,3 +1,6 @@
+import 'dart:math';
+
+import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -86,16 +89,22 @@ mixin AuthFormState<T extends ConsumerStatefulWidget> on ConsumerState<T> {
       (value ?? '').length == 6 ? null : l10n.errorCode;
 }
 
-/// Centred title and subtitle, as on board screen 2.
+/// Centred title, subtitle and round picture, as on board screen 2.
 class AuthHeading extends StatelessWidget {
-  const AuthHeading({required this.title, required this.body, super.key});
+  const AuthHeading({
+    required this.title,
+    required this.body,
+    this.art = AppArt.boyCelebrating,
+    super.key,
+  });
 
   final String title;
   final String body;
+  final AppArt art;
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xl),
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
     child: Column(
       children: [
         Semantics(
@@ -113,6 +122,26 @@ class AuthHeading extends StatelessWidget {
             color: context.colors.textSecondary,
           ),
           textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Container(
+          width: 112,
+          height: 112,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: context.colors.levelSurface,
+          ),
+          foregroundDecoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(color: context.colors.brandText, width: 1.5),
+          ),
+          padding: const EdgeInsets.only(top: AppSpacing.sm),
+          child: AppArtwork(
+            art,
+            fit: BoxFit.cover,
+            alignment: Alignment.topCenter,
+          ),
         ),
       ],
     ),
@@ -208,29 +237,37 @@ class SocialSignIn extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (kReleaseMode) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
-    Widget button(String label, SocialAccount account) => Expanded(
-      child: AppButton(
-        label: label,
-        style: AppButtonStyle.secondary,
-        onPressed: () => submit(
-          () => ref
-              .read(authControllerProvider.notifier)
-              .signInWithTestAccount(account),
-          messages: {ApiException.conflict: l10n.errorEmailOtherMethod},
-          validate: false,
-        ),
-      ),
-    );
+    Widget button(String label, Widget logo, SocialAccount account) =>
+        _RoundButton(
+          label: label,
+          onPressed: () => submit(
+            () => ref
+                .read(authControllerProvider.notifier)
+                .signInWithTestAccount(account),
+            messages: {ApiException.conflict: l10n.errorEmailOtherMethod},
+            validate: false,
+          ),
+          child: logo,
+        );
     return Column(
       children: [
         const SizedBox(height: AppSpacing.xl),
         Text(l10n.continueWith, style: context.text.bodyMedium),
         const SizedBox(height: AppSpacing.md),
         Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            button(l10n.socialGoogle, SocialAccount.google),
-            const SizedBox(width: AppSpacing.md),
-            button(l10n.socialApple, SocialAccount.apple),
+            button(
+              l10n.socialGoogle,
+              const CustomPaint(size: Size.square(22), painter: _GoogleLogo()),
+              SocialAccount.google,
+            ),
+            const SizedBox(width: AppSpacing.lg),
+            button(
+              l10n.socialApple,
+              Icon(AppIcons.apple, size: 28, color: context.colors.textPrimary),
+              SocialAccount.apple,
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -242,4 +279,99 @@ class SocialSignIn extends ConsumerWidget {
       ],
     );
   }
+}
+
+class _RoundButton extends StatefulWidget {
+  const _RoundButton({
+    required this.label,
+    required this.onPressed,
+    required this.child,
+  });
+
+  final String label;
+  final Future<void> Function() onPressed;
+  final Widget child;
+
+  @override
+  State<_RoundButton> createState() => _RoundButtonState();
+}
+
+class _RoundButtonState extends State<_RoundButton> {
+  bool _pending = false;
+
+  Future<void> _press() async {
+    setState(() => _pending = true);
+    await widget.onPressed();
+    if (mounted) setState(() => _pending = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Tooltip(
+      message: widget.label,
+      child: Semantics(
+        button: true,
+        enabled: !_pending,
+        child: Material(
+          color: c.surface,
+          shape: CircleBorder(side: BorderSide(color: c.controlBorder)),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: _pending ? null : _press,
+            child: SizedBox.square(
+              dimension: AppSizes.button,
+              child: Center(
+                child: _pending
+                    ? SizedBox.square(
+                        dimension: AppSizes.iconSmall,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: c.brandText,
+                        ),
+                      )
+                    : widget.child,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _GoogleLogo extends CustomPainter {
+  const _GoogleLogo();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final stroke = size.width * 0.2;
+    final ring = (Offset.zero & size).deflate(stroke / 2);
+    void arc(Color color, double from, double to) => canvas.drawArc(
+      ring,
+      from * pi / 180,
+      (to - from) * pi / 180,
+      false,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke,
+    );
+    arc(GoogleColors.green, 45, 150);
+    arc(GoogleColors.yellow, 148, 212);
+    arc(GoogleColors.red, 210, 318);
+    arc(GoogleColors.blue, 0, 47);
+    canvas.drawRect(
+      Rect.fromLTRB(
+        size.width / 2,
+        size.height / 2 - stroke / 2,
+        size.width * 0.985,
+        size.height / 2 + stroke / 2,
+      ),
+      Paint()..color = GoogleColors.blue,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GoogleLogo oldDelegate) => false;
 }

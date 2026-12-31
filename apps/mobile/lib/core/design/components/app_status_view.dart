@@ -1,3 +1,4 @@
+import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -9,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 class AppStatusView extends StatelessWidget {
   const AppStatusView.loading({super.key})
     : _kind = _Kind.loading,
+      art = null,
       icon = null,
       title = null,
       body = null,
@@ -16,13 +18,15 @@ class AppStatusView extends StatelessWidget {
       onAction = null;
 
   const AppStatusView.empty({
-    required IconData this.icon,
+    this.icon,
+    this.art,
     required String this.title,
     this.body,
     this.actionLabel,
     this.onAction,
     super.key,
-  }) : _kind = _Kind.empty;
+  }) : assert(icon != null || art != null, 'Give an icon or a picture'),
+       _kind = _Kind.empty;
 
   /// Say what failed in [title] and what the user can do in [body].
   const AppStatusView.error({
@@ -32,11 +36,15 @@ class AppStatusView extends StatelessWidget {
     super.key,
   }) : _kind = _Kind.error,
        icon = AppIcons.error,
+       art = null,
        actionLabel = null,
        onAction = onRetry;
 
   final _Kind _kind;
   final IconData? icon;
+
+  /// Shown instead of the icon.
+  final AppArt? art;
   final String? title;
   final String? body;
   final String? actionLabel;
@@ -67,7 +75,10 @@ class AppStatusView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 40, color: isError ? c.error : c.brandText),
+              if (art != null)
+                AppArtwork(art!, width: 240, height: 200)
+              else
+                Icon(icon, size: 40, color: isError ? c.error : c.brandText),
               const SizedBox(height: AppSpacing.lg),
               Text(
                 title!,

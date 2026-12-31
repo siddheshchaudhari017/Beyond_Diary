@@ -1,12 +1,12 @@
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
-import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Text field with a label that stays visible while typing.
+/// Text field. The label sits inside, as on the boards, and moves to the top
+/// edge while typing so it stays visible.
 class AppTextField extends StatefulWidget {
   const AppTextField({
     required this.label,
@@ -51,45 +51,35 @@ class _AppTextFieldState extends State<AppTextField> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ExcludeSemantics(
-          child: Text(widget.label, style: context.text.titleSmall),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        Semantics(
-          label: widget.label,
-          child: TextFormField(
-            controller: widget.controller,
-            validator: widget.validator,
-            obscureText: _hidden,
-            enableSuggestions: !widget.isPassword,
-            autocorrect: !widget.isPassword,
-            maxLines: widget.isPassword ? 1 : widget.maxLines,
-            keyboardType: widget.keyboardType,
-            textInputAction: widget.textInputAction,
-            autofillHints: widget.autofillHints,
-            inputFormatters: widget.inputFormatters,
-            onFieldSubmitted: widget.onSubmitted,
-            style: context.text.bodyLarge,
-            decoration: InputDecoration(
-              hintText: widget.hint,
-              errorText: widget.errorText,
-              prefixIcon: widget.icon == null ? null : Icon(widget.icon),
-              suffixIcon: widget.isPassword
-                  ? AppIconButton(
-                      icon: _hidden ? AppIcons.show : AppIcons.hide,
-                      label: _hidden
-                          ? l10n.actionShowPassword
-                          : l10n.actionHidePassword,
-                      onPressed: () => setState(() => _hidden = !_hidden),
-                    )
-                  : null,
-            ),
-          ),
-        ),
-      ],
+    return TextFormField(
+      controller: widget.controller,
+      validator: widget.validator,
+      obscureText: _hidden,
+      enableSuggestions: !widget.isPassword,
+      autocorrect: !widget.isPassword,
+      maxLines: widget.isPassword ? 1 : widget.maxLines,
+      keyboardType: widget.keyboardType,
+      textInputAction: widget.textInputAction,
+      autofillHints: widget.autofillHints,
+      inputFormatters: widget.inputFormatters,
+      onFieldSubmitted: widget.onSubmitted,
+      style: context.text.bodyLarge,
+      decoration: InputDecoration(
+        labelText: widget.label,
+        alignLabelWithHint: widget.maxLines != 1,
+        hintText: widget.hint,
+        errorText: widget.errorText,
+        prefixIcon: widget.icon == null ? null : Icon(widget.icon),
+        suffixIcon: widget.isPassword
+            ? AppIconButton(
+                icon: _hidden ? AppIcons.show : AppIcons.hide,
+                label: _hidden
+                    ? l10n.actionShowPassword
+                    : l10n.actionHidePassword,
+                onPressed: () => setState(() => _hidden = !_hidden),
+              )
+            : null,
+      ),
     );
   }
 }

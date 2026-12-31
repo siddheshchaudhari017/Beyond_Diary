@@ -63,6 +63,7 @@ flutter:
   generate: true
   assets:
     - assets/fonts/Figtree-OFL.txt
+    - assets/art/
   fonts:
     - family: Figtree
       fonts:

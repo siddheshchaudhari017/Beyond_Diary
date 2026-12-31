@@ -1,10 +1,11 @@
-import 'package:beyond_diary/core/design/app_icons.dart';
+import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/features/auth/application/auth_controller.dart';
 import 'package:beyond_diary/features/auth/presentation/log_in_page.dart';
 import 'package:beyond_diary/features/auth/presentation/reset_password_page.dart';
 import 'package:beyond_diary/features/auth/presentation/sign_up_page.dart';
 import 'package:beyond_diary/features/auth/presentation/verify_email_page.dart';
 import 'package:beyond_diary/features/gallery/gallery_page.dart';
+import 'package:beyond_diary/features/home/home_page.dart';
 import 'package:beyond_diary/features/profile/profile_page.dart';
 import 'package:beyond_diary/features/shell/app_shell.dart';
 import 'package:beyond_diary/features/shell/section_pending_page.dart';
@@ -60,14 +61,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.home,
-                builder: (context, _) => SectionPendingPage(
-                  title: AppLocalizations.of(context).navHome,
-                  icon: AppIcons.home,
-                  actionLabel: AppLocalizations.of(context).openGallery,
-                  onAction: kReleaseMode
-                      ? null
-                      : () => context.push(AppRoutes.gallery),
-                ),
+                builder: (_, _) => const HomePage(),
               ),
             ],
           ),
@@ -77,7 +71,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.journal,
                 builder: (context, _) => SectionPendingPage(
                   title: AppLocalizations.of(context).navJournal,
-                  icon: AppIcons.journal,
+                  art: AppArt.openBook,
+                  heading: AppLocalizations.of(context).journalEmptyTitle,
+                  body: AppLocalizations.of(context).journalEmptyBody,
                 ),
               ),
             ],
@@ -88,7 +84,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.book,
                 builder: (context, _) => SectionPendingPage(
                   title: AppLocalizations.of(context).navBook,
-                  icon: AppIcons.book,
+                  art: AppArt.bookCover,
+                  heading: AppLocalizations.of(context).bookEmptyTitle,
+                  body: AppLocalizations.of(context).bookEmptyBody,
                 ),
               ),
             ],
@@ -107,7 +105,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.capture,
         builder: (context, _) => SectionPendingPage(
           title: AppLocalizations.of(context).navAdd,
-          icon: AppIcons.add,
+          art: AppArt.boyThinking,
+          heading: AppLocalizations.of(context).captureEmptyTitle,
+          body: AppLocalizations.of(context).captureEmptyBody,
         ),
       ),
       GoRoute(path: AppRoutes.signUp, builder: (_, _) => const SignUpPage()),

@@ -79,6 +79,16 @@ ThemeData _buildTheme(AppColors c, Brightness brightness) {
       filled: true,
       fillColor: c.surface,
       hintStyle: text.bodyLarge?.copyWith(color: c.textSecondary),
+      labelStyle: text.bodyLarge?.copyWith(color: c.textSecondary),
+      floatingLabelStyle: WidgetStateTextStyle.resolveWith(
+        (states) => text.titleSmall!.copyWith(
+          color: states.contains(WidgetState.error)
+              ? c.error
+              : states.contains(WidgetState.focused)
+              ? c.brandText
+              : c.textSecondary,
+        ),
+      ),
       errorStyle: text.labelMedium?.copyWith(color: c.error),
       errorMaxLines: 3,
       prefixIconColor: c.textSecondary,
