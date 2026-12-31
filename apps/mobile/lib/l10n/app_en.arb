@@ -456,6 +456,7 @@
     }
   },
   "actionSave": "Save",
+  "actionHome": "Go to the start",
   "pageCream": "Cream",
   "pageWhite": "White",
   "pageSepia": "Sepia",

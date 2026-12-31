@@ -581,7 +581,7 @@ class _EditChapterFormState extends ConsumerState<_EditChapterForm> {
       });
       if (!mounted) return;
       showAppMessage(context, l10n.chapterSaved);
-      context.pop();
+      leave(context, AppRoutes.reader);
     } on ApiException catch (error) {
       if (mounted) setState(() => _error = errorText(l10n, error));
     }

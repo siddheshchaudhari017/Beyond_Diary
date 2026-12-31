@@ -218,7 +218,7 @@ class LetterPage extends ConsumerWidget {
             if (!sure) return;
             try {
               await ref.read(magicalProvider).deleteLetter(id);
-              if (context.mounted) context.pop();
+              if (context.mounted) leave(context, AppRoutes.letters);
             } on ApiException catch (error) {
               if (context.mounted) {
                 showAppMessage(context, errorText(l10n, error));
@@ -307,7 +307,7 @@ class _WriteLetterPageState extends ConsumerState<WriteLetterPage> {
       await ref.read(magicalProvider).writeLetter(body, _opens);
       if (!mounted) return;
       showAppMessage(context, l10n.letterSealed);
-      context.pop();
+      leave(context, AppRoutes.letters);
     } on ApiException catch (error) {
       if (!mounted) return;
       setState(

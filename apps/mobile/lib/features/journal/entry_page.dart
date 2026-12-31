@@ -58,7 +58,7 @@ class EntryPage extends ConsumerWidget {
       await editor.delete(id);
       if (!context.mounted) return;
       showAppMessage(context, l10n.entryDeleted);
-      context.pop();
+      leave(context, AppRoutes.journal);
     });
   }
 
@@ -364,7 +364,7 @@ class _EditEntryFormState extends ConsumerState<_EditEntryForm> {
       });
       if (!mounted) return;
       showAppMessage(context, l10n.entryUpdated);
-      context.pop();
+      leave(context, AppRoutes.journal);
     } on ApiException catch (error) {
       if (mounted) setState(() => _error = errorText(l10n, error));
     }

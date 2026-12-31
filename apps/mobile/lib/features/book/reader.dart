@@ -370,19 +370,22 @@ class _Opening extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toLanguageTag();
     final l10n = AppLocalizations.of(context);
+    final month = DateFormat.yMMMM(locale).format(info.month);
     return [
       TextSpan(
         text: '${l10n.chapterNumber(info.number)}\n',
         style: text.titleSmall?.copyWith(color: settings.color.accent),
       ),
       TextSpan(
-        text: '${info.title}\n',
+        text: info.title,
         style: text.headlineSmall?.copyWith(color: settings.color.ink),
       ),
-      TextSpan(
-        text: DateFormat.yMMMM(locale).format(info.month),
-        style: text.titleSmall?.copyWith(color: settings.color.accent),
-      ),
+      // Without AI help the title is already the month.
+      if (info.title != month)
+        TextSpan(
+          text: '\n$month',
+          style: text.titleSmall?.copyWith(color: settings.color.accent),
+        ),
     ];
   }
 

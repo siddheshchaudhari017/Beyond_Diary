@@ -8,7 +8,6 @@ import 'package:beyond_diary/features/auth/data/auth_repository.dart';
 import 'package:beyond_diary/features/auth/presentation/auth_form.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class VerifyEmailPage extends ConsumerStatefulWidget {
@@ -28,8 +27,7 @@ class _VerifyEmailPageState extends ConsumerState<VerifyEmailPage>
     super.dispose();
   }
 
-  void _leave() =>
-      context.canPop() ? context.pop() : context.go(AppRoutes.home);
+  void _leave() => leave(context, AppRoutes.home);
 
   Future<void> _verify() async {
     final done = await submit(

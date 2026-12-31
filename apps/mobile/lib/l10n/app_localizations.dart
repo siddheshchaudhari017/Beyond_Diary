@@ -1933,6 +1933,12 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get actionSave;
 
+  /// No description provided for @actionHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the start'**
+  String get actionHome;
+
   /// No description provided for @pageCream.
   ///
   /// In en, this message translates to:

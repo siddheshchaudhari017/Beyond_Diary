@@ -1,5 +1,8 @@
+import 'package:beyond_diary/app/app.dart';
+import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/features/magical/recap_pages.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -148,6 +151,29 @@ void main() {
       expect(sent['deliverOn'], startsWith('${today.year + 1}-'));
       expect(find.text('Opens on January 1, 2099'), findsOneWidget);
     });
+  });
+
+  testWidgets('a page opened by its address still has a way out', (
+    tester,
+  ) async {
+    setScreen(tester, const Size(390, 1000));
+    await pumpApp(tester, api: api);
+    final router = ProviderScope.containerOf(
+      tester.element(find.byType(BeyondDiaryApp)),
+    ).read(routerProvider)..go(AppRoutes.letterNew);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Hello.');
+    api.on(
+      'future-letters',
+      (request) => request.method == 'POST'
+          ? (201, <String, Object?>{})
+          : (200, {'items': <Object?>[]}),
+    );
+    await tap(tester, find.text('Seal the letter'));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Write to your future self'), findsOneWidget);
+    await tap(tester, find.byTooltip('Go to the start'));
+    expect(router.state.matchedLocation, AppRoutes.home);
   });
 
   testWidgets('only the chosen highlights are shared', (tester) async {

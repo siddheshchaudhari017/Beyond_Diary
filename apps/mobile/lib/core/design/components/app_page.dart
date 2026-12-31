@@ -1,5 +1,9 @@
 import 'package:beyond_diary/core/design/app_colors.dart';
+import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
+import 'package:beyond_diary/core/design/components/app_button.dart';
+import 'package:beyond_diary/l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Standard scrolling page.
@@ -101,6 +105,7 @@ class AppPage extends StatelessWidget {
       appBar: title == null && actions == null
           ? null
           : AppBar(
+              leading: _wayOut(context),
               title: title == null
                   ? null
                   : Text(title!, maxLines: 2, textAlign: TextAlign.center),
@@ -119,6 +124,22 @@ class AppPage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Reloading a website forgets the pages before this one, so the arrow then
+/// leads to the start. Null leaves the choice to the app bar.
+Widget? _wayOut(BuildContext context) {
+  final router = GoRouter.maybeOf(context);
+  if (router == null ||
+      Navigator.canPop(context) ||
+      StatefulNavigationShell.maybeOf(context) != null) {
+    return null;
+  }
+  return AppIconButton(
+    icon: AppIcons.back,
+    label: AppLocalizations.of(context).actionHome,
+    onPressed: () => router.go('/'),
+  );
 }
 
 /// A section title followed by its content.

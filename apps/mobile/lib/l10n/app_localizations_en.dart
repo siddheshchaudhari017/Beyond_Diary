@@ -1022,6 +1022,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionSave => 'Save';
 
   @override
+  String get actionHome => 'Go to the start';
+
+  @override
   String get pageCream => 'Cream';
 
   @override

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
@@ -17,7 +18,6 @@ import 'package:beyond_diary/features/profile/profile_view.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Not drawn on the boards.
@@ -64,7 +64,7 @@ class _EditFormState extends ConsumerState<_EditForm>
     if (!saved || !mounted) return;
     ref.invalidate(profileProvider);
     showAppMessage(context, l10n.profileSaved);
-    context.pop();
+    leave(context, AppRoutes.profile);
   }
 
   Future<void> _choosePhoto() async {

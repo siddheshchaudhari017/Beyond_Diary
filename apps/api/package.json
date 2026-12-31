@@ -18,6 +18,7 @@
     "start:worker": "nest start --watch --entryFile worker",
     "start:prod": "node dist/main.js",
     "start:worker:prod": "node dist/worker.js",
+    "seed": "node --enable-source-maps dist/dev/seed.js",
     "test": "vitest run",
     "test:api": "vitest run --config vitest.config.e2e.ts",
     "test:db": "vitest run --config vitest.config.db.ts",
