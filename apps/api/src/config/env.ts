@@ -17,6 +17,8 @@ const text = z
 const optional = <T extends z.ZodType>(schema: T) =>
   z.preprocess(blankToUndefined, schema.optional());
 
+const count = z.coerce.number().int().min(1);
+
 const schema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'staging', 'production']),
@@ -34,6 +36,8 @@ const schema = z
     R2_SECRET_ACCESS_KEY: optional(text),
     R2_BUCKET: optional(text),
     SMTP_HOST: optional(text),
+    RATE_LIMIT_PER_MINUTE: optional(count),
+    JOB_MAX_ATTEMPTS: optional(count),
   })
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== 'staging' && env.NODE_ENV !== 'production') return;
@@ -55,7 +59,14 @@ const schema = z
         message: 'must be a public https address',
       });
     }
-  });
+  })
+  // Development values only. The owner has not chosen the real ones, so
+  // staging and production must set them.
+  .transform((env) => ({
+    ...env,
+    RATE_LIMIT_PER_MINUTE: env.RATE_LIMIT_PER_MINUTE ?? 300,
+    JOB_MAX_ATTEMPTS: env.JOB_MAX_ATTEMPTS ?? 3,
+  }));
 
 const REQUIRED_WHEN_DEPLOYED = [
   'JWT_ACCESS_SECRET',
@@ -66,6 +77,8 @@ const REQUIRED_WHEN_DEPLOYED = [
   'R2_SECRET_ACCESS_KEY',
   'R2_BUCKET',
   'SMTP_HOST',
+  'RATE_LIMIT_PER_MINUTE',
+  'JOB_MAX_ATTEMPTS',
 ] as const;
 
 export type Env = Readonly<z.infer<typeof schema>>;

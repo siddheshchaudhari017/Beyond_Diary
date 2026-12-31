@@ -1,33 +1,32 @@
 import type { INestApplication } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
-import { AppModule } from '../src/app.module.js';
-import { parseEnv } from '../src/config/env.js';
-import { setupApp } from '../src/setup-app.js';
+import { createTestApp } from './support/test-app.js';
 
 describe('health', () => {
   let app: INestApplication<App>;
 
   beforeAll(async () => {
-    const env = parseEnv({
-      NODE_ENV: 'test',
-      PUBLIC_API_BASE_URL: 'http://localhost:3000',
-      DATABASE_URL: 'postgres://unused:unused@localhost:1/unused',
-    });
-    const module = await Test.createTestingModule({
-      imports: [AppModule.forRoot(env)],
-    }).compile();
-    app = module.createNestApplication();
-    setupApp(app);
-    await app.init();
+    app = await createTestApp({ RATE_LIMIT_PER_MINUTE: '1' });
   });
 
   afterAll(() => app.close());
 
-  it('GET /health answers without sign-in', () =>
-    request(app.getHttpServer()).get('/health').expect(200, { status: 'ok' }));
+  it('GET /health answers without sign-in or database, and is never limited', async () => {
+    for (let i = 0; i < 3; i++) {
+      await request(app.getHttpServer())
+        .get('/health')
+        .expect(200, { status: 'ok' });
+    }
+  });
 
   it('is not duplicated under /v1', () =>
     request(app.getHttpServer()).get('/v1/health').expect(404));
+
+  it('GET /ready reports a database that is down', async () => {
+    const { body } = await request(app.getHttpServer())
+      .get('/ready')
+      .expect(503);
+    expect(body).toMatchObject({ error: { code: 'SERVICE_UNAVAILABLE' } });
+  });
 });

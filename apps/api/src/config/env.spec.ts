@@ -18,6 +18,8 @@ const production = {
   R2_SECRET_ACCESS_KEY: 'secret',
   R2_BUCKET: 'bucket',
   SMTP_HOST: 'smtp.example.com',
+  RATE_LIMIT_PER_MINUTE: '60',
+  JOB_MAX_ATTEMPTS: '5',
 };
 
 describe('parseEnv', () => {
