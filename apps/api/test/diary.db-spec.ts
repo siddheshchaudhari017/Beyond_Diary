@@ -1,7 +1,4 @@
 import { randomUUID } from 'node:crypto';
-import { mkdtemp, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import type { INestApplication } from '@nestjs/common';
 import { sql } from 'kysely';
 import sharp from 'sharp';
@@ -39,18 +36,16 @@ describe('diary', () => {
   let database: TestDatabase;
   let db: Database;
   let app: INestApplication<App>;
-  let folder: string;
   const llm = new FakeLlm();
   const speech = new FakeSpeechToText();
 
   beforeAll(async () => {
-    folder = await mkdtemp(join(tmpdir(), 'media-'));
     database = await createTestDatabase();
     db = database.db;
     app = await createTestApp(
       {
         DATABASE_URL: database.url,
-        STORAGE_DIR: folder,
+        STORAGE: 'database',
         AUTH_RATE_LIMIT_PER_MINUTE: '1000',
         RATE_LIMIT_PER_MINUTE: '5000',
         AUDIO_MAX_BYTES: '1000',
@@ -68,7 +63,6 @@ describe('diary', () => {
   afterAll(async () => {
     await app.close();
     await database.drop();
-    await rm(folder, { recursive: true, force: true });
   });
 
   type Method = 'get' | 'post' | 'patch' | 'delete';
@@ -194,6 +188,29 @@ describe('diary', () => {
       await open(url.href).expect(401);
       url.searchParams.set('expires', '9999999999');
       await open(url.href).expect(401);
+    });
+
+    it('sends a recording in parts, as players ask for it', async () => {
+      const user = await newUser();
+      const { mediaId } = await audio(user);
+      const { body } = await user
+        .call('get', `media/${mediaId}/sign-download`)
+        .expect(200);
+      const part = await open(body.downloadUrl)
+        .set('Range', 'bytes=1-3')
+        .expect(206)
+        .expect('Content-Range', 'bytes 1-3/5')
+        .expect('Content-Type', 'audio/mp4');
+      expect(part.body.toString()).toBe('oun');
+      const end = await open(body.downloadUrl)
+        .set('Range', 'bytes=3-')
+        .expect(206);
+      expect(end.body.toString()).toBe('nd');
+      await open(body.downloadUrl).set('Range', 'bytes=9-').expect(416);
+      await open(body.downloadUrl)
+        .expect(200)
+        .expect('Content-Length', '5')
+        .expect('Cache-Control', 'private, max-age=600');
     });
 
     it('refuses wrong types, large files and files that never came', async () => {

@@ -2,7 +2,7 @@ import { Controller, Get, Inject, Put, Query, Req, Res } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
 import type { Request, Response } from 'express';
 import { OBJECT_STORAGE } from '../../adapters/ports.js';
-import type { LocalStorage } from '../../adapters/storage/local-storage.js';
+import type { ServerStorage } from '../../adapters/storage/server-storage.js';
 import { AppError } from '../../common/app-error.js';
 import { ENV } from '../../config/config.module.js';
 import type { Env } from '../../config/env.js';
@@ -10,13 +10,13 @@ import { Public } from '../auth/auth.guard.js';
 
 type Signed = { expires?: string; signature?: string };
 
-/** Plays the part of R2 during development. The signed link is the key. */
+/** Plays the part of R2 when there is none. The signed link is the key. */
 @ApiExcludeController()
 @Public()
 @Controller('files')
-export class LocalFilesController {
+export class FilesController {
   constructor(
-    @Inject(OBJECT_STORAGE) private readonly storage: LocalStorage,
+    @Inject(OBJECT_STORAGE) private readonly storage: ServerStorage,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -51,16 +51,34 @@ export class LocalFilesController {
   ) {
     const key = this.key(request);
     if (!this.storage.accepts('GET', key, query)) this.refuse();
-    const file = await this.storage.stat(key);
+    const file = await this.storage.open(key);
     if (!file) throw new AppError('NOT_FOUND', 'Not found');
-    response.sendFile(this.storage.path(key), {
-      dotfiles: 'allow',
-      headers: {
-        'Content-Type': file.contentType,
-        'X-Content-Type-Options': 'nosniff',
-        'Cache-Control': 'private, max-age=600',
-      },
+    const size = file.body.length;
+    response.set({
+      'Content-Type': file.contentType,
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': 'private, max-age=600',
+      'Accept-Ranges': 'bytes',
     });
+
+    // Players ask for a recording in parts, to jump to a moment in it.
+    const ranges = request.range(size);
+    if (ranges === -1) {
+      response.status(416).set('Content-Range', `bytes */${size}`).end();
+      return;
+    }
+    const part = Array.isArray(ranges) && ranges.length === 1 && ranges[0];
+    if (!part || ranges.type !== 'bytes') {
+      response.send(file.body);
+      return;
+    }
+    response
+      .status(206)
+      .set({
+        'Content-Range': `bytes ${part.start}-${part.end}/${size}`,
+        'Content-Length': String(part.end - part.start + 1),
+      })
+      .end(file.body.subarray(part.start, part.end + 1));
   }
 
   private key(request: Request): string {

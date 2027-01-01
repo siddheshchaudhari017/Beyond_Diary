@@ -1,6 +1,6 @@
 # Database Design
 
-Updated: 1 January 2027. Migrations 0001 to 0006 are implemented.
+Updated: 1 January 2027. Migrations 0001 to 0007 are implemented.
 
 The full schema, SQL and indexes are in [07-database-schema.md](../02-design/07-database-schema.md). The SQL is in `apps/api/migrations/`. This file maps features to tables and records the corrections.
 
@@ -14,7 +14,7 @@ The full schema, SQL and indexes are in [07-database-schema.md](../02-design/07-
 | Journal, calendar | `entries` |
 | Structured memory | `memories` |
 | Semantic search | `memory_embeddings` (`vector(1536)`) |
-| Audio, photos, files | `media_objects` |
+| Audio, photos, files | `media_objects`; their contents in `stored_files` when there is no R2 |
 | Milestones | `milestones` |
 | Biography | `biographies`, `chapters` |
 | Insights | `insights`; counts come from `entries` |
@@ -72,4 +72,5 @@ Accepted as D-37.
 | 0004 | 5 | `users.tagline`; default theme `light` |
 | 0005 | 7 | Badges, best streak, early entries; default theme `cartoon` (D-46, D-47) |
 | 0006 | After 16 | `users.avatar`, `users.setup_completed_at` (existing users count as done), reminder default 20:30 (D-56) |
+| 0007 | After 16 | `stored_files`: file contents, found by object key (D-58) |
 | Later | As needed | One migration per change |

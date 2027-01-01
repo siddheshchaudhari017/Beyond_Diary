@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Files in the database: 1 January 2027
+
+**Added**
+- A deployed server no longer needs Cloudflare R2. Without it, photos, recordings and PDFs are kept in the database and opened through signed links of the API (`STORAGE`, migration 0007, D-58).
+
+**Changed**
+- Saved photos are at most 1600 pixels long instead of 2048, so they take about half the space.
+
+**Checked**
+- The built server in production mode, without R2, on a temporary local database: a photo and a 5 MB recording were sent, opened and read in parts. 105 unit, 16 endpoint and 117 database tests passed. Not tried on Neon or Render yet.
+
 ### Mail through Brevo: 1 January 2027
 
 **Added**

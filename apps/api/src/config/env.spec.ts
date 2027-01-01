@@ -74,21 +74,44 @@ describe('parseEnv', () => {
     expect(parseEnv(production).NODE_ENV).toBe('production');
   });
 
+  it.each(['JWT_ACCESS_SECRET', 'GROQ_API_KEY', 'COHERE_API_KEY', 'SMTP_HOST'])(
+    'requires %s in staging and production',
+    (key) => {
+      for (const NODE_ENV of ['staging', 'production']) {
+        expect(() => parseEnv({ ...production, NODE_ENV, [key]: '' })).toThrow(
+          `${key}: is required in ${NODE_ENV}`,
+        );
+      }
+    },
+  );
+
+  it('keeps files on R2, in the database or in a local folder', () => {
+    const noR2 = {
+      ...production,
+      R2_ENDPOINT: '',
+      R2_ACCESS_KEY_ID: '',
+      R2_SECRET_ACCESS_KEY: '',
+      R2_BUCKET: '',
+    };
+    expect(parseEnv(production).STORAGE).toBe('r2');
+    expect(parseEnv(noR2).STORAGE).toBe('database');
+    expect(parseEnv(development).STORAGE).toBe('local');
+    expect(parseEnv({ ...production, STORAGE: 'database' }).STORAGE).toBe(
+      'database',
+    );
+    expect(() => parseEnv({ ...noR2, STORAGE: 'local' })).toThrow(/STORAGE/);
+    expect(() => parseEnv({ ...noR2, STORAGE: 'r2' })).toThrow(/R2_BUCKET/);
+  });
+
   it.each([
-    'JWT_ACCESS_SECRET',
-    'GROQ_API_KEY',
-    'COHERE_API_KEY',
     'R2_ENDPOINT',
     'R2_ACCESS_KEY_ID',
     'R2_SECRET_ACCESS_KEY',
     'R2_BUCKET',
-    'SMTP_HOST',
-  ])('requires %s in staging and production', (key) => {
-    for (const NODE_ENV of ['staging', 'production']) {
-      expect(() => parseEnv({ ...production, NODE_ENV, [key]: '' })).toThrow(
-        `${key}: is required in ${NODE_ENV}`,
-      );
-    }
+  ])('notices when only %s of R2 is missing', (key) => {
+    expect(() => parseEnv({ ...production, [key]: '' })).toThrow(
+      `${key}: is required for R2`,
+    );
   });
 
   it('needs no SMTP server when Brevo sends the mail', () => {

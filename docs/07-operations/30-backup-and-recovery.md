@@ -21,6 +21,7 @@ A life record must survive disk failure, bad deploys, and operator error. Backup
 | Asset | Backup method |
 |---|---|
 | PostgreSQL | Automated host backups + point-in-time recovery if the chosen host supports it |
+| Files in the database (D-58) | Part of the PostgreSQL backup, which grows by their size |
 | R2 objects | Bucket versioning or equivalent object durability; exact R2 settings TBD with vendor review |
 | Secrets | Secret manager recovery, not DB dumps |
 | Mobile apps | Store listings; source in git |

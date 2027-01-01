@@ -95,7 +95,8 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 | `SIGNED_URL_TTL` | Seconds; 10 minutes in development, production TBD |
 | `AUDIO_MAX_BYTES`, `PHOTO_MAX_BYTES`, `PHOTOS_PER_ENTRY` | 25 MB, 10 MB and 5 in development |
 | `DATA_EXPORT_MEDIA_BYTES` | Largest total of photos and recordings in one data export; 200 MB in development |
-| `STORAGE_DIR` | Folder for files in development. Deployed servers use R2 |
+| `STORAGE` | `local`, `database` or `r2` (D-58). Blank: `r2` when its settings are given, otherwise `local` in development and `database` when deployed. `local` is refused when deployed |
+| `STORAGE_DIR` | Folder for `local` files in development |
 | `SEARCH_MIN_SCORE` | Provisional 0.15 until measured on real samples |
 | `AI_TIMEOUT_MS` | 30 000 in development |
 | `TRUSTED_PROXIES` | How many proxies stand before the API; 0 when unset. Without it, everyone behind a proxy shares one request limit |
@@ -116,6 +117,8 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 | `COHERE_EMBED_DIMENSIONS` | `1536` |
 
 ### 4.6 R2
+
+Needed only with `STORAGE=r2`. As soon as one is set, all of them except `R2_ACCOUNT_ID` are required.
 
 | Variable | Notes |
 |---|---|

@@ -216,7 +216,7 @@ export interface Preferences {
   language: Generated<string>;
   push_reminders: Generated<boolean>;
   reminder_sound: string | null;
-  reminder_time: string | null;
+  reminder_time: Generated<string | null>;
   theme: Generated<string>;
   updated_at: Generated<Timestamp>;
   user_id: string;
@@ -261,6 +261,13 @@ export interface Sessions {
   refresh_token_hash: string;
   revoked_at: Timestamp | null;
   user_id: string;
+}
+
+export interface StoredFiles {
+  body: Buffer;
+  content_type: string;
+  created_at: Generated<Timestamp>;
+  object_key: string;
 }
 
 export interface Subscriptions {
@@ -319,6 +326,7 @@ export interface DB {
   preview_sessions: PreviewSessions;
   reminders: Reminders;
   sessions: Sessions;
+  stored_files: StoredFiles;
   subscriptions: Subscriptions;
   user_badges: UserBadges;
   users: Users;

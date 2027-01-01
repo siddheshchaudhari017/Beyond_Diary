@@ -22,7 +22,7 @@ Localhost is a development environment. Production is a public HTTPS deployment 
 | Worker container | Cloud host TBD |
 | Migrations | Production Postgres |
 | Config/secrets | Host secret manager |
-| R2 bucket | Cloudflare, private |
+| R2 bucket | Cloudflare, private. Not needed for the trial: files are then kept in the database (D-58) |
 | DNS + TLS | Public API hostname TBD |
 
 ---
@@ -52,7 +52,7 @@ Constraints:
 ## 3. Prerequisites
 
 - Production Postgres with `pgcrypto`, `citext`, `vector`
-- Private R2 bucket and keys
+- Private R2 bucket and keys, or no R2 settings at all to keep files in the database (D-58)
 - AI keys for Whisper, Groq, Cohere
 - Domain + TLS
 - Store listings, Sign in with Apple, Google Sign-In, billing products
@@ -76,6 +76,7 @@ Constraints:
 GitHub's checks will build the image. It has **not** been built yet: Docker is not installed on the project computer and nothing has been pushed.
 
 - Set `TRUSTED_PROXIES` to the number of proxies before the API, usually 1.
+- Moving from the database to R2 later: copy every row of `stored_files` to the bucket under the same key, then set the R2 settings. There is no script for this yet.
 - For a website build, the R2 bucket needs CORS rules that allow GET and PUT from the site's address.
 - Staging and production refuse to start with test sign-in, test purchases or missing secrets.
 

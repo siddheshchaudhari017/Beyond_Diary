@@ -16,7 +16,8 @@ const AUDIO: Record<string, string> = {
   'audio/ogg': 'ogg',
 };
 const PHOTO = new Set(['image/jpeg', 'image/png', 'image/webp']);
-const LONGEST_SIDE = 2048;
+/** Sharp on a phone and in the printed book, and small to keep. */
+const LONGEST_SIDE = 1600;
 
 export const UPLOAD_PURPOSES = [
   'profile_photo',
@@ -145,7 +146,7 @@ export class MediaService {
           fit: 'inside',
           withoutEnlargement: true,
         })
-        .jpeg({ quality: 85 })
+        .jpeg({ quality: 80 })
         .toBuffer();
     } catch {
       await this.storage.deletePrefix(key);

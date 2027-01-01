@@ -2,6 +2,8 @@ import { Global, Module } from '@nestjs/common';
 import { ENV } from '../config/config.module.js';
 import { TEST_SENDER } from '../config/env.js';
 import type { Env } from '../config/env.js';
+import { DATABASE } from '../database/database.module.js';
+import type { Database } from '../database/database.module.js';
 import { MockIdentity } from './identity/mock-identity.js';
 import { CohereEmbedding } from './ai/cohere.js';
 import { GroqLlm, GroqSpeechToText } from './ai/groq.js';
@@ -24,6 +26,7 @@ import {
   PUSH,
   SPEECH_TO_TEXT,
 } from './ports.js';
+import { DatabaseStorage } from './storage/database-storage.js';
 import { LocalStorage } from './storage/local-storage.js';
 import { R2Storage } from './storage/r2-storage.js';
 
@@ -40,9 +43,12 @@ import { R2Storage } from './storage/r2-storage.js';
     },
     {
       provide: OBJECT_STORAGE,
-      inject: [ENV],
-      useFactory: (env: Env) =>
-        env.R2_ENDPOINT ? new R2Storage(env) : new LocalStorage(env),
+      inject: [ENV, DATABASE],
+      useFactory: (env: Env, db: Database) => {
+        if (env.STORAGE === 'r2') return new R2Storage(env);
+        if (env.STORAGE === 'database') return new DatabaseStorage(env, db);
+        return new LocalStorage(env);
+      },
     },
     {
       provide: LLM,

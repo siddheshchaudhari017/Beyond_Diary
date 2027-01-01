@@ -34,6 +34,7 @@ const schema = z
     JWT_ACCESS_SECRET: optional(text.min(32, 'must be at least 32 characters')),
     GROQ_API_KEY: optional(text),
     COHERE_API_KEY: optional(text),
+    STORAGE: optional(z.enum(['local', 'database', 'r2'])),
     R2_ENDPOINT: optional(z.url({ protocol: /^https?$/ })),
     R2_ACCESS_KEY_ID: optional(text),
     R2_SECRET_ACCESS_KEY: optional(text),
@@ -72,6 +73,17 @@ const schema = z
     JOB_MAX_ATTEMPTS: optional(count),
   })
   .superRefine((env, ctx) => {
+    if (storageOf(env) === 'r2') {
+      for (const key of R2_SETTINGS) {
+        if (env[key] === undefined) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [key],
+            message: 'is required for R2',
+          });
+        }
+      }
+    }
     if (env.NODE_ENV !== 'staging' && env.NODE_ENV !== 'production') return;
 
     const required = env.BREVO_API_KEY
@@ -91,6 +103,13 @@ const schema = z
         code: 'custom',
         path: ['JWT_ACCESS_SECRET'],
         message: 'is the public development value',
+      });
+    }
+    if (env.STORAGE === 'local') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['STORAGE'],
+        message: `local would lose files at every restart, so it is refused in ${env.NODE_ENV}`,
       });
     }
     if (env.SOCIAL_LOGIN === 'mock') {
@@ -138,6 +157,7 @@ const schema = z
     // Zero believes no forwarded address, so nobody can invent one.
     TRUSTED_PROXIES: env.TRUSTED_PROXIES ?? 0,
     JOB_MAX_ATTEMPTS: env.JOB_MAX_ATTEMPTS ?? 3,
+    STORAGE: storageOf(env),
     STORAGE_DIR:
       env.STORAGE_DIR ?? join(import.meta.dirname, '../../../../.data/media'),
     // Decided in D-30, D-29 and D-46. Changing them needs no new code.
@@ -162,10 +182,6 @@ const REQUIRED_WHEN_DEPLOYED = [
   'JWT_ACCESS_SECRET',
   'GROQ_API_KEY',
   'COHERE_API_KEY',
-  'R2_ENDPOINT',
-  'R2_ACCESS_KEY_ID',
-  'R2_SECRET_ACCESS_KEY',
-  'R2_BUCKET',
   'JWT_ACCESS_TTL',
   'JWT_REFRESH_TTL',
   'EMAIL_CODE_TTL',
@@ -174,6 +190,26 @@ const REQUIRED_WHEN_DEPLOYED = [
   'RATE_LIMIT_PER_MINUTE',
   'JOB_MAX_ATTEMPTS',
 ] as const;
+const R2_SETTINGS = [
+  'R2_ENDPOINT',
+  'R2_ACCESS_KEY_ID',
+  'R2_SECRET_ACCESS_KEY',
+  'R2_BUCKET',
+] as const;
+
+/** R2 as soon as one of its settings is given, so none can be forgotten. */
+function storageOf(
+  env: { NODE_ENV: string; STORAGE?: 'local' | 'database' | 'r2' } & {
+    [key in (typeof R2_SETTINGS)[number]]?: string;
+  },
+): 'local' | 'database' | 'r2' {
+  if (env.STORAGE) return env.STORAGE;
+  if (R2_SETTINGS.some((key) => env[key] !== undefined)) return 'r2';
+  return env.NODE_ENV === 'staging' || env.NODE_ENV === 'production'
+    ? 'database'
+    : 'local';
+}
+
 /** Not needed when Brevo sends the mail. */
 const SMTP_SERVER = [
   'SMTP_HOST',

@@ -35,7 +35,7 @@ Versions are the latest published on 31 December 2026. Exact versions will be lo
 | Language model | `openai/gpt-oss-120b` on Groq | D-29 |
 | Speech to text | `whisper-large-v3` on Groq | D-30 |
 | Embeddings | Cohere `embed-v4.0`, 1536 dimensions | Approved; not listed as deprecated. A newer v5 exists, but no change is proposed |
-| Files | Cloudflare R2 | Approved |
+| Files | Cloudflare R2; the database during the trial (D-58) | Approved |
 | State, routing, HTTP, SQL, hashing | Riverpod, go_router, dio, Kysely, Argon2id | D-13, D-14a, D-33 |
 | Push / hosting | Firebase proposed / undecided | D-18 / D-12 |
 
