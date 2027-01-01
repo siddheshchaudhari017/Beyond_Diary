@@ -3,10 +3,10 @@ import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
-import 'package:beyond_diary/core/design/components/app_images.dart';
 import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/features/profile/profile_view.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
@@ -61,9 +61,7 @@ class _Details extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: AppAvatar(name: profile.name, image: profile.photo, size: 88),
-        ),
+        Center(child: ProfilePicture(profile, size: 120)),
         const SizedBox(height: AppSpacing.md),
         Text(
           profile.name,
@@ -120,6 +118,12 @@ class _Details extends StatelessWidget {
           icon: AppIcons.edit,
           label: l10n.editProfile,
           onTap: () => context.push(AppRoutes.editProfile),
+        ),
+        const Divider(),
+        AppListRow(
+          icon: AppIcons.mood,
+          label: profile.avatar == null ? l10n.avatarCreate : l10n.avatarEdit,
+          onTap: () => context.push(AppRoutes.avatar),
         ),
         if (!profile.emailVerified) ...[
           const Divider(),

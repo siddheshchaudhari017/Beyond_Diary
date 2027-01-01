@@ -3,10 +3,11 @@ import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
-import 'package:beyond_diary/core/design/components/app_images.dart';
 import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
+import 'package:beyond_diary/features/avatar/avatar.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/features/profile/profile_view.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
@@ -28,6 +29,30 @@ class _Dashboard extends StatelessWidget {
 
   final Profile profile;
 
+  /// The user's own character down to the waist. Null without one.
+  Widget? _character(AvatarMood mood) => switch (profile.avatar) {
+    final avatar? => Align(
+      alignment: Alignment.bottomCenter,
+      child: AvatarView(
+        avatar,
+        mood: mood,
+        // A tall hat or hair style needs more room.
+        part: switch ((avatar[AvatarPart.hat], avatar[AvatarPart.hair])) {
+          ('party' || 'crown' || 'beanie', _) => const Rect.fromLTWH(
+            -10,
+            -36,
+            220,
+            264,
+          ),
+          (_, 'bun' || 'space_buns' || 'mohawk' || 'spiky' || 'afro') =>
+            const Rect.fromLTWH(-4, -14, 208, 242),
+          _ => const Rect.fromLTWH(2, 8, 196, 220),
+        },
+      ),
+    ),
+    null => null,
+  };
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -36,7 +61,7 @@ class _Dashboard extends StatelessWidget {
       children: [
         Row(
           children: [
-            AppAvatar(name: profile.name, image: profile.photo),
+            ProfilePicture(profile, size: 56),
             const Spacer(),
             AppIconButton(
               icon: AppIcons.search,
@@ -50,7 +75,7 @@ class _Dashboard extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
         Semantics(
           header: true,
           child: Text(
@@ -65,19 +90,21 @@ class _Dashboard extends StatelessWidget {
             color: context.colors.textSecondary,
           ),
         ),
-        const SizedBox(height: AppSpacing.xl),
+        const SizedBox(height: AppSpacing.lg),
         StreakCard(
           days: profile.streak,
           message: profile.streak == 0
               ? l10n.homeStreakStart
               : l10n.homeStreakContinue,
+          character: _character(AvatarMood.waving),
           onTap: () => context.push(AppRoutes.streak),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.md),
         LevelCard(
           level: profile.level,
           xp: profile.xp,
           xpGoal: profile.xpGoal,
+          character: _character(AvatarMood.cheering),
           onTap: () => context.push(AppRoutes.achievements),
         ),
         AppSection(
@@ -161,7 +188,7 @@ class _Explore extends StatelessWidget {
                           padding: const EdgeInsets.all(AppSpacing.lg),
                           child: Icon(
                             icon,
-                            size: 44,
+                            size: 56,
                             color: context.colors.brandText,
                           ),
                         ),

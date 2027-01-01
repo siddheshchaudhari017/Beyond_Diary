@@ -128,6 +128,8 @@ describe('accounts', () => {
         timezone: 'Asia/Kolkata',
         photoUrl: null,
         tagline: null,
+        avatar: null,
+        setupDone: false,
         accountType: 'free',
         stats: { entries: 0, entriesToday: 0, streak: 0, milestones: 0 },
         gamification: { level: 1, xp: 0, xpToNext: 100 },
@@ -511,6 +513,97 @@ describe('accounts', () => {
     });
   });
 
+  describe('the avatar and the first-time setup', () => {
+    const plain = {
+      body: 'female',
+      skin: 'tan',
+      hair: 'wavy',
+      hairColour: 'espresso',
+      eyes: 'round',
+      eyeColour: 'brown',
+      brows: 'soft',
+      mouth: 'grin',
+      beard: 'none',
+      top: 'hoodie',
+      topColour: 'purple',
+      bottom: 'jeans',
+      bottomColour: 'blue',
+      shoes: 'sneakers',
+      shoesColour: 'white',
+      glasses: 'round',
+      hat: 'none',
+    };
+    const as = (token: string) => ({
+      save: (body: object) =>
+        request(app.getHttpServer())
+          .patch('/v1/me')
+          .set('Authorization', `Bearer ${token}`)
+          .send(body),
+      get: (path: string) =>
+        request(app.getHttpServer())
+          .get(`/v1/${path}`)
+          .set('Authorization', `Bearer ${token}`),
+    });
+
+    it('belong to one person and refuse unknown parts', async () => {
+      const owner = await register();
+      const stranger = await register();
+      const { save, get } = as(owner.accessToken);
+      const saved = await save({ avatar: plain }).expect(200);
+      expect(saved.body).toMatchObject({ avatar: plain, setupDone: false });
+      expect((await save({ setupDone: true }).expect(200)).body).toMatchObject({
+        avatar: plain,
+        setupDone: true,
+      });
+      expect((await as(stranger.accessToken).get('me')).body).toMatchObject({
+        avatar: null,
+        setupDone: false,
+      });
+      for (const avatar of [
+        { ...plain, hair: 'snakes' },
+        { ...plain, extra: 'x' },
+        { body: 'male' },
+      ]) {
+        await save({ avatar }).expect(400);
+      }
+      await save({ setupDone: false }).expect(400);
+      expect((await get('me')).body.avatar).toEqual(plain);
+      expect((await save({ avatar: null })).body.avatar).toBeNull();
+    });
+
+    it('need Premium for some parts, and keep them when it ends', async () => {
+      const user = await register();
+      const { save, get } = as(user.accessToken);
+      const { parts } = (await get('me/avatar-catalogue').expect(200)).body;
+      expect(parts.hair).toContainEqual({ code: 'bob', premium: false });
+      expect(parts.hat).toContainEqual({ code: 'crown', premium: true });
+      expect(Object.keys(parts).sort()).toEqual(Object.keys(plain).sort());
+
+      const royal = { ...plain, hat: 'crown' };
+      const refused = await save({ avatar: royal }).expect(403);
+      expect(refused.body.error.code).toBe('PREMIUM_REQUIRED');
+      await db
+        .insertInto('subscriptions')
+        .values({
+          user_id: user.user.id,
+          store: 'google',
+          product_id: 'premium_export',
+          original_transaction_id: user.user.id,
+          status: 'active',
+          expires_at: new Date(Date.now() + 60_000),
+        })
+        .execute();
+      await save({ avatar: royal }).expect(200);
+      await db
+        .updateTable('subscriptions')
+        .set({ status: 'expired' })
+        .where('user_id', '=', user.user.id)
+        .execute();
+      await save({ avatar: { ...royal, mouth: 'laugh' } }).expect(200);
+      await save({ avatar: { ...royal, hair: 'afro' } }).expect(403);
+    });
+  });
+
   describe('preferences', () => {
     const call = (method: 'get' | 'patch', token?: string) => {
       const sent = request(app.getHttpServer())[method]('/v1/me/preferences');
@@ -525,13 +618,14 @@ describe('accounts', () => {
         language: 'en',
         biographyStyle: 'storytelling',
         theme: 'cartoon',
-        reminderTime: null,
+        reminderTime: '20:30',
         reminderSound: 'chime',
         emailReminders: true,
         pushReminders: true,
       });
 
       const changes = {
+        language: 'hi',
         theme: 'dark',
         reminderTime: '19:30',
         reminderSound: 'silent',

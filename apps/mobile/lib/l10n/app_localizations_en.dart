@@ -1342,6 +1342,188 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moodSame => 'Your mood is about the same as last month.';
 
   @override
+  String get actionSkip => 'Skip';
+
+  @override
+  String get actionContinue => 'Continue';
+
+  @override
+  String setupStep(int step, int count) {
+    return 'Step $step of $count';
+  }
+
+  @override
+  String get setupTitle => 'Make it yours';
+
+  @override
+  String get setupBody => 'You can change all of this later in Settings.';
+
+  @override
+  String get setupReminderEmail => 'Send it to my email';
+
+  @override
+  String get languageHindi => 'हिन्दी (Hindi)';
+
+  @override
+  String get languageMarathi => 'मराठी (Marathi)';
+
+  @override
+  String get languageNote =>
+      'The language of your book. The menus are in English for now.';
+
+  @override
+  String readyTitle(String name) {
+    return 'You are all set, $name!';
+  }
+
+  @override
+  String get readyBody =>
+      'Your diary is ready. How was your day? Tell it your first memory.';
+
+  @override
+  String get readyWrite => 'Add my first entry';
+
+  @override
+  String get readyLater => 'Later';
+
+  @override
+  String get avatarTitle => 'Who is the hero of your story?';
+
+  @override
+  String get avatarBody =>
+      'Choose a character. Next you pick the hair, the face and the clothes.';
+
+  @override
+  String get avatarMale => 'Male';
+
+  @override
+  String get avatarFemale => 'Female';
+
+  @override
+  String get avatarEdit => 'Edit avatar';
+
+  @override
+  String get avatarCreate => 'Create avatar';
+
+  @override
+  String get avatarClose => 'Close';
+
+  @override
+  String get avatarUndo => 'Undo';
+
+  @override
+  String get avatarRedo => 'Redo';
+
+  @override
+  String get avatarSurprise => 'Surprise me';
+
+  @override
+  String get avatarSaved => 'Your avatar is saved';
+
+  @override
+  String get avatarLoadError => 'Could not load the wardrobe';
+
+  @override
+  String get avatarTrying => 'Trying on';
+
+  @override
+  String get avatarLeaveTitle => 'Leave without saving?';
+
+  @override
+  String get avatarLeaveBody => 'Your changes to the avatar will be lost.';
+
+  @override
+  String get avatarLeaveAction => 'Leave';
+
+  @override
+  String get avatarTabLooks => 'Avatar';
+
+  @override
+  String get avatarTabFashion => 'Fashion';
+
+  @override
+  String get avatarPartBody => 'Character';
+
+  @override
+  String get avatarPartSkin => 'Skin';
+
+  @override
+  String get avatarPartHair => 'Hair style';
+
+  @override
+  String get avatarPartEyes => 'Eyes';
+
+  @override
+  String get avatarPartBrows => 'Eyebrows';
+
+  @override
+  String get avatarPartMouth => 'Mouth';
+
+  @override
+  String get avatarPartBeard => 'Beard';
+
+  @override
+  String get avatarPartTop => 'Tops';
+
+  @override
+  String get avatarPartBottom => 'Bottoms';
+
+  @override
+  String get avatarPartShoes => 'Shoes';
+
+  @override
+  String get avatarPartGlasses => 'Glasses';
+
+  @override
+  String get avatarPartHat => 'Hats';
+
+  @override
+  String get avatarPartColour => 'Colour';
+
+  @override
+  String avatarItem(String part, String name) {
+    return '$part: $name';
+  }
+
+  @override
+  String avatarPremiumItem(String item) {
+    return '$item, Premium';
+  }
+
+  @override
+  String get avatarPremiumTitle => 'Looking great!';
+
+  @override
+  String avatarPremiumBody(String items) {
+    return 'These need Premium: $items. You can also save your avatar without them.';
+  }
+
+  @override
+  String get avatarPremiumSee => 'See Premium';
+
+  @override
+  String get avatarPremiumTakeOff => 'Take them off';
+
+  @override
+  String get premiumPointAvatar =>
+      'All hair styles and clothes for your avatar';
+
+  @override
+  String get robotWave => 'Wave';
+
+  @override
+  String get robotDance => 'Dance';
+
+  @override
+  String get robotJump => 'Jump';
+
+  @override
+  String get robotSpin => 'Spin';
+
+  @override
+  String get robotLove => 'Send love';
+
+  @override
   String get mentorHello => 'Hello! Here\'s what I noticed this week.';
 
   @override

@@ -101,20 +101,20 @@ void main() {
     expect(find.text('Email'), findsNothing);
 
     await press(tester, find.text('Remind me every day'));
-    expect(find.text('7:30 PM'), findsOneWidget);
+    expect(find.text('8:30 PM'), findsOneWidget);
     await press(tester, find.text('Email'));
     await press(tester, find.text('Phone notification'));
     await press(tester, find.text('Time'));
     await press(tester, find.text('AM'));
     await press(tester, find.text('OK'));
-    expect(find.text('7:30 AM'), findsOneWidget);
+    expect(find.text('8:30 AM'), findsOneWidget);
     await press(tester, find.text('Remind me every day'));
     expect(find.text('Time'), findsNothing);
     expect(saved(), [
-      {'reminderTime': '19:30'},
+      {'reminderTime': '20:30'},
       {'emailReminders': true},
       {'pushReminders': false},
-      {'reminderTime': '07:30'},
+      {'reminderTime': '08:30'},
       {'reminderTime': null},
     ]);
   });

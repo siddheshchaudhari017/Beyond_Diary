@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Avatar, first-time setup and a living mentor: 1 January 2027
+
+**Added**
+- After signing up for the first time: choose Male or Female, dress the avatar, choose the reminder, its sound, the language of the book and the theme, and then add the first entry. Every step can be skipped (D-56).
+- Avatar page with skin, hair, eyes, eyebrows, mouth, beard, tops, bottoms, shoes, glasses and hats, in many colours. It has undo, redo and a surprise button. The character breathes, blinks, looks at the finger or the mouse, and is happy about each change.
+- Some hair styles, hair colours and clothes need Premium. Everyone can try them on; the server refuses to save them without Premium.
+- The avatar is shown on Home, Profile and Edit profile. Without one, the standard character and the pictures from the board are shown.
+- The mentor robot moves. Its eyes follow the finger or the mouse, it waves hello, and on request it waves, dances, jumps, spins or sends love. It reads along, thinks, talks, and looks kind when someone feels bad.
+- Hindi and Marathi for the book. The menus stay in English.
+- `GET /v1/me/avatar-catalogue`; `avatar` and `setupDone` in `/v1/me`.
+
+**Changed**
+- Much larger pictures and less empty space on Home, in all themes.
+- New accounts are reminded at 8:30 PM unless they choose otherwise.
+
 ### The PDF book: 1 January 2027
 
 **Added**

@@ -9,6 +9,7 @@ import 'package:beyond_diary/core/design/components/app_select.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/core/design/components/mood.dart';
 import 'package:beyond_diary/core/design/components/night_scope.dart';
+import 'package:beyond_diary/features/insights/living_robot.dart';
 import 'package:beyond_diary/features/insights/insights.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
@@ -328,6 +329,8 @@ class MentorView extends StatelessWidget {
     required this.observations,
     required this.onImprove,
     this.conversation = const [],
+    this.mood = RobotMood.calm,
+    this.look,
     super.key,
   });
 
@@ -336,6 +339,10 @@ class MentorView extends StatelessWidget {
 
   /// Null hides the button, once the conversation has started.
   final VoidCallback? onImprove;
+
+  /// What the robot is doing, and where it looks.
+  final RobotMood mood;
+  final Offset? look;
 
   /// What was asked and answered, and the field to ask more.
   final List<Widget> conversation;
@@ -359,7 +366,7 @@ class MentorView extends StatelessWidget {
               },
             ),
       children: [
-        const AppArtwork(AppArt.robot, height: 170),
+        LivingRobot(mood: mood, look: look, buttons: true, greets: true),
         const SizedBox(height: AppSpacing.md),
         AppCard(
           color: c.surfaceMuted,

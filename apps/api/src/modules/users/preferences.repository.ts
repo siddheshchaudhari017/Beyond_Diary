@@ -5,13 +5,14 @@ import { DATABASE } from '../../database/database.module.js';
 import type { Database } from '../../database/database.module.js';
 
 /**
- * Only choices that work today. Languages wait for the approved launch list
- * (D-07b). Backup and sync has no setting, because everything is already
- * stored on the server (D-44).
+ * Only choices that work today. The language is the one of the book; the
+ * app's own text is in English until the launch list is approved (D-07b).
+ * Backup and sync has no setting, because everything is already stored on the
+ * server (D-44).
  */
 export const preferencesSchema = z
   .object({
-    language: z.enum(['en']),
+    language: z.enum(['en', 'hi', 'mr']),
     biographyStyle: z.enum(['storytelling']),
     theme: z.enum(['light', 'dark', 'cartoon']),
     /** Null turns the daily reminder off. */

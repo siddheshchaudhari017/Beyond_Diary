@@ -365,6 +365,90 @@ abstract final class PremiumColors {
   static const shine = Color(0xFFFFFFFF);
 }
 
+/// What a character can be coloured with. The codes come from the server.
+abstract final class AvatarColors {
+  static const skin = {
+    'porcelain': Color(0xFFFBE0D0),
+    'fair': Color(0xFFF8D0B4),
+    'peach': Color(0xFFF2BC94),
+    'honey': Color(0xFFE5A878),
+    'tan': Color(0xFFD2915F),
+    'caramel': Color(0xFFB57646),
+    'brown': Color(0xFF8B5431),
+    'deep': Color(0xFF5E3822),
+  };
+  static const hair = {
+    'black': Color(0xFF2A262C),
+    'espresso': Color(0xFF3F2A22),
+    'brown': Color(0xFF6B4229),
+    'auburn': Color(0xFF8C3F26),
+    'ginger': Color(0xFFC9682C),
+    'blonde': Color(0xFFE6BF6E),
+    'silver': Color(0xFFB9BDC9),
+    'rose': Color(0xFFEE8FB4),
+    'ocean': Color(0xFF3F8FD6),
+    'violet': Color(0xFF8658CF),
+  };
+  static const eyes = {
+    'black': Color(0xFF2A211E),
+    'brown': Color(0xFF6A3F22),
+    'hazel': Color(0xFF94713A),
+    'green': Color(0xFF4C8B57),
+    'blue': Color(0xFF3F7FC4),
+    'grey': Color(0xFF7A8796),
+  };
+  static const cloth = {
+    'black': Color(0xFF2E2D36),
+    'white': Color(0xFFF7F5F2),
+    'grey': Color(0xFF9A9DA8),
+    'navy': Color(0xFF2B3A6B),
+    'blue': Color(0xFF3F74CC),
+    'sky': Color(0xFF86C3EE),
+    'teal': Color(0xFF2FA39A),
+    'green': Color(0xFF4C9A57),
+    'yellow': Color(0xFFF6C63C),
+    'orange': Color(0xFFF0883A),
+    'red': Color(0xFFD8413F),
+    'pink': Color(0xFFF08FB2),
+    'purple': Color(0xFF7C57C8),
+    'brown': Color(0xFF7C543A),
+    'cream': Color(0xFFEFDFC4),
+  };
+  static const ink = Color(0xFF241A1C);
+  static const light = Color(0xFFFFFFFF);
+  static const cheek = Color(0xFFF0736A);
+  static const mouth = Color(0xFF7D2430);
+  static const tongue = Color(0xFFF0808A);
+  static const lip = Color(0xFFC4525A);
+  static const gold = Color(0xFFF5C445);
+  static const ruby = Color(0xFFD83A56);
+  static const lens = Color(0xFF26283A);
+
+  /// The little stage behind the character.
+  static const stageTop = Color(0xFFD9E1FB);
+  static const stageLow = Color(0xFFFFFFFF);
+  static const stageFloor = Color(0xFFC6CFF0);
+  static const stageNightTop = Color(0xFF2A3566);
+  static const stageNightLow = Color(0xFF17204A);
+  static const stageNightFloor = Color(0xFF10183A);
+}
+
+/// The mentor robot, in the colours of its picture on the board.
+abstract final class RobotColors {
+  static const shell = Color(0xFFF3E9F8);
+  static const shellShade = Color(0xFFC9B7DF);
+  static const outline = Color(0xFF7E6CA3);
+  static const visor = Color(0xFF0E1440);
+  static const visorLight = Color(0xFF26317A);
+  static const eye = Color(0xFF5FF0E0);
+  static const eyeLow = Color(0xFF25B9B6);
+  static const love = Color(0xFFFF7BA5);
+  static const joint = Color(0xFF3E6BD6);
+  static const jointShade = Color(0xFF27479E);
+  static const lamp = Color(0xFFFFD45C);
+  static const shadow = Color(0xFF2A2150);
+}
+
 /// The printed book on the Premium page. The same as in the PDF.
 abstract final class BookColors {
   static const foil = Color(0xFFFFDF8A);

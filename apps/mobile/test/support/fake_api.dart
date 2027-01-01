@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -12,6 +13,43 @@ typedef FakeRequest = ({
   Object? body,
 });
 typedef FakeReply = (int status, Object? body);
+
+/// The server's own list, so the app is tested with what it really gets.
+Map<String, Object?> avatarCatalogue() {
+  final source = File('../api/src/modules/users/avatar-catalogue.ts')
+      .readAsStringSync();
+  List<String> codes(String text) => [
+    for (final word in RegExp("'([a-z_]+)'").allMatches(text)) word[1]!,
+  ];
+  final colours = codes(
+    RegExp(r'COLOURS = \[(.*?)\]', dotAll: true).firstMatch(source)![1]!,
+  );
+  final table = RegExp(
+    r'PARTS = \{(.*?)\n\}',
+    dotAll: true,
+  ).firstMatch(source)![1]!;
+  final premium = RegExp(
+    r'PREMIUM[^=]*= \{(.*?)\n\}',
+    dotAll: true,
+  ).firstMatch(source)![1]!;
+  Map<String, List<String>> lists(String text) => {
+    for (final row in RegExp(
+      r'(\w+): (?:\[(.*?)\]|COLOURS)',
+      dotAll: true,
+    ).allMatches(text))
+      row[1]!: row[2] == null ? colours : codes(row[2]!),
+  };
+  final paid = lists(premium);
+  return {
+    'parts': {
+      for (final MapEntry(:key, :value) in lists(table).entries)
+        key: [
+          for (final code in value)
+            {'code': code, 'premium': paid[key]?.contains(code) ?? false},
+        ],
+    },
+  };
+}
 
 /// Stands in for the server at the network level, so the app's real client,
 /// token handling and screens are all exercised.
@@ -28,6 +66,8 @@ class FakeApi implements HttpClientAdapter {
     'accountType': 'free',
     'tagline': null,
     'photoUrl': null,
+    'avatar': null,
+    'setupDone': true,
     'stats': {'entries': 0, 'entriesToday': 0, 'streak': 0, 'milestones': 0},
     'gamification': {'level': 1, 'xp': 0, 'xpToNext': 100},
   };
@@ -171,6 +211,8 @@ class FakeApi implements HttpClientAdapter {
   FakeReply? _diary(FakeRequest request) {
     final body = request.body;
     switch ((request.method, request.path)) {
+      case ('GET', 'me/avatar-catalogue'):
+        return (200, avatarCatalogue());
       case ('GET', 'insights'):
         return (200, insights);
       case ('GET', 'mood'):

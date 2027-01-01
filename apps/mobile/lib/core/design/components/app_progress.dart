@@ -60,19 +60,19 @@ class AppProgressRing extends StatelessWidget {
   }
 }
 
-/// A card with a picture standing on its lower edge, as on board screen 3.
+/// A card with a big picture standing on its lower edge, as on board screen 3.
 class _PictureCard extends StatelessWidget {
   const _PictureCard({
     required this.color,
-    required this.art,
+    required this.picture,
     required this.onTap,
     required this.child,
+    this.pictureFirst = false,
   });
 
-  static const _height = 164.0;
-
   final Color color;
-  final AppArt? art;
+  final Widget picture;
+  final bool pictureFirst;
   final VoidCallback? onTap;
   final Widget child;
 
@@ -84,36 +84,51 @@ class _PictureCard extends StatelessWidget {
       color: color,
       onTap: onTap,
       padding: EdgeInsets.zero,
-      child: Stack(
-        children: [
-          if (art != null && roomy)
-            PositionedDirectional(
-              end: 0,
-              top: AppSpacing.sm,
-              bottom: 0,
-              child: AppArtwork(
-                art!,
-                width: 132,
-                alignment: AlignmentDirectional.bottomEnd,
+      child: LayoutBuilder(
+        builder: (context, space) {
+          final width = space.maxWidth * 0.5;
+          final height = (width * 1.18).clamp(150.0, 264.0);
+          return Stack(
+            children: [
+              if (roomy)
+                PositionedDirectional(
+                  start: pictureFirst ? 0 : null,
+                  end: pictureFirst ? null : 0,
+                  top: AppSpacing.sm,
+                  bottom: 0,
+                  width: width,
+                  child: picture,
+                ),
+              ConstrainedBox(
+                constraints: BoxConstraints(minHeight: roomy ? height : 112),
+                child: Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(
+                    roomy && pictureFirst
+                        ? width + AppSpacing.sm
+                        : AppSpacing.lg,
+                    AppSpacing.md,
+                    roomy && !pictureFirst ? width : AppSpacing.md,
+                    AppSpacing.md,
+                  ),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    heightFactor: 1,
+                    child: child,
+                  ),
+                ),
               ),
-            ),
-          ConstrainedBox(
-            constraints: BoxConstraints(minHeight: roomy ? _height : 112),
-            child: Padding(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                AppSpacing.lg,
-                AppSpacing.lg,
-                art != null && roomy ? 136 : AppSpacing.lg,
-                AppSpacing.lg,
-              ),
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                heightFactor: 1,
-                child: child,
-              ),
-            ),
-          ),
-        ],
+              if (onTap != null)
+                PositionedDirectional(
+                  end: AppSpacing.sm,
+                  top: AppSpacing.sm,
+                  child: Icon(
+                    AppIcons.forward,
+                    color: context.colors.textSecondary,
+                  ),
+                ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -123,12 +138,16 @@ class StreakCard extends StatelessWidget {
   const StreakCard({
     required this.days,
     required this.message,
+    this.character,
     this.onTap,
     super.key,
   });
 
   final int days;
   final String message;
+
+  /// The user's own character, instead of the boy from the board.
+  final Widget? character;
   final VoidCallback? onTap;
 
   @override
@@ -139,8 +158,12 @@ class StreakCard extends StatelessWidget {
     final c = context.colors;
     return _PictureCard(
       color: c.streakSurface,
-      // Board 1 draws the boy; board 2 only the flame.
-      art: c.nightAccents ? null : AppArt.boyWriting,
+      picture:
+          character ??
+          const AppArtwork(
+            AppArt.boyWriting,
+            alignment: AlignmentDirectional.bottomEnd,
+          ),
       onTap: onTap,
       child: Row(
         children: [
@@ -148,7 +171,7 @@ class StreakCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AppArtwork(AppArt.flame, height: 76),
+                const AppArtwork(AppArt.flame, height: 96),
                 const SizedBox(height: AppSpacing.sm),
                 Text(
                   AppLocalizations.of(context).streakDays(days),
@@ -161,7 +184,6 @@ class StreakCard extends StatelessWidget {
               ],
             ),
           ),
-          if (onTap != null) Icon(AppIcons.forward, color: c.textSecondary),
         ],
       ),
     );
@@ -174,6 +196,7 @@ class LevelCard extends StatelessWidget {
     required this.xp,
     this.title,
     this.xpGoal,
+    this.character,
     this.onTap,
     super.key,
   });
@@ -184,28 +207,29 @@ class LevelCard extends StatelessWidget {
 
   /// Null until the points for each level are decided (D-19).
   final int? xpGoal;
+
+  /// The user's own character, instead of the boy from the board.
+  final Widget? character;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    // Large text needs the whole width.
-    final picture = MediaQuery.textScalerOf(context).scale(1) < 1.5;
     return _PictureCard(
       color: context.colors.levelSurface,
-      art: null,
+      picture: character ?? const AppArtwork(AppArt.boyCelebrating),
+      pictureFirst: true,
       onTap: onTap,
       child: Row(
         children: [
-          if (picture) ...[
-            const AppArtwork(AppArt.boyCelebrating, height: 140, width: 140),
-            const SizedBox(width: AppSpacing.md),
-          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(l10n.levelNumber(level), style: context.text.titleMedium),
+                Text(
+                  l10n.levelNumber(level),
+                  style: context.text.headlineSmall,
+                ),
                 if (title != null) Text(title!, style: context.text.bodyMedium),
                 const SizedBox(height: AppSpacing.sm),
                 if (xpGoal case final goal?) ...[
@@ -221,8 +245,6 @@ class LevelCard extends StatelessWidget {
               ],
             ),
           ),
-          if (onTap != null)
-            Icon(AppIcons.forward, color: context.colors.textSecondary),
         ],
       ),
     );

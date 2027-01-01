@@ -52,7 +52,10 @@ await run(async () => {
       });
       const { id } = await db
         .updateTable('users')
-        .set({ email_verified_at: new Date() })
+        .set({
+          email_verified_at: new Date(),
+          setup_completed_at: new Date(),
+        })
         .where('email', '=', EMAIL)
         .where('status', '=', 'active')
         .returning('id')

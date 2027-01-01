@@ -52,6 +52,8 @@ They will be built from the same components. Each gets a preview for owner appro
 - **Settings:** edit profile; reminder, sound, language and theme pickers; privacy; data export; account deletion; help; about
 - **Magical features:** the working screens of all six
 
+Avatar page, setup steps and ready page (D-56): built from the owner's description in `features/avatar/`. The layout follows the screenshots the owner gave; the artwork is our own.
+
 ## 4. Design tokens
 
 The code is the source of truth, in `apps/mobile/lib/core/design/`:

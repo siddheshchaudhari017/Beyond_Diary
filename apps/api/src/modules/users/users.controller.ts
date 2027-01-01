@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { CurrentUser } from '../auth/auth.guard.js';
 import { displayName, timezone } from '../auth/auth.schemas.js';
 import type { Identity } from '../auth/sessions.service.js';
+import { avatarCatalogue, avatarSchema } from './avatar-catalogue.js';
 import {
   PreferencesRepository,
   preferencesSchema,
@@ -19,6 +20,10 @@ const updateSchema = z
     tagline: z.string().trim().max(80, 'Use at most 80 characters'),
     /** A confirmed `profile_photo`. Null removes the photo. */
     photoMediaId: z.uuid().nullable(),
+    /** Null goes back to the standard character. */
+    avatar: avatarSchema.nullable(),
+    /** The first-time setup was finished or skipped. */
+    setupDone: z.literal(true),
   })
   .partial()
   .refine((value) => Object.keys(value).length > 0, 'Nothing to change');
@@ -44,6 +49,11 @@ export class UsersController {
   ) {
     await this.users.update(userId, body);
     return this.users.profile(userId);
+  }
+
+  @Get('avatar-catalogue')
+  getAvatarCatalogue() {
+    return avatarCatalogue();
   }
 
   @Get('preferences')

@@ -167,6 +167,22 @@ Evidence:
 
 None recorded for the application. Design gaps are in [OPEN_DECISIONS.md](OPEN_DECISIONS.md).
 
+## Avatar, first-time setup and the living robot
+
+1 January 2027, Windows 11, Microsoft Edge, PostgreSQL 16, temporary database with a newly made account.
+
+| Check | Result |
+|---|---|
+| Flutter tests | 522 passed |
+| API unit, endpoint, database tests | 88, 16 and 110 passed |
+| Every code in the server's catalogue has its own drawing in the app | Passed |
+| Saving a Premium item without Premium | Refused by the server; the app offers Premium or takes it off |
+| Live: sign up, avatar, reload in the middle, choices, ready page, Home | Works; the reload continues with the saved avatar |
+| Live: robot follows the mouse, dances, jumps, sends love | Works. A frame takes 7 ms (median), 14 ms (95 %) without a graphics card |
+| Small, large and wide screens, text at double size, three themes | No overflow |
+
+Not run: phones, and the robot with a real AI answer (needs the AI key).
+
 ## PDF book and token renewal
 
 1 January 2027, Windows 11, Microsoft Edge, PostgreSQL 16, temporary database with the 64-entry demo diary.

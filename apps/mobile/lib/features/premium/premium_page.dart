@@ -171,6 +171,7 @@ class _OfferState extends ConsumerState<_Offer> {
           l10n.premiumPointFile,
           l10n.premiumPointPhotos,
           l10n.premiumPointPrint,
+          l10n.premiumPointAvatar,
         ])
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.md),

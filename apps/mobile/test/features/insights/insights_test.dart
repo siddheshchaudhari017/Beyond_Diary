@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/features/insights/insights_views.dart';
+import 'package:beyond_diary/features/insights/living_robot.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -181,6 +184,38 @@ void main() {
       await tap(tester, find.text('Send'));
       expect(find.textContaining('not available right now'), findsOneWidget);
       expect(find.text('How am I?'), findsOneWidget);
+    });
+
+    testWidgets('the robot reads along, thinks, talks and cares', (
+      tester,
+    ) async {
+      final answer = Completer<FakeReply>();
+      api.on('mentor/messages', (_) => answer.future);
+      RobotMood mood() =>
+          tester.widget<LivingRobot>(find.byType(LivingRobot)).mood;
+      await open(tester, 'AI mentor');
+      expect(mood(), RobotMood.calm);
+      await tester.enterText(find.byType(TextField), 'How am I?');
+      await tester.pump();
+      expect(mood(), RobotMood.reading);
+      await tester.tap(find.text('Send'));
+      await tester.pump();
+      expect(mood(), RobotMood.thinking);
+      answer.complete(reply('answer', 'You do well.'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(mood(), RobotMood.talking);
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+      expect(mood(), RobotMood.calm);
+
+      api.on('mentor/messages', (_) => reply('support', 'Call someone.'));
+      await tester.enterText(find.byType(TextField), 'I feel lost');
+      await tester.tap(find.text('Send'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(mood(), RobotMood.caring);
+      await tester.pump(const Duration(seconds: 10));
     });
   });
 }

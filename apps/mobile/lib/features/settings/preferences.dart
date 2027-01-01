@@ -21,7 +21,11 @@ class Preferences {
     required this.reminderSound,
     required this.emailReminders,
     required this.pushReminders,
+    this.language = 'en',
   });
+
+  /// Offered when a reminder is switched on.
+  static const suggestedTime = TimeOfDay(hour: 20, minute: 30);
 
   Preferences.fromJson(Map<String, dynamic> json)
     : theme =
@@ -33,7 +37,8 @@ class Preferences {
         orElse: () => ReminderSound.chime,
       ),
       emailReminders = json['emailReminders'] as bool,
-      pushReminders = json['pushReminders'] as bool;
+      pushReminders = json['pushReminders'] as bool,
+      language = json['language'] as String? ?? 'en';
 
   final AppThemeChoice theme;
 
@@ -42,6 +47,9 @@ class Preferences {
   final ReminderSound reminderSound;
   final bool emailReminders;
   final bool pushReminders;
+
+  /// The language of the book.
+  final String language;
 
   static TimeOfDay? _time(String? text) => text == null
       ? null

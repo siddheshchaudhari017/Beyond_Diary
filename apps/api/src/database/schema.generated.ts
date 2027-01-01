@@ -281,6 +281,7 @@ export interface UserBadges {
 }
 
 export interface Users {
+  avatar: Json | null;
   created_at: Generated<Timestamp>;
   deleted_at: Timestamp | null;
   display_name: string;
@@ -289,6 +290,7 @@ export interface Users {
   id: Generated<string>;
   password_hash: string | null;
   photo_object_key: string | null;
+  setup_completed_at: Timestamp | null;
   status: Generated<string>;
   tagline: string | null;
   timezone: Generated<string>;

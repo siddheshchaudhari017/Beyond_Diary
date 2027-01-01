@@ -34,7 +34,7 @@ Updated: 1 January 2027. Branch: `feature/sprint-9-search` (holds Sprints 9 to 1
 | 13 Premium | 4/6 | Real store receipts, renewals, refunds: not built |
 | 15 Quality, 16 Deployment | 1/5, 0/5 | Phones, targets, people, a host |
 
-Last test run: Flutter 503 passed; API 88 unit, 16 endpoint and 108 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
+Last test run: Flutter 522 passed; API 88 unit, 16 endpoint and 110 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
 
 ## Waiting for the owner
 
@@ -69,13 +69,13 @@ Last test run: Flutter 503 passed; API 88 unit, 16 endpoint and 108 database pas
 | `apps/mobile/lib/features/onboarding/`, `settings/` | First start; preferences, pickers, reminder, privacy, help, about |
 | `apps/mobile/lib/features/{capture,journal,progress}/` | Recording, preview, saving; journal, calendar, milestones; streak and badges. `*_views.dart` only draw |
 | `journal/journey_{view,road,boy}.dart`, `progress/living_flame.dart`, `premium/{premium_card,story_book}.dart` | In `features/`: the Journey road (D-54), fire, golden Premium card, moving book (D-55) |
+| `apps/mobile/lib/features/avatar/` | Avatar (`avatar_painter.dart` draws it), its page, first-time setup (D-56). The robot is `insights/living_robot.dart` |
 | `apps/mobile/lib/features/book/` | Reader: `page_curl.dart`, `paginator.dart`, `reader.dart`; data in `book.dart` |
 | `apps/mobile/lib/features/{search,insights,premium,magical}/` | Search; insights, mood, mentor; Premium, PDF, data export; time machine, letters, movie, podcast |
 | `apps/mobile/lib/core/device/` | Microphone, photos, files, share sheet, reading voice; fakes in `test/support/fake_device.dart` |
 | `apps/mobile/lib/features/gallery/` | Development-only gallery and sample data |
 | `apps/mobile/lib/l10n/app_en.arb` | All interface text. The Dart files beside it are generated |
 | `apps/api/src/main.ts`, `worker.ts` | API and worker entry points; shared start-up in `run.ts` |
-| `apps/api/src/config/env.ts` | Environment validation |
 | `apps/api/migrations/` | Numbered SQL; never edit an applied file |
 | `apps/api/src/database/` | Connection, migration runner, generated table types |
 | `apps/api/src/common/` | `AppError`, error filter, request log, validation, `describeError` |
@@ -88,8 +88,7 @@ Last test run: Flutter 503 passed; API 88 unit, 16 endpoint and 108 database pas
 | `infra/dev.ps1` | Database, Mailpit, API and worker for development |
 | `apps/api/src/modules/exports/book-pdf.ts`, `apps/api/assets/cover/make-cover.mjs` | The PDF book; the script draws its covers and the app's `pdf_cover.jpg` |
 | `apps/api/src/dev/` | Demo diary for `npm run seed` |
-| `apps/api/Dockerfile`, `infra/docker-compose.production.yml` | Deployment; untested |
-| `infra/backup.sh`, `restore.sh` | Tested locally |
+| `apps/api/Dockerfile`, `infra/docker-compose.production.yml`, `infra/backup.sh`, `restore.sh` | Deployment, untested; backup, tested locally |
 | `docs/`, folders 00 to 07 | Approved requirements and design |
 | `docs/08-project-management/` | Plan, backlog, tracker, database and API design, UI guide, tests |
 
@@ -105,6 +104,7 @@ Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/0
 - Themes: `cartoon` (default, D-47), `light` (board 2) and `dark`. `NightScope` marks the parts that stay navy in Light. Raw colours only in `app_colors.dart`, enforced by a test
 - Preferences are saved on the server; a choice shows only after it is saved (D-44)
 - The Journal tab is called Journey and is a road; `TimelineView` is its fallback list (D-54)
+- A new account goes through avatar and preferences first; `AppShell` sends it there until `setupDone`. Avatar items and what is Premium: `users/avatar-catalogue.ts` on the server; each new code needs a drawing (D-56)
 - Onboarding shows once per phone installation, but on the website at every visit until signed in and after logging out (D-45)
 - New screens reuse the shared components and meet the ten Playbook points (UI guide section 7)
 
@@ -139,7 +139,7 @@ S:/dev/pg/Library/bin/pg_ctl -D S:/dev/pg-data -l S:/dev/pg-data/server.log star
 - Job handlers write through `writeForActiveUser`, and must be safe to run twice.
 - `date` columns are `YYYY-MM-DD` text, not `Date` objects.
 - Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`. Material is a separate package in this Flutter version.
-- The API uses ES modules: local imports end in `.js`.
+- The API uses ES modules: local imports end in `.js`. Environment validation is in `src/config/env.ts`.
 - `nest-cli.json` keeps `deleteOutDir` off, because the API and worker watch modes share `dist`.
 - Flutter's contrast check can misread thin small text. Use `titleSmall` or `titleMedium`; the palette test has the exact values.
 - Movement that never ends must ask `AppMotion.alive`; tests turn it off, or `pumpAndSettle` never returns.

@@ -165,6 +165,8 @@ void main() {
       await tap(tester, 'Later');
       await tester.tap(find.text('Profile').last);
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Confirm email'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Confirm email'));
       await tester.pumpAndSettle();
       expect(find.byType(VerifyEmailPage), findsOneWidget);

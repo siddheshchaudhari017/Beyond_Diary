@@ -3,6 +3,8 @@ import 'package:beyond_diary/features/auth/presentation/log_in_page.dart';
 import 'package:beyond_diary/features/auth/presentation/reset_password_page.dart';
 import 'package:beyond_diary/features/auth/presentation/sign_up_page.dart';
 import 'package:beyond_diary/features/auth/presentation/verify_email_page.dart';
+import 'package:beyond_diary/features/avatar/avatar_page.dart';
+import 'package:beyond_diary/features/avatar/setup_pages.dart';
 import 'package:beyond_diary/features/book/book_pages.dart';
 import 'package:beyond_diary/features/capture/capture.dart';
 import 'package:beyond_diary/features/capture/capture_page.dart';
@@ -71,6 +73,12 @@ abstract final class AppRoutes {
   static const logIn = '/log-in';
   static const resetPassword = '/reset-password';
   static const verifyEmail = '/verify-email';
+
+  /// The first steps of a new account.
+  static const setup = '/setup/avatar';
+  static const setupPreferences = '/setup/preferences';
+  static const setupReady = '/setup/ready';
+  static const avatar = '/avatar';
 
   static const welcome = '/welcome';
 
@@ -245,6 +253,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.welcome,
         builder: (_, _) => const OnboardingPage(),
       ),
+      GoRoute(
+        path: AppRoutes.setup,
+        builder: (_, _) => const AvatarPage(setup: true),
+      ),
+      GoRoute(
+        path: AppRoutes.setupPreferences,
+        builder: (_, _) => const SetupPreferencesPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.setupReady,
+        builder: (_, _) => const SetupReadyPage(),
+      ),
+      GoRoute(path: AppRoutes.avatar, builder: (_, _) => const AvatarPage()),
       GoRoute(
         path: AppRoutes.settings,
         builder: (_, _) => const SettingsPage(),

@@ -2455,6 +2455,342 @@ abstract class AppLocalizations {
   /// **'Your mood is about the same as last month.'**
   String get moodSame;
 
+  /// No description provided for @actionSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get actionSkip;
+
+  /// No description provided for @actionContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get actionContinue;
+
+  /// No description provided for @setupStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {count}'**
+  String setupStep(int step, int count);
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get setupTitle;
+
+  /// No description provided for @setupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change all of this later in Settings.'**
+  String get setupBody;
+
+  /// No description provided for @setupReminderEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it to my email'**
+  String get setupReminderEmail;
+
+  /// No description provided for @languageHindi.
+  ///
+  /// In en, this message translates to:
+  /// **'हिन्दी (Hindi)'**
+  String get languageHindi;
+
+  /// No description provided for @languageMarathi.
+  ///
+  /// In en, this message translates to:
+  /// **'मराठी (Marathi)'**
+  String get languageMarathi;
+
+  /// No description provided for @languageNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The language of your book. The menus are in English for now.'**
+  String get languageNote;
+
+  /// No description provided for @readyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all set, {name}!'**
+  String readyTitle(String name);
+
+  /// No description provided for @readyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your diary is ready. How was your day? Tell it your first memory.'**
+  String get readyBody;
+
+  /// No description provided for @readyWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add my first entry'**
+  String get readyWrite;
+
+  /// No description provided for @readyLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get readyLater;
+
+  /// No description provided for @avatarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is the hero of your story?'**
+  String get avatarTitle;
+
+  /// No description provided for @avatarBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a character. Next you pick the hair, the face and the clothes.'**
+  String get avatarBody;
+
+  /// No description provided for @avatarMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get avatarMale;
+
+  /// No description provided for @avatarFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get avatarFemale;
+
+  /// No description provided for @avatarEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit avatar'**
+  String get avatarEdit;
+
+  /// No description provided for @avatarCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create avatar'**
+  String get avatarCreate;
+
+  /// No description provided for @avatarClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get avatarClose;
+
+  /// No description provided for @avatarUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get avatarUndo;
+
+  /// No description provided for @avatarRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get avatarRedo;
+
+  /// No description provided for @avatarSurprise.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise me'**
+  String get avatarSurprise;
+
+  /// No description provided for @avatarSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your avatar is saved'**
+  String get avatarSaved;
+
+  /// No description provided for @avatarLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the wardrobe'**
+  String get avatarLoadError;
+
+  /// No description provided for @avatarTrying.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying on'**
+  String get avatarTrying;
+
+  /// No description provided for @avatarLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get avatarLeaveTitle;
+
+  /// No description provided for @avatarLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes to the avatar will be lost.'**
+  String get avatarLeaveBody;
+
+  /// No description provided for @avatarLeaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get avatarLeaveAction;
+
+  /// No description provided for @avatarTabLooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar'**
+  String get avatarTabLooks;
+
+  /// No description provided for @avatarTabFashion.
+  ///
+  /// In en, this message translates to:
+  /// **'Fashion'**
+  String get avatarTabFashion;
+
+  /// No description provided for @avatarPartBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Character'**
+  String get avatarPartBody;
+
+  /// No description provided for @avatarPartSkin.
+  ///
+  /// In en, this message translates to:
+  /// **'Skin'**
+  String get avatarPartSkin;
+
+  /// No description provided for @avatarPartHair.
+  ///
+  /// In en, this message translates to:
+  /// **'Hair style'**
+  String get avatarPartHair;
+
+  /// No description provided for @avatarPartEyes.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyes'**
+  String get avatarPartEyes;
+
+  /// No description provided for @avatarPartBrows.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyebrows'**
+  String get avatarPartBrows;
+
+  /// No description provided for @avatarPartMouth.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouth'**
+  String get avatarPartMouth;
+
+  /// No description provided for @avatarPartBeard.
+  ///
+  /// In en, this message translates to:
+  /// **'Beard'**
+  String get avatarPartBeard;
+
+  /// No description provided for @avatarPartTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Tops'**
+  String get avatarPartTop;
+
+  /// No description provided for @avatarPartBottom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottoms'**
+  String get avatarPartBottom;
+
+  /// No description provided for @avatarPartShoes.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoes'**
+  String get avatarPartShoes;
+
+  /// No description provided for @avatarPartGlasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Glasses'**
+  String get avatarPartGlasses;
+
+  /// No description provided for @avatarPartHat.
+  ///
+  /// In en, this message translates to:
+  /// **'Hats'**
+  String get avatarPartHat;
+
+  /// No description provided for @avatarPartColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get avatarPartColour;
+
+  /// No description provided for @avatarItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{part}: {name}'**
+  String avatarItem(String part, String name);
+
+  /// No description provided for @avatarPremiumItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{item}, Premium'**
+  String avatarPremiumItem(String item);
+
+  /// No description provided for @avatarPremiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking great!'**
+  String get avatarPremiumTitle;
+
+  /// No description provided for @avatarPremiumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'These need Premium: {items}. You can also save your avatar without them.'**
+  String avatarPremiumBody(String items);
+
+  /// No description provided for @avatarPremiumSee.
+  ///
+  /// In en, this message translates to:
+  /// **'See Premium'**
+  String get avatarPremiumSee;
+
+  /// No description provided for @avatarPremiumTakeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Take them off'**
+  String get avatarPremiumTakeOff;
+
+  /// No description provided for @premiumPointAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'All hair styles and clothes for your avatar'**
+  String get premiumPointAvatar;
+
+  /// No description provided for @robotWave.
+  ///
+  /// In en, this message translates to:
+  /// **'Wave'**
+  String get robotWave;
+
+  /// No description provided for @robotDance.
+  ///
+  /// In en, this message translates to:
+  /// **'Dance'**
+  String get robotDance;
+
+  /// No description provided for @robotJump.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump'**
+  String get robotJump;
+
+  /// No description provided for @robotSpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin'**
+  String get robotSpin;
+
+  /// No description provided for @robotLove.
+  ///
+  /// In en, this message translates to:
+  /// **'Send love'**
+  String get robotLove;
+
   /// No description provided for @mentorHello.
   ///
   /// In en, this message translates to:

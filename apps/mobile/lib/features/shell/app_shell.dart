@@ -4,6 +4,8 @@ import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
+import 'package:beyond_diary/core/design/components/app_status_view.dart';
+import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/features/settings/preferences.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
@@ -25,6 +27,15 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Brings the user's saved theme to a new phone. Failing is harmless.
     ref.listen(preferencesProvider, (_, _) {});
+    // A new account makes its avatar and its choices first.
+    if (ref.watch(
+      profileProvider.select((profile) => profile.value?.setupDone == false),
+    )) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) context.go(AppRoutes.setup);
+      });
+      return const Scaffold(body: AppStatusView.loading());
+    }
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
     Widget tab(int index, String label, IconData icon, IconData selected) =>

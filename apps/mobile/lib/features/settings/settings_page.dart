@@ -43,6 +43,18 @@ String themeName(AppLocalizations l10n, AppThemeChoice theme) =>
       AppThemeChoice.cartoon => l10n.themeCartoon,
     };
 
+Map<ReminderSound, String> soundNames(AppLocalizations l10n) => {
+  ReminderSound.chime: l10n.soundChime,
+  ReminderSound.standard: l10n.soundDefault,
+  ReminderSound.silent: l10n.soundSilent,
+};
+
+Map<String, String> languageNames(AppLocalizations l10n) => {
+  'en': l10n.languageEnglish,
+  'hi': l10n.languageHindi,
+  'mr': l10n.languageMarathi,
+};
+
 /// Shows [builder] once the saved choices have loaded.
 class PreferencesView extends ConsumerWidget {
   const PreferencesView({required this.builder, super.key});
@@ -104,11 +116,8 @@ class SettingsPage extends ConsumerWidget {
       children: [
         PreferencesView(
           builder: (saved) {
-            final sounds = {
-              ReminderSound.chime: l10n.soundChime,
-              ReminderSound.standard: l10n.soundDefault,
-              ReminderSound.silent: l10n.soundSilent,
-            };
+            final sounds = soundNames(l10n);
+            final languages = languageNames(l10n);
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -134,11 +143,11 @@ class SettingsPage extends ConsumerWidget {
                 AppListRow(
                   icon: AppIcons.language,
                   label: l10n.languageTitle,
-                  value: l10n.languageEnglish,
+                  value: languages[saved.language],
                   onTap: () => pick(
                     l10n.languageTitle,
-                    {'en': l10n.languageEnglish},
-                    'en',
+                    languages,
+                    saved.language,
                     (code) => {'language': code},
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:beyond_diary/app/app.dart';
 import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/app_theme.dart';
+import 'package:beyond_diary/features/avatar/avatar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +13,12 @@ import '../support/harness.dart';
 /// Every screen of Sprints 9 to 14, opened by its address with real content.
 void main() {
   final pages = {
+    'home': AppRoutes.home,
+    'avatar': AppRoutes.avatar,
+    'setup_avatar': AppRoutes.setup,
+    'setup_preferences': AppRoutes.setupPreferences,
+    'setup_ready': AppRoutes.setupReady,
+    'profile': AppRoutes.profile,
     'book': AppRoutes.book,
     'reader': AppRoutes.reader,
     'chapter_edit': AppRoutes.chapterEdit('a'),
@@ -125,7 +132,8 @@ void main() {
           },
         ),
       );
-    api.preferences['theme'] = theme.name;
+    api.user['avatar'] = Avatar.standardFemale.toJson();
+    api.preferences.addAll({'theme': theme.name, 'reminderTime': '20:30'});
     return api;
   }
 
@@ -177,7 +185,8 @@ void main() {
           labeledTapTargetGuideline,
           // Misreads the thin small text of the tab bar and of text fields;
           // the palette test has their exact values.
-          if (key != 'book' && key != 'chapter_edit') textContrastGuideline,
+          if (!const {'home', 'profile', 'book', 'chapter_edit'}.contains(key))
+            textContrastGuideline,
         ]) {
           final result = await guide.evaluate(tester);
           if (!result.passed) problems.add('$key: ${result.reason}');

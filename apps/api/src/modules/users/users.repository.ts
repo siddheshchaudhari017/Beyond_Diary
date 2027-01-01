@@ -5,6 +5,9 @@ import { OBJECT_STORAGE } from '../../adapters/ports.js';
 import type { ObjectStoragePort } from '../../adapters/ports.js';
 import { ENV } from '../../config/config.module.js';
 import type { Env } from '../../config/env.js';
+import { BillingService } from '../billing/billing.service.js';
+import { avatarSchema, needsPremium } from './avatar-catalogue.js';
+import type { Avatar } from './avatar-catalogue.js';
 import {
   currentStreak,
   GamificationService,
@@ -19,6 +22,7 @@ export class UsersRepository {
     @Inject(OBJECT_STORAGE) private readonly storage: ObjectStoragePort,
     @Inject(ENV) private readonly env: Env,
     private readonly gamification: GamificationService,
+    private readonly billing: BillingService,
   ) {}
 
   async profile(userId: string) {
@@ -33,6 +37,8 @@ export class UsersRepository {
         'users.timezone',
         'users.tagline',
         'users.photo_object_key',
+        'users.avatar',
+        'users.setup_completed_at',
         'gamification.last_entry_date',
         sql<string>`(now() AT TIME ZONE users.timezone)::date`.as('today'),
         'gamification.xp',
@@ -86,6 +92,8 @@ export class UsersRepository {
             this.env.SIGNED_URL_TTL,
           )
         : null,
+      avatar: storedAvatar(user.avatar),
+      setupDone: user.setup_completed_at !== null,
       accountType: user.premium ? 'premium' : 'free',
       stats: {
         entries: user.entries ?? 0,
@@ -104,6 +112,8 @@ export class UsersRepository {
       timezone?: string;
       tagline?: string;
       photoMediaId?: string | null;
+      avatar?: Avatar | null;
+      setupDone?: true;
     },
   ): Promise<void> {
     let photo: string | null | undefined;
@@ -121,6 +131,7 @@ export class UsersRepository {
     } else {
       photo = changes.photoMediaId;
     }
+    if (changes.avatar) await this.checkAvatar(userId, changes.avatar);
     // The cleanup job removes the photo that this replaces.
     await this.db
       .updateTable('users')
@@ -129,10 +140,28 @@ export class UsersRepository {
         timezone: changes.timezone,
         tagline: changes.tagline === '' ? null : changes.tagline,
         photo_object_key: photo,
+        avatar: changes.avatar && JSON.stringify(changes.avatar),
+        setup_completed_at: changes.setupDone && new Date(),
         updated_at: new Date(),
       })
       .where('id', '=', userId)
       .where('status', '=', 'active')
       .execute();
   }
+
+  private async checkAvatar(userId: string, next: Avatar): Promise<void> {
+    const user = await this.db
+      .selectFrom('users')
+      .select('avatar')
+      .where('id', '=', userId)
+      .where('status', '=', 'active')
+      .executeTakeFirst();
+    if (needsPremium(next, storedAvatar(user?.avatar))) {
+      await this.billing.requirePremium(userId);
+    }
+  }
 }
+
+/** Null when nothing is stored, or when a part no longer exists. */
+const storedAvatar = (value: unknown): Avatar | null =>
+  avatarSchema.safeParse(value).data ?? null;

@@ -17,7 +17,7 @@ Request and response formats are defined in [08-api-documentation.md](../02-desi
 |---|---|---|---|
 | Health | `GET /health`, `/health/jobs`, `/ready` | 1, 3, 15 | Completed |
 | Auth | `POST /auth/register`, `/login`, `/google`, `/apple`, `/refresh`, `/logout`, `/verify-email`, `/verify-email/resend`, `/forgot-password`, `/reset-password` | 4 | Completed; Google and Apple with mock accounts only |
-| User | `GET`, `PATCH /me` | 4 | Completed |
+| User | `GET`, `PATCH /me` (also `avatar`, `setupDone`), `GET /me/avatar-catalogue` | 4 | Completed; 403 for a Premium item without Premium |
 | User | `GET`, `PATCH /me/preferences` | 5 | Completed |
 | Media | `POST /media/sign-upload`, `/media/confirm`; `GET /media/{id}/sign-download` | 6 | Completed; real R2 not tried |
 | Capture | `POST /entries/preview`, `POST /entries` | 6, 7 | Completed; real AI not tried |

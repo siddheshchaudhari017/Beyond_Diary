@@ -597,6 +597,103 @@
   "moodBetter": "Your mood is better than last month.",
   "moodHarder": "This month feels harder than the last one. Be kind to yourself.",
   "moodSame": "Your mood is about the same as last month.",
+  "actionSkip": "Skip",
+  "actionContinue": "Continue",
+  "setupStep": "Step {step} of {count}",
+  "@setupStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "setupTitle": "Make it yours",
+  "setupBody": "You can change all of this later in Settings.",
+  "setupReminderEmail": "Send it to my email",
+  "languageHindi": "हिन्दी (Hindi)",
+  "languageMarathi": "मराठी (Marathi)",
+  "languageNote": "The language of your book. The menus are in English for now.",
+  "readyTitle": "You are all set, {name}!",
+  "@readyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "readyBody": "Your diary is ready. How was your day? Tell it your first memory.",
+  "readyWrite": "Add my first entry",
+  "readyLater": "Later",
+  "avatarTitle": "Who is the hero of your story?",
+  "avatarBody": "Choose a character. Next you pick the hair, the face and the clothes.",
+  "avatarMale": "Male",
+  "avatarFemale": "Female",
+  "avatarEdit": "Edit avatar",
+  "avatarCreate": "Create avatar",
+  "avatarClose": "Close",
+  "avatarUndo": "Undo",
+  "avatarRedo": "Redo",
+  "avatarSurprise": "Surprise me",
+  "avatarSaved": "Your avatar is saved",
+  "avatarLoadError": "Could not load the wardrobe",
+  "avatarTrying": "Trying on",
+  "avatarLeaveTitle": "Leave without saving?",
+  "avatarLeaveBody": "Your changes to the avatar will be lost.",
+  "avatarLeaveAction": "Leave",
+  "avatarTabLooks": "Avatar",
+  "avatarTabFashion": "Fashion",
+  "avatarPartBody": "Character",
+  "avatarPartSkin": "Skin",
+  "avatarPartHair": "Hair style",
+  "avatarPartEyes": "Eyes",
+  "avatarPartBrows": "Eyebrows",
+  "avatarPartMouth": "Mouth",
+  "avatarPartBeard": "Beard",
+  "avatarPartTop": "Tops",
+  "avatarPartBottom": "Bottoms",
+  "avatarPartShoes": "Shoes",
+  "avatarPartGlasses": "Glasses",
+  "avatarPartHat": "Hats",
+  "avatarPartColour": "Colour",
+  "avatarItem": "{part}: {name}",
+  "@avatarItem": {
+    "placeholders": {
+      "part": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarPremiumItem": "{item}, Premium",
+  "@avatarPremiumItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarPremiumTitle": "Looking great!",
+  "avatarPremiumBody": "These need Premium: {items}. You can also save your avatar without them.",
+  "@avatarPremiumBody": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "avatarPremiumSee": "See Premium",
+  "avatarPremiumTakeOff": "Take them off",
+  "premiumPointAvatar": "All hair styles and clothes for your avatar",
+  "robotWave": "Wave",
+  "robotDance": "Dance",
+  "robotJump": "Jump",
+  "robotSpin": "Spin",
+  "robotLove": "Send love",
   "mentorHello": "Hello! Here's what I noticed this week.",
   "mentorGreeting": "Hey {name}! Here's what I noticed this week.",
   "@mentorGreeting": {

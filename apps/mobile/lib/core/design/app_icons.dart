@@ -96,6 +96,9 @@ abstract final class AppIcons {
   static const premium = Icons.workspace_premium_outlined;
   static const today = Icons.edit_calendar_rounded;
   static const start = Icons.flag_rounded;
+  static const undo = Icons.undo_rounded;
+  static const redo = Icons.redo_rounded;
+  static const surprise = Icons.casino_outlined;
   static const scrollUp = Icons.keyboard_double_arrow_up_rounded;
   static const chosen = Icons.check_box_rounded;
   static const notChosen = Icons.check_box_outline_blank_rounded;

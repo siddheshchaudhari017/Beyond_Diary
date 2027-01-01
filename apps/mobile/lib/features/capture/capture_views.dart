@@ -11,6 +11,7 @@ import 'package:beyond_diary/core/design/components/app_text_field.dart';
 import 'package:beyond_diary/core/design/components/motion.dart';
 import 'package:beyond_diary/features/capture/mic_buddy.dart';
 import 'package:beyond_diary/features/journal/diary_options.dart';
+import 'package:beyond_diary/features/insights/living_robot.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -261,7 +262,7 @@ class ThinkingView extends StatelessWidget {
       actions: const [],
       children: [
         const SizedBox(height: AppSpacing.xxl),
-        const Floating(child: AppArtwork(AppArt.robot, height: 200)),
+        const LivingRobot(mood: RobotMood.thinking),
         const SizedBox(height: AppSpacing.xl),
         Semantics(
           liveRegion: true,

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
@@ -14,6 +16,7 @@ import 'package:beyond_diary/core/design/error_text.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
 import 'package:beyond_diary/features/insights/insights.dart';
 import 'package:beyond_diary/features/insights/insights_views.dart';
+import 'package:beyond_diary/features/insights/living_robot.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
@@ -180,8 +183,35 @@ class _MentorPageState extends ConsumerState<MentorPage> {
   bool _waiting = false;
   String? _error;
 
+  /// Set for a while after an answer arrived.
+  RobotMood? _reacts;
+  Timer? _calm;
+
+  /// The robot reads along while the user types.
+  Offset? get _reading => _text.text.isEmpty || _waiting
+      ? null
+      : Offset(-0.8 + 1.6 * (_text.text.length % 32) / 32, 0.9);
+
+  @override
+  void initState() {
+    super.initState();
+    _text.addListener(() => setState(() {}));
+  }
+
+  void _react(MentorReply reply) {
+    final words = (reply.text ?? '').split(' ').length;
+    _reacts = reply.kind == MentorReplyKind.support
+        ? RobotMood.caring
+        : RobotMood.talking;
+    _calm?.cancel();
+    _calm = Timer(Duration(milliseconds: (words * 160).clamp(2000, 9000)), () {
+      if (mounted) setState(() => _reacts = null);
+    });
+  }
+
   @override
   void dispose() {
+    _calm?.cancel();
     _text.dispose();
     super.dispose();
   }
@@ -212,7 +242,10 @@ class _MentorPageState extends ConsumerState<MentorPage> {
     try {
       final reply = await ref.read(mentorProvider)(message);
       if (!mounted) return;
-      setState(() => _talk.last = (question: message, reply: reply));
+      setState(() {
+        _talk.last = (question: message, reply: reply);
+        _react(reply);
+      });
       _text.clear();
     } on ApiException catch (error) {
       if (!mounted) return;
@@ -254,6 +287,10 @@ class _MentorPageState extends ConsumerState<MentorPage> {
           ? l10n.mentorHello
           : l10n.mentorGreeting(name.split(RegExp(r'\s+')).first),
       observations: _observations(l10n, week.value),
+      mood: _waiting
+          ? RobotMood.thinking
+          : _reacts ?? (_reading == null ? RobotMood.calm : RobotMood.reading),
+      look: _reading,
       onImprove: _open ? null : () => _ask(l10n.mentorImproveQuestion),
       conversation: [
         for (final part in _talk) ..._exchange(l10n, part),

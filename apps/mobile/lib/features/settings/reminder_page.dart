@@ -14,9 +14,6 @@ import 'package:material_ui/material_ui.dart';
 class ReminderPage extends ConsumerWidget {
   const ReminderPage({super.key});
 
-  /// The time shown on the board.
-  static const _suggested = TimeOfDay(hour: 19, minute: 30);
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -51,7 +48,7 @@ class ReminderPage extends ConsumerWidget {
                   time != null,
                   (on) => save({
                     'reminderTime': on
-                        ? Preferences.timeCode(_suggested)
+                        ? Preferences.timeCode(Preferences.suggestedTime)
                         : null,
                   }),
                 ),

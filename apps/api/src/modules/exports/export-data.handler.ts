@@ -69,6 +69,7 @@ export class ExportDataHandler implements JobHandler {
           'email_verified_at',
           'display_name',
           'tagline',
+          'avatar',
           'timezone',
           'created_at',
         ])

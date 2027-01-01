@@ -4,13 +4,13 @@ import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
-import 'package:beyond_diary/core/design/components/app_images.dart';
 import 'package:beyond_diary/core/design/components/app_notice.dart';
 import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_text_field.dart';
 import 'package:beyond_diary/core/network/api_client.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
 import 'package:beyond_diary/features/auth/presentation/auth_form.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/capture/capture.dart';
 import 'package:beyond_diary/features/capture/photo_uploads.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
@@ -18,6 +18,7 @@ import 'package:beyond_diary/features/profile/profile_view.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Not drawn on the boards.
@@ -97,13 +98,7 @@ class _EditFormState extends ConsumerState<_EditForm>
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: AppAvatar(
-            name: widget.profile.name,
-            image: widget.profile.photo,
-            size: 88,
-          ),
-        ),
+        Center(child: ProfilePicture(widget.profile, size: 104)),
         const SizedBox(height: AppSpacing.sm),
         Wrap(
           alignment: WrapAlignment.center,
@@ -123,6 +118,16 @@ class _EditFormState extends ConsumerState<_EditForm>
                 style: AppButtonStyle.text,
                 onPressed: () => _setPhoto(() async => null),
               ),
+            AppButton(
+              label: widget.profile.avatar == null
+                  ? l10n.avatarCreate
+                  : l10n.avatarEdit,
+              style: AppButtonStyle.text,
+              onPressed: () {
+                context.push(AppRoutes.avatar);
+                return null;
+              },
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.lg),

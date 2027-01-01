@@ -1,4 +1,5 @@
 import 'package:beyond_diary/core/network/api_client.dart';
+import 'package:beyond_diary/features/avatar/avatar.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,6 +19,8 @@ class Profile {
     required this.xpGoal,
     this.tagline,
     this.photoUrl,
+    this.avatar,
+    this.setupDone = true,
   });
 
   factory Profile.fromJson(Map<String, dynamic> json) {
@@ -37,6 +40,8 @@ class Profile {
       xp: progress['xp'] as int,
       xpGoal: progress['xpToNext'] as int?,
       photoUrl: json['photoUrl'] as String?,
+      avatar: Avatar.fromJson(json['avatar']),
+      setupDone: json['setupDone'] as bool? ?? true,
     );
   }
 
@@ -59,6 +64,12 @@ class Profile {
 
   /// Works for a few minutes only.
   final String? photoUrl;
+
+  /// Null until the user has made one.
+  final Avatar? avatar;
+
+  /// Whether the first-time setup was finished or skipped.
+  final bool setupDone;
 
   ImageProvider? get photo => photoUrl == null ? null : NetworkImage(photoUrl!);
 }

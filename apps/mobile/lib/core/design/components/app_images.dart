@@ -57,25 +57,36 @@ class AppImage extends StatelessWidget {
 
 /// Round profile picture. Shows the first letter when there is no photo.
 class AppAvatar extends StatelessWidget {
-  const AppAvatar({required this.name, this.image, this.size = 48, super.key});
+  const AppAvatar({
+    required this.name,
+    this.image,
+    this.drawing,
+    this.size = 48,
+    super.key,
+  });
 
   final String name;
   final ImageProvider? image;
+
+  /// Shown without a photo, instead of the first letter.
+  final Widget? drawing;
   final double size;
 
   @override
   Widget build(BuildContext context) {
     final trimmed = name.trim();
-    final letter = ColoredBox(
-      color: context.colors.levelSurface,
-      child: Center(
-        child: Text(
-          trimmed.isEmpty ? '?' : trimmed.characters.first.toUpperCase(),
-          textScaler: TextScaler.noScaling,
-          style: context.text.titleLarge?.copyWith(fontSize: size * 0.42),
-        ),
-      ),
-    );
+    final letter =
+        drawing ??
+        ColoredBox(
+          color: context.colors.levelSurface,
+          child: Center(
+            child: Text(
+              trimmed.isEmpty ? '?' : trimmed.characters.first.toUpperCase(),
+              textScaler: TextScaler.noScaling,
+              style: context.text.titleLarge?.copyWith(fontSize: size * 0.42),
+            ),
+          ),
+        );
     return Semantics(
       image: true,
       label: trimmed.isEmpty ? null : trimmed,
