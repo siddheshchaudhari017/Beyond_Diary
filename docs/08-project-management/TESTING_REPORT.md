@@ -167,6 +167,15 @@ Evidence:
 
 None recorded for the application. Design gaps are in [OPEN_DECISIONS.md](OPEN_DECISIONS.md).
 
+## Pebbles and depth
+
+| Check | Result |
+|---|---|
+| Flutter tests | 536 passed, in three parts |
+| Time per frame in Edge with a graphics card | Home 12 ms (9 ms before), Journey 12 ms (13 ms before) |
+| The same without any graphics card | Home 65 ms (52 before), Journey 113 ms (87 before): already slow, now a little slower |
+| Phones | **Not run** |
+
 ## One character everywhere and the new Home
 
 | Check | Result |

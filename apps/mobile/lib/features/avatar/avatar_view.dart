@@ -427,7 +427,7 @@ class UserAvatar extends ConsumerWidget {
   final double? height;
 
   /// True where the lower edge of a picture cuts the character, so that the
-  /// waist does not have to fade away.
+  /// waist needs no line of its own.
   final bool standsOnEdge;
 
   /// A picture that does not move, for pages with many of them.
@@ -456,31 +456,48 @@ class UserAvatar extends ConsumerWidget {
     return SizedBox(
       height: height,
       child: Center(
-        child: seated || standsOnEdge ? drawing : SoftWaist(child: drawing),
+        child: seated || standsOnEdge ? drawing : RoundWaist(child: drawing),
       ),
     );
   }
 }
 
-/// Lets a character that is shown down to the waist fade away at the bottom
-/// instead of ending in a hard line.
-class SoftWaist extends StatelessWidget {
-  const SoftWaist({required this.child, super.key});
+/// Ends a character that is shown down to the waist in a clean, round line.
+class RoundWaist extends StatelessWidget {
+  const RoundWaist({required this.child, this.slope = 0, super.key});
 
   final Widget child;
 
+  /// How much higher the line ends on the far side, as a part of the height.
+  final double slope;
+
   @override
-  Widget build(BuildContext context) => ShaderMask(
-    blendMode: BlendMode.dstIn,
-    shaderCallback: (box) => const LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      colors: [AvatarColors.light, AvatarColors.light, AvatarColors.faded],
-      stops: [0, 0.84, 0.98],
-    ).createShader(box),
-    // The mask leaves out a broken last pixel row, so nothing is drawn there.
-    child: Padding(padding: const EdgeInsets.only(bottom: 2), child: child),
-  );
+  Widget build(BuildContext context) =>
+      ClipPath(clipper: _WaistClipper(slope), child: child);
+}
+
+class _WaistClipper extends CustomClipper<Path> {
+  const _WaistClipper(this.slope);
+
+  final double slope;
+
+  @override
+  Path getClip(Size size) {
+    final low = size.height;
+    return Path()
+      // Hands, hearts and hats may reach out at the other sides.
+      ..moveTo(-size.width, -low)
+      ..lineTo(size.width * 2, -low)
+      ..lineTo(size.width * 2, low * (0.9 - slope))
+      ..lineTo(size.width, low * (0.9 - slope))
+      ..quadraticBezierTo(size.width * 0.72, low, size.width * 0.5, low)
+      ..quadraticBezierTo(size.width * 0.28, low, 0, low * 0.9)
+      ..lineTo(-size.width, low * 0.9)
+      ..close();
+  }
+
+  @override
+  bool shouldReclip(_WaistClipper old) => old.slope != slope;
 }
 
 /// The signed-in person's head with the face of a mood, in the colour of that

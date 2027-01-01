@@ -24,34 +24,94 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppPage(
-    backdrop: _Clouds(context.colors.levelSurface),
+    backdrop: _Pebbles(
+      PebbleColors.of(context),
+      MediaQuery.paddingOf(context).top,
+    ),
     children: [ProfileView(builder: (_, profile) => _Dashboard(profile))],
   );
 }
 
-/// Large soft shapes behind the greeting.
-class _Clouds extends CustomPainter {
-  const _Clouds(this.color);
+/// Smooth pebbles behind the greeting: one in the upper corner, one at the far
+/// edge beside the character and one behind the streak.
+class _Pebbles extends CustomPainter {
+  const _Pebbles(this.colors, this.top);
 
-  final Color color;
+  final PebbleColors colors;
+
+  /// Where the page begins below the status bar.
+  final double top;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final wide = min(size.width, 620.0);
-    final soft = Paint()..color = color.withValues(alpha: 0.55);
-    final strong = Paint()..color = color.withValues(alpha: 0.85);
-    canvas
-      ..drawCircle(Offset(-wide * 0.08, wide * 0.02), wide * 0.34, soft)
-      ..drawCircle(
-        Offset(size.width - wide * 0.16, wide * 0.5),
-        wide * 0.5,
-        strong,
-      )
-      ..drawCircle(Offset(size.width, wide * 0.05), wide * 0.26, soft);
+    canvas.drawRect(Offset.zero & size, Paint()..color = colors.page);
+    // One unit is the width of a phone. On wide screens they do not grow on.
+    final unit = min(size.width, 520.0);
+
+    void pebble(
+      double from,
+      List<(double, double)> points, {
+      required Alignment palest,
+    }) {
+      final spots = [
+        for (final (x, y) in points) Offset(from + x * unit, top + y * unit),
+      ];
+      // A smooth closed line through every point.
+      final path = Path()..moveTo(spots.first.dx, spots.first.dy);
+      Offset at(int i) => spots[i % spots.length];
+      for (var i = 0; i < spots.length; i++) {
+        final before = at(i + spots.length - 1);
+        final (here, next, after) = (at(i), at(i + 1), at(i + 2));
+        final out = here + (next - before) / 6;
+        final into = next - (after - here) / 6;
+        path.cubicTo(out.dx, out.dy, into.dx, into.dy, next.dx, next.dy);
+      }
+      canvas.drawPath(
+        path,
+        Paint()
+          ..shader = LinearGradient(
+            begin: palest,
+            end: -palest,
+            colors: [colors.pale, colors.strong],
+          ).createShader(path.getBounds()),
+      );
+    }
+
+    pebble(size.width, const [
+      (-0.40, -0.16),
+      (-0.48, 0.10),
+      (-0.55, 0.22),
+      (-0.49, 0.32),
+      (-0.36, 0.38),
+      (-0.25, 0.45),
+      (-0.11, 0.46),
+      (0.06, 0.36),
+      (0.12, 0.10),
+      (0.00, -0.26),
+    ], palest: Alignment.topLeft);
+    pebble(size.width, const [
+      (0.05, 0.50),
+      (-0.05, 0.53),
+      (-0.11, 0.61),
+      (-0.12, 0.71),
+      (-0.07, 0.82),
+      (0.05, 0.90),
+      (0.14, 0.70),
+    ], palest: Alignment.topRight);
+    pebble(0, const [
+      (-0.06, 0.49),
+      (0.07, 0.48),
+      (0.16, 0.52),
+      (0.27, 0.55),
+      (0.36, 0.64),
+      (0.32, 0.78),
+      (0.12, 0.80),
+      (-0.08, 0.73),
+    ], palest: Alignment.bottomRight);
   }
 
   @override
-  bool shouldRepaint(_Clouds old) => old.color != color;
+  bool shouldRepaint(_Pebbles old) => old.colors != colors || old.top != top;
 }
 
 class _Dashboard extends ConsumerWidget {
@@ -245,16 +305,66 @@ class _CharacterState extends ConsumerState<_Character> {
     return GestureDetector(
       excludeFromSemantics: true,
       onTap: () => setState(() => _taps++),
-      child: SoftWaist(
-        child: AvatarView(
-          avatar,
-          action: widget.motivation.action,
-          feeling: widget.motivation.feeling,
-          reaction: _taps,
-          part: waistUp(avatar),
+      child: CustomPaint(
+        painter: _ShadowPainter(PebbleColors.of(context).shadow),
+        child: RoundWaist(
+          slope: 0.06,
+          child: AvatarView(
+            avatar,
+            action: widget.motivation.action,
+            feeling: widget.motivation.feeling,
+            reaction: _taps,
+            part: waistUp(avatar),
+          ),
         ),
       ),
     );
+  }
+}
+
+/// The soft shadow that lifts the character off the page.
+class _ShadowPainter extends CustomPainter {
+  const _ShadowPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    void glow(Rect box, double alpha) => canvas.drawOval(
+      box,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            color.withValues(alpha: alpha),
+            color.withValues(alpha: alpha * 0.45),
+            color.withValues(alpha: 0),
+          ],
+          stops: const [0, 0.55, 1],
+          transform: _Squeeze(box),
+        ).createShader(box),
+    );
+    final (w, h) = (size.width, size.height);
+    glow(Rect.fromLTRB(w * 0.2, h * 0.08, w * 1.0, h * 1.02), 0.3);
+    glow(Rect.fromLTRB(w * 0.16, h * 0.93, w * 0.9, h * 1.07), 0.4);
+  }
+
+  @override
+  bool shouldRepaint(_ShadowPainter old) => old.color != color;
+}
+
+/// Turns the round gradient into the oval of its box.
+class _Squeeze extends GradientTransform {
+  const _Squeeze(this.box);
+
+  final Rect box;
+
+  @override
+  Matrix4 transform(Rect bounds, {TextDirection? textDirection}) {
+    final short = box.shortestSide;
+    return Matrix4.identity()
+      ..translateByDouble(box.center.dx, box.center.dy, 0, 1)
+      ..scaleByDouble(box.width / short, box.height / short, 1, 1)
+      ..translateByDouble(-box.center.dx, -box.center.dy, 0, 1);
   }
 }
 

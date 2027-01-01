@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Pebbles and depth: 1 January 2027
+
+**Changed**
+- Behind Home lie three smooth pebbles on a nearly white page, as in the owner's picture, in all three themes.
+- The character looks round everywhere: light from the upper left, soft shadows on the face, neck, chest and arms, and a shadow below it on Home. It ends in a clean round line instead of fading away.
+
+
 ### One character everywhere and a new Home: 1 January 2027
 
 **Added**

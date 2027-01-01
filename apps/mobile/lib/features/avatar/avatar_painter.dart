@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'dart:ui' as ui;
 
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/features/avatar/avatar.dart';
@@ -18,6 +19,11 @@ void paintAvatar(
 ]) => _Figure(canvas, avatar, pose).paint();
 
 Color _dark(Color color, double by) => Color.lerp(color, AvatarColors.ink, by)!;
+
+Paint _soft(Color color, double alpha, double blur) => Paint()
+  ..color = color.withValues(alpha: alpha)
+  ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur);
+
 Color _light(Color color, double by) =>
     Color.lerp(color, AvatarColors.light, by)!;
 
@@ -80,22 +86,68 @@ class _Figure {
   double get _waist => female ? 24 : 32;
   double get _hip => female ? 31 : 32;
 
-  /// Light from the upper left, a darker lower right, a soft edge.
-  void _shape(Path path, Color color, {double edge = 1.1}) {
+  /// Hair in front throws its shadow on the face.
+  bool _overFace = false;
+  Path? _body;
+
+  /// Round like clay: light falls from the upper left, the far side lies in
+  /// its own shadow, and the edge is soft.
+  void _shape(Path path, Color color, {double edge = 0.9}) {
     final box = path.getBounds();
     if (box.isEmpty) return;
-    canvas
-      ..drawPath(
-        path,
-        Paint()
-          ..shader = LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [_light(color, 0.14), color, _dark(color, 0.16)],
-            stops: const [0, 0.45, 1],
-          ).createShader(box),
-      )
-      ..drawPath(path, _line(_dark(color, 0.38), edge));
+    if (_overFace) {
+      _inside(
+        _skull,
+        () => canvas.drawPath(
+          path.shift(const Offset(1, 5)),
+          _soft(AvatarColors.shade, 0.3, 3.5),
+        ),
+      );
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..shader = ui.Gradient.radial(
+          Offset.zero,
+          1,
+          [_light(color, 0.2), color, AvatarColors.shaded(color, 0.5)],
+          const [0, 0.5, 1],
+          TileMode.clamp,
+          (Matrix4.identity()
+                ..translateByDouble(
+                  box.left + box.width * 0.34,
+                  box.top + box.height * 0.26,
+                  0,
+                  1,
+                )
+                ..scaleByDouble(box.width * 0.86, box.height * 0.92, 1, 1))
+              .storage,
+        ),
+    );
+    if (box.shortestSide > 30) {
+      Path around(Offset by) => Path()
+        ..fillType = PathFillType.evenOdd
+        ..addRect(box.inflate(24))
+        ..addPath(path, by);
+      _inside(path, () {
+        canvas
+          ..drawPath(
+            around(const Offset(-5, -6)),
+            _soft(AvatarColors.shaded(color, 1), 0.6, 5),
+          )
+          ..drawPath(
+            around(const Offset(2.5, 3)),
+            _soft(_light(color, 0.6), 0.45, 2.5),
+          );
+      });
+    }
+    canvas.drawPath(
+      path,
+      _line(
+        _dark(AvatarColors.shaded(color, 0.7), 0.3).withValues(alpha: 0.6),
+        edge,
+      ),
+    );
   }
 
   void _inside(Path path, VoidCallback draw) {
@@ -706,10 +758,14 @@ class _Figure {
     canvas
       ..drawPath(neck, _fill(skin))
       // The chin throws a shadow.
-      ..drawOval(
-        const Rect.fromLTRB(84, 104, 116, 131),
-        _fill(_dark(skin, 0.2)),
-      );
+      ..drawPath(neck, _fill(AvatarColors.shaded(skin, 0.3)));
+    _inside(
+      neck,
+      () => canvas.drawOval(
+        const Rect.fromLTRB(80, 100, 120, 133),
+        _soft(AvatarColors.shaded(skin, 1), 0.75, 3),
+      ),
+    );
   }
 
   Path _trunk({double hem = 232, double flare = 0, bool open = false}) {
@@ -745,6 +801,7 @@ class _Figure {
     };
     final edge = _line(_dark(cloth, 0.32), 1.3);
     final pale = _light(cloth, 0.62);
+    _body = shape;
     _shape(shape, cloth);
     _inside(shape, () {
       switch (_top) {
@@ -946,6 +1003,14 @@ class _Figure {
           _heart(const Offset(112, 166), 4.6, pale);
       }
     });
+    // The head throws its shadow on the chest.
+    _inside(
+      shape,
+      () => canvas.drawOval(
+        const Rect.fromLTRB(66, 118, 138, 148),
+        _soft(AvatarColors.shade, 0.3, 5),
+      ),
+    );
     _collar(edge);
   }
 
@@ -1085,13 +1150,49 @@ class _Figure {
 
     void tube(Path path, Color color, double width, {bool flat = false}) {
       final cap = flat ? StrokeCap.butt : StrokeCap.round;
+      // A straight end must stay in line.
+      final aside = flat ? Offset.zero : Offset(-width, -width * 0.64);
       canvas
-        ..drawPath(path, _line(_dark(color, 0.38), width + 2)..strokeCap = cap)
-        ..drawPath(path, _line(color, width)..strokeCap = cap)
         ..drawPath(
-          path.shift(Offset(-width * 0.17, -width * 0.08)),
-          _line(_light(color, 0.16), width * 0.36)..strokeCap = StrokeCap.round,
+          path,
+          _line(_dark(AvatarColors.shaded(color, 0.7), 0.22), width + 1.4)
+            ..strokeCap = cap,
+        )
+        ..drawPath(
+          path,
+          _line(AvatarColors.shaded(color, 0.55), width)..strokeCap = cap,
+        )
+        ..drawPath(
+          path.shift(aside * 0.1),
+          _line(color, width * 0.62)
+            ..strokeCap = cap
+            ..maskFilter = flat
+                ? null
+                : MaskFilter.blur(BlurStyle.normal, width * 0.1),
+        )
+        ..drawPath(
+          path.shift(aside * 0.18),
+          _line(_light(color, 0.3), width * 0.2)
+            ..strokeCap = cap
+            ..maskFilter = flat
+                ? null
+                : MaskFilter.blur(BlurStyle.normal, width * 0.1),
         );
+    }
+
+    if (_body case final body? when !pose.seated) {
+      // An arm in front of the body darkens it a little.
+      _inside(
+        body,
+        () => canvas.drawPath(
+          limb(from, bend, hand).shift(const Offset(2, 5)),
+          _soft(AvatarColors.shade, 0.3, 4)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = thick + 4
+            ..strokeCap = StrokeCap.round
+            ..strokeJoin = StrokeJoin.round,
+        ),
+      );
     }
 
     void fist() {
@@ -1123,6 +1224,17 @@ class _Figure {
         }
         canvas.drawCircle(hand, 8 + grow, _fill(colour));
       }
+      canvas
+        ..drawCircle(
+          hand + const Offset(2.5, 3),
+          4.5,
+          _soft(AvatarColors.shaded(skin, 1), 0.35, 2),
+        )
+        ..drawCircle(
+          hand - const Offset(2.5, 3),
+          3,
+          _soft(_light(skin, 0.6), 0.6, 1.6),
+        );
       if (shape != AvatarHand.open) {
         // The fold where the thumb lies over the fingers.
         canvas.drawLine(
@@ -1155,9 +1267,17 @@ class _Figure {
       if (sleeveless) return;
       // Starts round at the shoulder and ends in a straight edge.
       final edge = Offset.lerp(from, bend, 0.72)!;
-      canvas.drawCircle(from, thick / 2 + 3, _fill(_dark(cloth, 0.38)));
-      tube(limb(from, edge), cloth, thick + 4, flat: true);
-      canvas.drawCircle(from, thick / 2 + 1.8, _fill(cloth));
+      final down = (bend - from) / max((bend - from).distance, 1);
+      final across = Offset(-down.dy, down.dx) * 40;
+      _inside(
+        Path()..addPolygon([
+          edge + across,
+          edge - across,
+          edge - across - down * 80,
+          edge + across - down * 80,
+        ], true),
+        () => tube(limb(from, bend), cloth, thick + 4),
+      );
       if (_top == 'striped_tee' || _top == 'polo') {
         canvas.drawPath(
           limb(Offset.lerp(from, bend, 0.6)!, edge),
@@ -1185,14 +1305,16 @@ class _Figure {
         'varsity_jacket' => cloth,
         _ => _dark(cloth, 0.2),
       };
-      canvas.drawPath(
+      tube(
         busy
             ? limb(end - along * 2, end + along * 5)
             : limb(
                 Offset.lerp(bend, wrist, 0.86)!,
                 wrist + (hand - wrist) * 0.3,
               ),
-        _line(cuff, thick + 3.4)..strokeCap = StrokeCap.butt,
+        cuff,
+        thick + 3.4,
+        flat: true,
       );
     }
     if (busy) fist();
@@ -1214,7 +1336,9 @@ class _Figure {
       _face();
       canvas.save();
       if (covered) canvas.clipRect(const Rect.fromLTRB(-50, 52, 250, 420));
+      _overFace = true;
       _hairInFront();
+      _overFace = false;
       canvas.restore();
       _glasses();
       _hatOn();
@@ -1339,6 +1463,14 @@ class _Figure {
         : (Path()..addOval(box));
     canvas.drawPath(white, _fill(AvatarColors.light));
     _inside(white, () {
+      // The lid lies in front of the eye.
+      canvas.drawLine(
+        box.topLeft,
+        box.topRight,
+        _soft(AvatarColors.shade, 0.35, 2)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 6,
+      );
       final look = pose.look + face.look;
       final iris =
           centre + Offset(look.dx.clamp(-1, 1) * 3.4, look.dy.clamp(-1, 1) * 3);
@@ -2108,14 +2240,14 @@ class _Figure {
       case 'headphones':
         canvas
           ..drawArc(
-            const Rect.fromLTRB(54, 14, 146, 130),
+            const Rect.fromLTRB(55, 19, 145, 130),
             1.08 * pi,
             0.84 * pi,
             false,
             _line(AvatarColors.ink, 8),
           )
           ..drawArc(
-            const Rect.fromLTRB(54, 14, 146, 130),
+            const Rect.fromLTRB(55, 19, 145, 130),
             1.08 * pi,
             0.84 * pi,
             false,

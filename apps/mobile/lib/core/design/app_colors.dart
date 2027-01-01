@@ -233,6 +233,43 @@ class MicColors {
 }
 
 /// The road of the Journey tab. It has a day and a night.
+class PebbleColors {
+  const PebbleColors._(this.page, this.pale, this.strong, this.shadow);
+
+  final Color page;
+
+  /// Each pebble goes from pale to strong.
+  final Color pale;
+  final Color strong;
+  final Color shadow;
+
+  static const _cartoon = PebbleColors._(
+    Color(0xFFFDFAFE),
+    Color(0xFFF3EAFD),
+    Color(0xFFE2D6FC),
+    Color(0xFF7B5FC4),
+  );
+  static const _light = PebbleColors._(
+    Color(0xFFFBFCFF),
+    Color(0xFFEAF0FE),
+    Color(0xFFD5E0FC),
+    Color(0xFF4B62B5),
+  );
+  static const _dark = PebbleColors._(
+    Color(0xFF020F2A),
+    Color(0xFF0C2146),
+    Color(0xFF1D3A70),
+    Color(0xFF00040F),
+  );
+
+  static PebbleColors of(BuildContext context) =>
+      Theme.of(context).brightness == Brightness.dark
+      ? _dark
+      : context.colors == AppColors.cartoon
+      ? _cartoon
+      : _light;
+}
+
 class JourneyColors {
   const JourneyColors._({
     required this.skyLow,
@@ -368,7 +405,25 @@ abstract final class AvatarColors {
   static const steam = Color(0xFFB9B4C4);
   static const paper = Color(0xFFFDF3DC);
   static const binding = Color(0xFFA9382F);
-  static const faded = Color(0x00FFFFFF);
+
+  /// What shadows on and around the character turn to.
+  static const shade = Color(0xFF3A1D4D);
+
+  /// A shadow on a colour is a deeper tone of it and never grey.
+  static Color shaded(Color color, double by) {
+    final deep = Color.from(
+      alpha: 1,
+      red: color.r * color.r,
+      green: color.g * color.g,
+      blue: color.b * color.b,
+    );
+    return Color.lerp(
+      color,
+      Color.lerp(deep, shade, 0.22)!.withValues(alpha: color.a),
+      by,
+    )!;
+  }
+
   static const skin = {
     'porcelain': Color(0xFFFBE0D0),
     'fair': Color(0xFFF8D0B4),
