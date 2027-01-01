@@ -124,7 +124,7 @@ npm run format:check && npm run lint && npm run typecheck
 npm test && npm run test:api && npm run build
 npm run db:migrate
 npm run build && npm run seed               # demo account, prints a password
-npm run db:types                            # after a new migration
+npm run db:types                            # after a new migration; `date` columns are YYYY-MM-DD text
 npm run test:db                             # needs DATABASE_URL
 
 # database on this computer (port 5433)
@@ -138,7 +138,6 @@ S:/dev/pg/Library/bin/pg_ctl -D S:/dev/pg-data -l S:/dev/pg-data/server.log star
 - Validate with `@Body({ schema })` and a Zod schema; no DTO classes are needed.
 - Every method that reads private rows takes `userId` first and gets an `expectOwnerOnly` test.
 - Job handlers write through `writeForActiveUser`, and must be safe to run twice.
-- `date` columns are `YYYY-MM-DD` text, not `Date` objects.
 - Import `package:material_ui/material_ui.dart`, not `flutter/material.dart`. Material is a separate package in this Flutter version.
 - The API uses ES modules: local imports end in `.js`. Environment validation is in `src/config/env.ts`.
 - `nest-cli.json` keeps `deleteOutDir` off, because the API and worker watch modes share `dist`.
