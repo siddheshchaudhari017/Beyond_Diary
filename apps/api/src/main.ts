@@ -4,6 +4,7 @@ import { AppModule } from './app.module.js';
 import { loadEnv } from './config/env.js';
 import { run } from './run.js';
 import { setupApp } from './setup-app.js';
+import { startWorker } from './start-worker.js';
 
 await run(async () => {
   const env = loadEnv();
@@ -13,4 +14,5 @@ await run(async () => {
   });
   setupApp(app);
   await app.listen(env.PORT);
+  if (env.WORKER_IN_API === 'on') await startWorker(env);
 });

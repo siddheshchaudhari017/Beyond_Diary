@@ -71,6 +71,7 @@ const schema = z
     RATE_LIMIT_PER_MINUTE: optional(count),
     TRUSTED_PROXIES: optional(z.coerce.number().int().min(0).max(10)),
     JOB_MAX_ATTEMPTS: optional(count),
+    WORKER_IN_API: optional(z.enum(['on', 'off'])),
   })
   .superRefine((env, ctx) => {
     if (storageOf(env) === 'r2') {
@@ -157,6 +158,8 @@ const schema = z
     // Zero believes no forwarded address, so nobody can invent one.
     TRUSTED_PROXIES: env.TRUSTED_PROXIES ?? 0,
     JOB_MAX_ATTEMPTS: env.JOB_MAX_ATTEMPTS ?? 3,
+    // Only for a trial on one small server. Jobs wait while it sleeps.
+    WORKER_IN_API: env.WORKER_IN_API ?? 'off',
     STORAGE: storageOf(env),
     STORAGE_DIR:
       env.STORAGE_DIR ?? join(import.meta.dirname, '../../../../.data/media'),

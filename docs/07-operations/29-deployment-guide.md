@@ -41,7 +41,7 @@ Play / App Store
 
 Constraints:
 
-- API and worker scale independently
+- API and worker scale independently. A trial may run both in one process with `WORKER_IN_API=on` (D-59)
 - No sticky sessions
 - Migrations run before the new API version receives traffic
 - Secrets injected at runtime

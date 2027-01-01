@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### One server for the trial: 1 January 2027
+
+**Added**
+- `WORKER_IN_API=on` runs the background jobs inside the API (D-59). Checked with the built server on a temporary local database: the code email reached a test inbox, and the chapter and the PDF were made. Not tried on Render yet.
+
+**Found on the trial server**
+- The first Android build runs on a phone. Emails and the biography waited because no worker was running. Recordings and photos never arrived: links were given out, but no upload reached the server, which points to a wrong `PUBLIC_API_BASE_URL`.
+
 ### Ready for the first Android build: 1 January 2027
 
 **Fixed**

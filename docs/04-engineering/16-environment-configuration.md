@@ -101,6 +101,7 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 | `AI_TIMEOUT_MS` | 30 000 in development |
 | `TRUSTED_PROXIES` | How many proxies stand before the API; 0 when unset. Without it, everyone behind a proxy shares one request limit |
 | `JOB_MAX_ATTEMPTS` | TBD. Development uses 3; required when deployed |
+| `WORKER_IN_API` | `on` runs the background jobs inside the API, for a trial on one small server (D-59). Blank is `off`. Never together with a separate worker |
 | `RATE_LIMIT_PER_MINUTE` | TBD. Per address. Development uses 300; required when deployed |
 | `BOOK_WORDS_PER_PAGE`, `BIOGRAPHY_COMPLETE_DAYS` | Provisional 250 and 365 (D-48) |
 | `XP_PER_ENTRY`, `XP_PER_LEVEL` | Provisional 20 and 100 (D-46) |
