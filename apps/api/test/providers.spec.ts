@@ -1,5 +1,6 @@
 import { CohereEmbedding } from '../src/adapters/ai/cohere.js';
 import { GroqLlm, GroqSpeechToText } from '../src/adapters/ai/groq.js';
+import { BrevoMail } from '../src/adapters/mail/brevo-mail.js';
 import { R2Storage } from '../src/adapters/storage/r2-storage.js';
 import { testEnv } from './support/test-app.js';
 
@@ -17,6 +18,27 @@ describe('outside services', () => {
 
   const reply = (content: string) =>
     Response.json({ choices: [{ message: { content } }] });
+
+  it('sends mail through Brevo and never repeats the address', async () => {
+    const mail = { to: 'asha@example.com', subject: 'Code', text: '123456' };
+    const brevo = new BrevoMail('brevo-key', 'Beyond Diary <me@example.com>');
+    fetched.mockResolvedValueOnce(Response.json({}, { status: 201 }));
+    await brevo.send(mail);
+    const [url, init] = fetched.mock.calls[0]!;
+    expect(url).toBe('https://api.brevo.com/v3/smtp/email');
+    expect(new Headers(init!.headers).get('api-key')).toBe('brevo-key');
+    expect(JSON.parse(init!.body as string)).toEqual({
+      sender: { name: 'Beyond Diary', email: 'me@example.com' },
+      to: [{ email: 'asha@example.com' }],
+      subject: 'Code',
+      textContent: '123456',
+    });
+    fetched.mockResolvedValueOnce(
+      Response.json({ message: mail.to }, { status: 401 }),
+    );
+    await expect(brevo.send(mail)).rejects.toThrow('Brevo answered 401');
+    expect(() => new BrevoMail('key', 'no address')).toThrow(/SMTP_FROM/);
+  });
 
   it('asks Groq for structured JSON', async () => {
     fetched.mockResolvedValueOnce(reply('{"mood":"happy"}'));

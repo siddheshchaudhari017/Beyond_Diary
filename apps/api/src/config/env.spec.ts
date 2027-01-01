@@ -91,6 +91,19 @@ describe('parseEnv', () => {
     }
   });
 
+  it('needs no SMTP server when Brevo sends the mail', () => {
+    const brevo = {
+      ...production,
+      SMTP_HOST: '',
+      SMTP_PORT: '',
+      SMTP_USER: '',
+      SMTP_PASS: '',
+      BREVO_API_KEY: 'key',
+    };
+    expect(parseEnv(brevo).BREVO_API_KEY).toBe('key');
+    expect(() => parseEnv({ ...brevo, SMTP_FROM: '' })).toThrow(/SMTP_FROM/);
+  });
+
   it.each(['http://api.example.com', 'https://localhost'])(
     'rejects %s as a production address',
     (PUBLIC_API_BASE_URL) => {

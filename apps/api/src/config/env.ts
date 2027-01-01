@@ -3,6 +3,8 @@ import { join } from 'node:path';
 import { z } from 'zod';
 
 const DEVELOPMENT_SECRET = 'development-only-secret-not-for-deployment';
+/** Nothing real is sent as this, so mail stays in the local test inbox. */
+export const TEST_SENDER = 'Beyond Diary <no-reply@example.com>';
 const PLACEHOLDERS = new Set(['tbd', 'change-me', 'changeme']);
 
 const blankToUndefined = (value: unknown): unknown =>
@@ -53,6 +55,7 @@ const schema = z
     JWT_ACCESS_TTL: optional(count),
     JWT_REFRESH_TTL: optional(count),
     EMAIL_CODE_TTL: optional(count),
+    BREVO_API_KEY: optional(text),
     SMTP_HOST: optional(text),
     SMTP_PORT: optional(count.max(65535)),
     SMTP_USER: optional(text),
@@ -71,7 +74,10 @@ const schema = z
   .superRefine((env, ctx) => {
     if (env.NODE_ENV !== 'staging' && env.NODE_ENV !== 'production') return;
 
-    for (const key of REQUIRED_WHEN_DEPLOYED) {
+    const required = env.BREVO_API_KEY
+      ? REQUIRED_WHEN_DEPLOYED
+      : [...REQUIRED_WHEN_DEPLOYED, ...SMTP_SERVER];
+    for (const key of required) {
       if (env[key] === undefined) {
         ctx.addIssue({
           code: 'custom',
@@ -120,7 +126,7 @@ const schema = z
     EMAIL_CODE_TTL: env.EMAIL_CODE_TTL ?? 10 * 60,
     SMTP_HOST: env.SMTP_HOST ?? '127.0.0.1',
     SMTP_PORT: env.SMTP_PORT ?? 1025,
-    SMTP_FROM: env.SMTP_FROM ?? 'Beyond Diary <no-reply@example.com>',
+    SMTP_FROM: env.SMTP_FROM ?? TEST_SENDER,
     SOCIAL_LOGIN:
       env.SOCIAL_LOGIN ?? (env.NODE_ENV === 'development' ? 'mock' : 'off'),
     BILLING: env.BILLING ?? (env.NODE_ENV === 'development' ? 'mock' : 'off'),
@@ -163,14 +169,17 @@ const REQUIRED_WHEN_DEPLOYED = [
   'JWT_ACCESS_TTL',
   'JWT_REFRESH_TTL',
   'EMAIL_CODE_TTL',
-  'SMTP_HOST',
-  'SMTP_PORT',
-  'SMTP_USER',
-  'SMTP_PASS',
   'SMTP_FROM',
   'AUTH_RATE_LIMIT_PER_MINUTE',
   'RATE_LIMIT_PER_MINUTE',
   'JOB_MAX_ATTEMPTS',
+] as const;
+/** Not needed when Brevo sends the mail. */
+const SMTP_SERVER = [
+  'SMTP_HOST',
+  'SMTP_PORT',
+  'SMTP_USER',
+  'SMTP_PASS',
 ] as const;
 
 export type Env = Readonly<z.infer<typeof schema>>;

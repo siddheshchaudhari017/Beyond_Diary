@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Mail through Brevo: 1 January 2027
+
+**Added**
+- `BREVO_API_KEY` sends mail over HTTPS, because Render's free plan blocks the SMTP ports. Mail stays in the local test inbox until `SMTP_FROM` is set.
+
+**Checked**
+- Groq with the owner's key: one English recording became text without a mistake in 1.4 seconds, and an English and a Hindi-English entry were refined. Real voices, Hindi and Marathi speech are not tested yet.
+
 ### Pebbles and depth: 1 January 2027
 
 **Changed**

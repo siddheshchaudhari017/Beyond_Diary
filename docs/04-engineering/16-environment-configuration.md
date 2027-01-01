@@ -135,6 +135,7 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 | `APPLE_KEY_ID` | |
 | `APPLE_PRIVATE_KEY` | Secret |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `SMTP_FROM` | Blank in development, which sends to the local test inbox |
+| `BREVO_API_KEY` | Sends mail over HTTPS instead of SMTP, for hosts that block SMTP. Used once `SMTP_FROM` holds a verified sender; the other SMTP settings then stay blank |
 | `FCM_SERVICE_ACCOUNT` | Secret. Firebase service account; without it no push is sent |
 | `BILLING` | `mock` or `off`. `mock` is refused in staging and production |
 | `PREMIUM_PRODUCT_ID` | The product name in both stores |

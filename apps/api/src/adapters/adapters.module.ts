@@ -1,5 +1,6 @@
 import { Global, Module } from '@nestjs/common';
 import { ENV } from '../config/config.module.js';
+import { TEST_SENDER } from '../config/env.js';
 import type { Env } from '../config/env.js';
 import { MockIdentity } from './identity/mock-identity.js';
 import { CohereEmbedding } from './ai/cohere.js';
@@ -9,6 +10,7 @@ import {
   MissingLlm,
   MissingSpeechToText,
 } from './ai/missing.js';
+import { BrevoMail } from './mail/brevo-mail.js';
 import { SmtpMail } from './mail/smtp-mail.js';
 import { MockBilling } from './billing/mock-billing.js';
 import { FcmPush } from './push/fcm-push.js';
@@ -28,7 +30,14 @@ import { R2Storage } from './storage/r2-storage.js';
 @Global()
 @Module({
   providers: [
-    { provide: MAIL, useClass: SmtpMail },
+    {
+      provide: MAIL,
+      inject: [ENV],
+      useFactory: (env: Env) =>
+        env.BREVO_API_KEY && env.SMTP_FROM !== TEST_SENDER
+          ? new BrevoMail(env.BREVO_API_KEY, env.SMTP_FROM)
+          : new SmtpMail(env),
+    },
     {
       provide: OBJECT_STORAGE,
       inject: [ENV],

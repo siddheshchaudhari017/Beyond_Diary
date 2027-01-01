@@ -34,15 +34,15 @@ Updated: 1 January 2027. Branch: `feature/sprint-9-search` (holds Sprints 9 to 1
 | 13 Premium | 4/6 | Real store receipts, renewals, refunds: not built |
 | 15 Quality, 16 Deployment | 1/5, 0/5 | Phones, targets, people, a host |
 
-Last test run: Flutter 536 passed; API 102 unit, 16 endpoint and 114 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
+Last test run: Flutter 536 passed; API 104 unit, 16 endpoint and 114 database passed (PostgreSQL 16). Real Groq heard one English recording and refined two entries (1 January 2027). Never run: Cohere, R2, Brevo mail, push, stores; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
 
 ## Waiting for the owner
 
 - Original high-resolution artwork and font name (OD-04). Until then the app uses pictures cut from the boards, as the owner asked
 - App ID `com.beyonddiary.app` is kept as recommended; confirm before the first store release (OD-29)
 - Right to use the board artwork in a release (D-42)
-- Groq and Cohere keys in `.env`; R2 for a deployed server
-- Production SMTP, Google, Apple and Firebase details, store accounts and product ID, a host
+- Cohere key; R2 for a deployed server
+- Google, Apple and Firebase details, store accounts and product ID, a host
 - Approval of the crisis wording (D-26) and of provisional values (D-46, D-48)
 - Deadline and release target (OD-30)
 - Playbook PDF stays untracked because it may be copyrighted
@@ -98,7 +98,7 @@ Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/0
 
 - Riverpod, go_router and dio in Flutter; Kysely with numbered SQL migrations; pg-boss; Argon2id
 - Jobs are added inside the transaction that needs them; exact vector search, no HNSW yet
-- Codes are sent by email. Mailpit (http://localhost:8025) receives them until production SMTP exists
+- Codes are sent by email. Mailpit (http://localhost:8025) receives them until `SMTP_FROM` is set; then Brevo sends over HTTPS (`BREVO_API_KEY`)
 - Google and Apple use mock accounts until the end of the project
 - In a wide browser the app is shown in a phone frame (`phone_frame.dart`)
 - Themes: `cartoon` (default, D-47), `light` (board 2) and `dark`. `NightScope` marks the parts that stay navy in Light. Raw colours only in `app_colors.dart`, enforced by a test
