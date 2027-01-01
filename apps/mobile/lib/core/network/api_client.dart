@@ -16,7 +16,8 @@ final apiClientProvider = Provider<ApiClient>((ref) {
     BaseOptions(
       baseUrl: '${ref.watch(publicConfigProvider).apiBaseUrl.resolve('/v1/')}',
       connectTimeout: const Duration(seconds: 15),
-      receiveTimeout: const Duration(seconds: 30),
+      // A free server sleeps when unused and needs about a minute to wake up.
+      receiveTimeout: const Duration(seconds: 90),
     ),
   );
   final adapter = ref.watch(httpAdapterProvider);

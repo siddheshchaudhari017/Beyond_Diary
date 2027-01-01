@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Ready for the first Android build: 1 January 2027
+
+**Fixed**
+- The app waits up to 90 seconds for an answer, because a free server needs about a minute to wake up. It gave up after 30 seconds before.
+- Android 11 and newer hide the phone's reading voice unless the app asks for it, so the podcast and the movie would have been silent. Not tried on a phone yet.
+
 ### Files in the database: 1 January 2027
 
 **Added**

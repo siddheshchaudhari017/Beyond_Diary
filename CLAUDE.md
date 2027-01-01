@@ -41,7 +41,7 @@ Last test run: Flutter 536 passed; API 105 unit, 16 endpoint and 117 database pa
 - Original high-resolution artwork and font name (OD-04). Until then the app uses pictures cut from the boards, as the owner asked
 - App ID `com.beyonddiary.app` is kept as recommended; confirm before the first store release (OD-29)
 - Right to use the board artwork in a release (D-42)
-- Cohere key, needed by a deployed server (Neon has its tables since 1 January 2027; Render is not set up); R2 only when the trial outgrows the database
+- Cohere key, needed by a deployed server (set up on Render); R2 only when the trial outgrows the database
 - Google, Apple and Firebase details, store accounts and product ID, a host
 - Approval of the crisis wording (D-26) and of provisional values (D-46, D-48)
 - Deadline and release target (OD-30)
@@ -99,9 +99,9 @@ Approved decisions: `docs/00-inception/03-open-decisions.md`. Open ones: `docs/0
 - Riverpod, go_router and dio in Flutter; Kysely with numbered SQL migrations; pg-boss; Argon2id
 - Jobs are added inside the transaction that needs them; exact vector search, no HNSW yet
 - Codes are sent by email. Mailpit (http://localhost:8025) receives them until `SMTP_FROM` is set; then Brevo sends over HTTPS (`BREVO_API_KEY`)
+- Trial server: https://beyond-diary.onrender.com with Neon. The API runs; no worker has run there yet, so no emails, biography or PDFs
 - Files: `STORAGE` is `local` here, `database` on a deployed server without R2, `r2` when its settings are given. `ServerStorage` signs the links of the first two (D-58)
-- Google and Apple use mock accounts until the end of the project
-- In a wide browser the app is shown in a phone frame (`phone_frame.dart`)
+- Google and Apple use mock accounts until the end of the project. In a wide browser the app is shown in a phone frame (`phone_frame.dart`)
 - Themes: `cartoon` (default, D-47), `light` (board 2) and `dark`. `NightScope` marks the parts that stay navy in Light. Raw colours only in `app_colors.dart`, enforced by a test
 - Preferences are saved on the server; a choice shows only after it is saved (D-44)
 - The Journal tab is called Journey and is a road; `TimelineView` is its fallback list (D-54)
