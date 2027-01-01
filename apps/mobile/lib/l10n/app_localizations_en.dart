@@ -1483,7 +1483,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bookFileBody => 'All chapters with their photos, ready to print.';
 
   @override
+  String get bookCoverTitle => 'My Life Story';
+
+  @override
   String get bookFileMake => 'Make my PDF';
+
+  @override
+  String get bookWorking =>
+      'Your pages are being put together. Keep this page open.';
+
+  @override
+  String get bookReady => 'Your book is ready';
 
   @override
   String get exportWorking => 'This can take a minute. Keep this page open.';

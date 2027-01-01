@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### The PDF book: 1 January 2027
+
+**Added**
+- The PDF has an illustrated front cover with the title, the name and the months it covers, and a matching back cover (D-55).
+- Contents with a heading, dotted lines and links; decorated chapter openings; the day above each entry stands out.
+- The photos of each chapter, which the Premium page promised but the PDF left out.
+- On the Premium page the user's own book moves: it sways, opens and turns its pages while the PDF is made, and closes with its finished cover. It stays still when the phone reduces motion.
+
+**Fixed**
+- After a pause the app sent an ended access token first, so the browser console showed 401 errors. It now renews the token before it asks.
+- The server waited only three seconds for a database connection, which was too short on a busy computer.
+
 ### Journey road: 31 December 2026
 
 **Added**

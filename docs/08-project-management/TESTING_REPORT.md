@@ -167,6 +167,22 @@ Evidence:
 
 None recorded for the application. Design gaps are in [OPEN_DECISIONS.md](OPEN_DECISIONS.md).
 
+## PDF book and token renewal
+
+1 January 2027, Windows 11, Microsoft Edge, PostgreSQL 16, temporary database with the 64-entry demo diary.
+
+| Check | Result |
+|---|---|
+| Flutter tests | 503 passed |
+| API unit, endpoint, database tests | 88, 16 and 108 passed |
+| A free account asks for the PDF, or opens one after Premium ended | Refused by the server (TC-20, TC-21) |
+| PDF with photos, one of them lost | Made with the photo that is left |
+| PDF looked at in two different viewers | Covers, contents, chapters, Hindi and emoji are right |
+| Live: reload after the access token ended (8-second token) | No 401; the token is renewed first |
+| Live: buy test Premium, make the PDF, save it | Works. The book opens, turns pages and closes. While it moves a frame takes 21 ms (median), 35 ms (95 %) without a graphics card |
+
+Not run: printing on paper, phones.
+
 ## Journey road, fire and Premium card
 
 | Check | Result |

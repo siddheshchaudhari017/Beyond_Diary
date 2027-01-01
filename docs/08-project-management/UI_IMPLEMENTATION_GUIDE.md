@@ -71,7 +71,7 @@ Colours were sampled from the boards. These differ on purpose:
 | Field outlines are darker | A control's edge needs 3:1 |
 | Every Dark screen is navy | D-35 |
 
-The font is Figtree, standing in for the unnamed board font. It has no Devanagari letters, so the phone's own font would show Hindi or Marathi.
+Book covers use Storybook Display (Playfair Display, renamed). Everywhere else the font is Figtree, standing in for the unnamed board font. It has no Devanagari letters, so the phone's own font would show Hindi or Marathi.
 
 ## 5. Components
 
@@ -111,6 +111,7 @@ On 31 December 2026 the owner asked for the board images to be used. These were 
 | `campfire.png` | Board 2, screen 1 | Onboarding |
 | `portrait_lavender.png`, `portrait_peach.png` | Board 2, screens 2 and 18 | Sign up, Log in |
 | `flame.png` | Board 2, screen 13, number removed | Streak card |
+| `pdf_cover.jpg` | Drawn by `apps/api/assets/cover/make-cover.mjs` (D-55) | Moving book on the Premium page; same picture as in the PDF |
 | Drawn in code | `journey_boy.dart`, `journey_road.dart`, `living_flame.dart` | Journey boy and road, fire of the streak page |
 | `boy_portrait.png` | Board 2, screen 3 | Level card. Small and soft |
 | `book_cover_dark.png` | Board 2, screen 11, sample name removed | Onboarding, Book |

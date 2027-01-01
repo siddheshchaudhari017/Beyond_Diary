@@ -1,5 +1,4 @@
 import 'package:beyond_diary/app/router.dart';
-import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -8,10 +7,14 @@ import 'package:beyond_diary/core/design/components/app_notice.dart';
 import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/core/design/components/async_view.dart';
+import 'package:beyond_diary/core/design/components/motion.dart';
 import 'package:beyond_diary/core/design/error_text.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
+import 'package:beyond_diary/features/book/book.dart';
 import 'package:beyond_diary/features/premium/premium.dart';
 import 'package:beyond_diary/features/premium/premium_card.dart';
+import 'package:beyond_diary/features/premium/story_book.dart';
+import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -29,24 +32,7 @@ class PremiumPage extends ConsumerWidget {
     return AppPage(
       title: l10n.premiumTitle,
       children: [
-        const PremiumPanel(
-          child: Padding(
-            padding: EdgeInsets.all(AppSpacing.lg),
-            child: Column(
-              children: [
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: PremiumBadge(),
-                ),
-                AppArtwork(
-                  AppArt.openBook,
-                  height: 170,
-                  width: double.infinity,
-                ),
-              ],
-            ),
-          ),
-        ),
+        const _BookStage(),
         const SizedBox(height: AppSpacing.lg),
         AsyncView(
           value: plan,
@@ -55,6 +41,54 @@ class PremiumPage extends ConsumerWidget {
           builder: (_, plan) => plan.premium ? _Owner(plan) : _Offer(plan),
         ),
       ],
+    );
+  }
+}
+
+/// The user's own book. It opens while the file is being made and closes with
+/// a finished cover when the file is there.
+class _BookStage extends ConsumerWidget {
+  const _BookStage();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final format = DateFormat.yMMMM(
+      Localizations.localeOf(context).toLanguageTag(),
+    );
+    final chapters = ref.watch(chaptersProvider).value ?? const [];
+    final file = ref.watch(exportProvider(ExportKind.book));
+    final ready = file.value != null && !file.isLoading;
+    return PremiumPanel(
+      child: Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: StoryBook(
+              title: l10n.bookCoverTitle,
+              author: ref.watch(profileProvider).value?.name ?? '',
+              months: {
+                for (final chapter in [
+                  ...chapters.take(1),
+                  if (chapters.isNotEmpty) chapters.last,
+                ])
+                  format.format(chapter.month),
+              }.join(' – '),
+              state: file.isLoading
+                  ? StoryBookState.making
+                  : ready
+                  ? StoryBookState.ready
+                  : StoryBookState.waiting,
+            ),
+          ),
+          const PositionedDirectional(
+            top: AppSpacing.lg,
+            end: AppSpacing.lg,
+            child: PremiumBadge(),
+          ),
+          if (ready) const Positioned.fill(child: Confetti()),
+        ],
+      ),
     );
   }
 }
@@ -208,7 +242,7 @@ class ExportButton extends ConsumerWidget {
           Semantics(
             liveRegion: true,
             child: Text(
-              l10n.exportReady,
+              kind == ExportKind.book ? l10n.bookReady : l10n.exportReady,
               textAlign: TextAlign.center,
               style: context.text.titleMedium,
             ),
@@ -236,7 +270,7 @@ class ExportButton extends ConsumerWidget {
           if (file.isLoading) ...[
             const SizedBox(height: AppSpacing.md),
             Text(
-              l10n.exportWorking,
+              kind == ExportKind.book ? l10n.bookWorking : l10n.exportWorking,
               textAlign: TextAlign.center,
               style: context.text.bodyMedium,
             ),

@@ -2671,11 +2671,29 @@ abstract class AppLocalizations {
   /// **'All chapters with their photos, ready to print.'**
   String get bookFileBody;
 
+  /// No description provided for @bookCoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Life Story'**
+  String get bookCoverTitle;
+
   /// No description provided for @bookFileMake.
   ///
   /// In en, this message translates to:
   /// **'Make my PDF'**
   String get bookFileMake;
+
+  /// No description provided for @bookWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pages are being put together. Keep this page open.'**
+  String get bookWorking;
+
+  /// No description provided for @bookReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your book is ready'**
+  String get bookReady;
 
   /// No description provided for @exportWorking.
   ///

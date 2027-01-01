@@ -12,9 +12,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
-    yield LicenseEntryWithLineBreaks([
-      'Figtree',
-    ], await rootBundle.loadString('assets/fonts/Figtree-OFL.txt'));
+    for (final font in ['Figtree', 'StorybookDisplay']) {
+      yield LicenseEntryWithLineBreaks([
+        font,
+      ], await rootBundle.loadString('assets/fonts/$font-OFL.txt'));
+    }
   });
   final config = PublicConfig.fromEnvironment();
   final preferences = await SharedPreferences.getInstance();

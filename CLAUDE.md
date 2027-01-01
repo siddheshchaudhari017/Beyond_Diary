@@ -19,7 +19,7 @@ Start here for every task. This file replaces re-reading the whole codebase and 
 
 ## Status
 
-Updated: 31 December 2026. Branch: `feature/sprint-9-search` (holds Sprints 9 to 16). Pushed to `main` of the owner's repository (remote `siddhesh`); `origin` is untouched.
+Updated: 1 January 2027. Branch: `feature/sprint-9-search` (holds Sprints 9 to 16). Pushed to `main` of the owner's repository (remote `siddhesh`); `origin` is untouched.
 
 81 of 105 tasks are done. The rest needs accounts, keys, phones, a host or approvals; see `PROJECT_TRACKER.md`.
 
@@ -34,7 +34,7 @@ Updated: 31 December 2026. Branch: `feature/sprint-9-search` (holds Sprints 9 to
 | 13 Premium | 4/6 | Real store receipts, renewals, refunds: not built |
 | 15 Quality, 16 Deployment | 1/5, 0/5 | Phones, targets, people, a host |
 
-Last test run: Flutter 494 passed; API 86 unit, 16 endpoint and 108 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
+Last test run: Flutter 503 passed; API 88 unit, 16 endpoint and 108 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
 
 ## Waiting for the owner
 
@@ -63,18 +63,17 @@ Last test run: Flutter 494 passed; API 86 unit, 16 endpoint and 108 database pas
 | `apps/mobile/lib/core/design/` | Colours, tokens, theme, icons, `theme_controller.dart` |
 | `apps/mobile/lib/core/design/components/` | Shared widgets; list in `UI_IMPLEMENTATION_GUIDE.md` section 5 |
 | `apps/mobile/lib/core/design/app_art.dart` | Pictures cut from the boards, in `assets/art/` |
-| `apps/mobile/lib/core/network/`, `core/storage/` | API client with single token refresh; secure token store |
+| `apps/mobile/lib/core/network/`, `core/storage/` | API client that renews an ended token once, before sending; secure token store |
 | `apps/mobile/lib/features/auth/` | Sign up, log in, email code, password reset |
 | `apps/mobile/lib/features/home/`, `profile/` | Home and Profile, from `GET /v1/me` |
 | `apps/mobile/lib/features/onboarding/`, `settings/` | First start; preferences, pickers, reminder, privacy, help, about |
 | `apps/mobile/lib/features/{capture,journal,progress}/` | Recording, preview, saving; journal, calendar, milestones; streak and badges. `*_views.dart` only draw |
-| `journal/journey_{view,road,boy}.dart`, `progress/living_flame.dart`, `premium/premium_card.dart` | In `features/`: the Journey road (D-54), fire, golden Premium card; all drawn in code |
+| `journal/journey_{view,road,boy}.dart`, `progress/living_flame.dart`, `premium/{premium_card,story_book}.dart` | In `features/`: the Journey road (D-54), fire, golden Premium card, moving book (D-55) |
 | `apps/mobile/lib/features/book/` | Reader: `page_curl.dart`, `paginator.dart`, `reader.dart`; data in `book.dart` |
 | `apps/mobile/lib/features/{search,insights,premium,magical}/` | Search; insights, mood, mentor; Premium, PDF, data export; time machine, letters, movie, podcast |
 | `apps/mobile/lib/core/device/` | Microphone, photos, files, share sheet, reading voice; fakes in `test/support/fake_device.dart` |
 | `apps/mobile/lib/features/gallery/` | Development-only gallery and sample data |
 | `apps/mobile/lib/l10n/app_en.arb` | All interface text. The Dart files beside it are generated |
-| `apps/mobile/test/support/harness.dart` | `pumpApp`, `pumpThemed`, `setScreen` |
 | `apps/api/src/main.ts`, `worker.ts` | API and worker entry points; shared start-up in `run.ts` |
 | `apps/api/src/config/env.ts` | Environment validation |
 | `apps/api/migrations/` | Numbered SQL; never edit an applied file |
@@ -84,9 +83,10 @@ Last test run: Flutter 494 passed; API 86 unit, 16 endpoint and 108 database pas
 | `apps/api/src/modules/jobs/` | `JobQueue.enqueue(trx, job)`, runner, handler interface |
 | `apps/api/src/modules/` | One folder per feature. Also `health` (`/health`, `/health/jobs`, `/ready`) and `heartbeat` |
 | `apps/api/src/adapters/ports.ts` | Interfaces for outside services; fakes in `test/support/fake-adapters.ts` |
-| `apps/api/test/support/` | `createTestApp`, `createTestDatabase`, `expectOwnerOnly` |
+| `test/support/` in both apps | `pumpApp`, `pumpThemed`, `setScreen`; `createTestApp`, `createTestDatabase`, `expectOwnerOnly` |
 | `infra/start-app.cmd`, `stop-app.cmd` | Low-memory way to open the app in a browser; logs in `S:/dev/logs` |
 | `infra/dev.ps1` | Database, Mailpit, API and worker for development |
+| `apps/api/src/modules/exports/book-pdf.ts`, `apps/api/assets/cover/make-cover.mjs` | The PDF book; the script draws its covers and the app's `pdf_cover.jpg` |
 | `apps/api/src/dev/` | Demo diary for `npm run seed` |
 | `apps/api/Dockerfile`, `infra/docker-compose.production.yml` | Deployment; untested |
 | `infra/backup.sh`, `restore.sh` | Tested locally |

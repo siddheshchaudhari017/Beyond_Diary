@@ -24,7 +24,10 @@ export function createDatabase(connectionString: string): Database {
   const pool = new Pool({
     connectionString,
     types: parsers,
-    connectionTimeoutMillis: 3000,
+    // A busy computer can need seconds for a new connection, so wait longer
+    // for one and keep the ones that are open.
+    connectionTimeoutMillis: 10_000,
+    idleTimeoutMillis: 5 * 60_000,
   });
   // Without a listener, a database restart would stop the whole process.
   const logger = new Logger('Database');

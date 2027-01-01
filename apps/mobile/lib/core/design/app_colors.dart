@@ -365,6 +365,21 @@ abstract final class PremiumColors {
   static const shine = Color(0xFFFFFFFF);
 }
 
+/// The printed book on the Premium page. The same as in the PDF.
+abstract final class BookColors {
+  static const foil = Color(0xFFFFDF8A);
+  static const gold = Color(0xFFF2C94C);
+  static const deepGold = Color(0xFFD99B2B);
+  static const onCover = Color(0xFFFFFFFF);
+  static const board = Color(0xFF1C1F63);
+  static const spine = Color(0xFF0B1037);
+  static const paper = Color(0xFFFFF9EA);
+  static const paperEdge = Color(0xFFE3D3B0);
+  static const print = Color(0xFFCFC0E6);
+  static const shade = Color(0xFF241503);
+  static const dust = Color(0xFFFFF6D0);
+}
+
 /// Fixed by Google for its logo, in both themes.
 abstract final class GoogleColors {
   static const blue = Color(0xFF4285F4);

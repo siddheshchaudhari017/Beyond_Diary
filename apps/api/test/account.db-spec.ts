@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { INestApplication, INestApplicationContext } from '@nestjs/common';
 import { strFromU8, unzipSync } from 'fflate';
+import sharp from 'sharp';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { MissingEmbedding, MissingLlm } from '../src/adapters/ai/missing.js';
@@ -54,6 +55,23 @@ describe('premium, exports, deletion and memory features', () => {
     await database.drop();
     await rm(folder, { recursive: true, force: true });
   });
+
+  const upload = async (user: TestUser, body: Buffer) => {
+    const signed = await user
+      .call('post', 'media/sign-upload', {
+        contentType: 'image/jpeg',
+        byteSize: body.length,
+        purpose: 'entry_photo',
+      })
+      .expect(200);
+    const url = new URL(signed.body.uploadUrl);
+    await request(app.getHttpServer())
+      .put(url.pathname + url.search)
+      .set('Content-Type', 'image/jpeg')
+      .send(body)
+      .expect(200);
+    return signed.body as { mediaId: string; objectKey: string };
+  };
 
   const buy = (user: TestUser, receipt: string) =>
     user.call('post', 'billing/verify', {
@@ -118,7 +136,28 @@ describe('premium, exports, deletion and memory features', () => {
 
   it('exports the book for Premium only (TC-20, TC-21, API-27, API-28)', async () => {
     const [user, other] = [await register(app), await register(app)];
-    await addEntry(db, user.id, { date: '2026-05-01', text: 'I sang 🎉.' });
+    const { entryId } = await addEntry(db, user.id, {
+      date: '2026-05-01',
+      text: 'I sang 🎉.',
+    });
+    const picture = await sharp({
+      create: { width: 60, height: 40, channels: 3, background: 'blue' },
+    })
+      .jpeg()
+      .toBuffer();
+    const attach = async (owner: TestUser) => {
+      const { mediaId, objectKey } = await upload(owner, picture);
+      await owner.call('post', 'media/confirm', { mediaId }).expect(200);
+      await db
+        .updateTable('media_objects')
+        .set({ entry_id: entryId })
+        .where('id', '=', mediaId)
+        .execute();
+      return objectKey;
+    };
+    await attach(user);
+    // A file that got lost leaves a gap, not a failed book.
+    await rm(join(folder, await attach(user)));
     await worker.get(CatchUpService).run();
     await finishedJobs(db, user.id);
     const refused = await user
@@ -136,6 +175,9 @@ describe('premium, exports, deletion and memory features', () => {
     expect(ready.body.status).toBe('ready');
     const file = await download(ready.body.downloadUrl);
     expect(Buffer.from(file.slice(0, 5)).toString()).toBe('%PDF-');
+    // Two covers and the one photo that is still there.
+    const pictures = Buffer.from(file).toString('latin1');
+    expect(pictures.match(/\/Subtype \/Image/g)).toHaveLength(3);
     const job = await user.call('get', `jobs/${body.jobId}`).expect(200);
     expect(job.body).toMatchObject({
       type: 'export_biography_pdf',
@@ -161,19 +203,7 @@ describe('premium, exports, deletion and memory features', () => {
     });
     await addEntry(db, other.id, { date: '2026-05-01', text: 'not yours' });
     await user.call('post', 'future-letters', { body: 'Dear me' }).expect(201);
-    const signed = await user
-      .call('post', 'media/sign-upload', {
-        contentType: 'image/jpeg',
-        byteSize: 5,
-        purpose: 'entry_photo',
-      })
-      .expect(200);
-    const upload = new URL(signed.body.uploadUrl);
-    await request(app.getHttpServer())
-      .put(upload.pathname + upload.search)
-      .set('Content-Type', 'image/jpeg')
-      .send(Buffer.from('photo'))
-      .expect(200);
+    await upload(user, Buffer.from('photo'));
     await db
       .updateTable('media_objects')
       .set({ status: 'ready', byte_size: 5, entry_id: entryId })

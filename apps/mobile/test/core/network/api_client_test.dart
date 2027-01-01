@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:beyond_diary/core/network/api_client.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
@@ -9,6 +10,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../support/fake_api.dart';
+
+const _hour = Duration(hours: 1);
 
 void main() {
   late FakeApi api;
@@ -62,6 +65,60 @@ void main() {
     expect(refreshes.single.body, {'refreshToken': 'refresh-0'});
     expect(store.tokens, (access: 'access-1', refresh: 'refresh-1'));
     expect(ended, 0);
+  });
+
+  group('a token that says when it ends', () {
+    String token(String name, Duration left) {
+      final end = DateTime.now().add(left).millisecondsSinceEpoch ~/ 1000;
+      final claims = utf8.encode(jsonEncode({'sub': name, 'exp': end}));
+      return 'head.${base64Url.encode(claims).replaceAll('=', '')}.sign';
+    }
+
+    (int, Object?) session(String access) =>
+        (200, {'accessToken': access, 'refreshToken': 'refresh-1'});
+
+    test('is renewed once before the server has to refuse it', () async {
+      final fresh = token('b', const Duration(minutes: 15));
+      await store.save((
+        access: token('a', const Duration(minutes: -1)),
+        refresh: 'refresh-0',
+      ));
+      api
+        ..on('auth/refresh', (_) => session(fresh))
+        ..on('me', (_) => (200, const {}));
+      await Future.wait([for (var i = 0; i < 3; i++) client.get('me')]);
+      expect(api.sent('auth/refresh'), hasLength(1));
+      expect(api.sent('me').map((request) => request.token), [
+        fresh,
+        fresh,
+        fresh,
+      ]);
+    });
+
+    test('is used while it is good', () async {
+      await store.save((
+        access: token('a', const Duration(minutes: 1)),
+        refresh: 'refresh-0',
+      ));
+      api.on('me', (_) => (200, const {}));
+      await client.get('me');
+      expect(api.sent('auth/refresh'), isEmpty);
+    });
+
+    test('does not renew for ever when the clock is wrong', () async {
+      await store.save((
+        access: token('a', const Duration(hours: -2)),
+        refresh: 'refresh-0',
+      ));
+      api
+        ..on('auth/refresh', (_) => session(token('b', -_hour)))
+        ..on('me', (_) => (200, const {}));
+      for (var i = 0; i < 3; i++) {
+        await client.get('me');
+      }
+      expect(api.sent('auth/refresh'), hasLength(1));
+      expect(api.sent('me'), hasLength(3));
+    });
   });
 
   test('a slow request does not refresh a session renewed meanwhile', () async {

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:beyond_diary/core/design/components/app_button.dart';
+import 'package:beyond_diary/features/premium/story_book.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -87,11 +88,12 @@ void main() {
     await openSettings(tester, 'Premium');
     await tester.tap(find.text('Make my PDF'));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.textContaining('can take a minute'), findsOneWidget);
+    expect(find.textContaining('being put together'), findsOneWidget);
+    expect(find.byType(BookCover), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
-    expect(find.text('Your file is ready'), findsOneWidget);
+    expect(find.text('Your book is ready'), findsOneWidget);
     expect(device.saved, isEmpty);
     await tap(tester, find.text('Save or share'));
     final file = device.saved.single;

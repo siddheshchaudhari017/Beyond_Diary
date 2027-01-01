@@ -10,6 +10,7 @@ import 'package:beyond_diary/core/network/api_client.dart';
 import 'package:beyond_diary/core/storage/token_store.dart';
 import 'package:beyond_diary/features/auth/data/auth_repository.dart';
 import 'package:beyond_diary/features/onboarding/onboarding_page.dart';
+import 'package:beyond_diary/features/premium/story_book.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -25,6 +26,7 @@ Future<void> loadArt(WidgetTester tester) => tester.runAsync(() async {
   final context = tester.element(find.byType(Navigator).first);
   await Future.wait([
     for (final art in AppArt.values) precacheImage(art.image, context),
+    precacheImage(BookCover.art, context),
   ]);
 });
 

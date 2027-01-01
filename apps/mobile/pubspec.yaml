@@ -68,8 +68,13 @@ flutter:
   generate: true
   assets:
     - assets/fonts/Figtree-OFL.txt
+    - assets/fonts/StorybookDisplay-OFL.txt
     - assets/art/
   fonts:
     - family: Figtree
       fonts:
         - asset: assets/fonts/Figtree.ttf
+    # On book covers, here and in the PDF.
+    - family: Storybook
+      fonts:
+        - asset: assets/fonts/StorybookDisplay-Bold.ttf

@@ -35,6 +35,10 @@ class ApiClient {
   final _sessionEnded = StreamController<void>.broadcast();
   Future<void>? _refreshing;
 
+  /// The device's clock disagrees with the server, so it cannot tell when a
+  /// token ends. The server's answer still can.
+  bool _clockIsWrong = false;
+
   /// Fires when the server no longer accepts this sign-in.
   Stream<void> get sessionEnded => _sessionEnded.stream;
 
@@ -92,15 +96,28 @@ class ApiClient {
 
   /// Keeps one person's unsaved words apart from another's on this device.
   /// The server never trusts it.
-  String get userId {
+  String get userId => switch (_claims(_store.tokens?.access)) {
+    {'sub': final String id} => id,
+    _ => 'unknown',
+  };
+
+  static Map<String, dynamic> _claims(String? token) {
     try {
-      final payload = _store.tokens!.access.split('.')[1];
-      final json = utf8.decode(base64Url.decode(base64Url.normalize(payload)));
-      return (jsonDecode(json) as Map<String, dynamic>)['sub'] as String;
+      final payload = base64Url.normalize(token!.split('.')[1]);
+      return jsonDecode(utf8.decode(base64Url.decode(payload)))
+          as Map<String, dynamic>;
     } on Object {
-      return 'unknown';
+      return const {};
     }
   }
+
+  static bool _hasEnded(Tokens tokens) => switch (_claims(tokens.access)) {
+    {'exp': final int end} =>
+      DateTime.now()
+          .add(const Duration(seconds: 5))
+          .isAfter(DateTime.fromMillisecondsSinceEpoch(end * 1000)),
+    _ => false,
+  };
 
   /// For routes that work without signing in.
   Future<Map<String, dynamic>> postPublic(String path, Object body) =>
@@ -112,6 +129,11 @@ class ApiClient {
     Object? body,
     Duration? patience,
   ]) async {
+    // Asking first saves a request that the server would only turn away.
+    if (_store.tokens case final old? when !_clockIsWrong && _hasEnded(old)) {
+      await _renew(old);
+      if (_store.tokens case final fresh?) _clockIsWrong = _hasEnded(fresh);
+    }
     final used = _store.tokens;
     if (used == null) {
       throw const ApiException(ApiException.unauthenticated);
@@ -129,11 +151,7 @@ class ApiClient {
     }
 
     // Another request may already have renewed the session meanwhile.
-    if (_store.tokens == used) {
-      await (_refreshing ??= _refresh(used).whenComplete(() {
-        _refreshing = null;
-      }));
-    }
+    if (_store.tokens == used) await _renew(used);
     final renewed = _store.tokens;
     if (renewed == null) {
       throw const ApiException(ApiException.unauthenticated);
@@ -146,6 +164,9 @@ class ApiClient {
       patience: patience,
     );
   }
+
+  Future<void> _renew(Tokens used) =>
+      _refreshing ??= _refresh(used).whenComplete(() => _refreshing = null);
 
   /// Runs once however many requests need it: the server treats a second use
   /// of the same refresh token as theft and ends the session.
