@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { mkdtemp, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,6 +11,7 @@ import { MissingEmbedding, MissingLlm } from '../src/adapters/ai/missing.js';
 import { EMBEDDING, LLM } from '../src/adapters/ports.js';
 import type { Database } from '../src/database/database.module.js';
 import { PurgeService } from '../src/modules/account/purge.service.js';
+import { characterKey } from '../src/modules/exports/character.js';
 import { CatchUpService } from '../src/modules/memories/catch-up.service.js';
 import {
   addEntry,
@@ -166,8 +168,17 @@ describe('premium, exports, deletion and memory features', () => {
     expect(refused.body.error.code).toBe('PREMIUM_REQUIRED');
 
     await buy(user, `mock-${user.id}`).expect(200);
+    await user
+      .call('post', 'biography/export', {
+        character: picture.toString('base64'),
+      })
+      .expect(400);
+    const character = await sharp(picture).ensureAlpha(0.5).png().toBuffer();
     const { body } = await user
-      .call('post', 'biography/export', { format: 'pdf' })
+      .call('post', 'biography/export', {
+        format: 'pdf',
+        character: character.toString('base64'),
+      })
       .expect(202);
     await finishedJobs(db, user.id);
     const path = `biography/exports/${body.exportId}`;
@@ -175,9 +186,12 @@ describe('premium, exports, deletion and memory features', () => {
     expect(ready.body.status).toBe('ready');
     const file = await download(ready.body.downloadUrl);
     expect(Buffer.from(file.slice(0, 5)).toString()).toBe('%PDF-');
-    // Two covers and the one photo that is still there.
+    // Two covers, the one photo that is still there, and the character with
+    // the mask of its background.
     const pictures = Buffer.from(file).toString('latin1');
-    expect(pictures.match(/\/Subtype \/Image/g)).toHaveLength(3);
+    expect(pictures.match(/\/Subtype \/Image/g)).toHaveLength(5);
+    // The drawing was only needed for the book.
+    expect(existsSync(join(folder, characterKey(user.id)))).toBe(false);
     const job = await user.call('get', `jobs/${body.jobId}`).expect(200);
     expect(job.body).toMatchObject({
       type: 'export_biography_pdf',

@@ -28,6 +28,8 @@ export function setupApp(app: INestApplication): void {
     .disable('x-powered-by')
     // Behind a proxy, the request limits must count the real visitor.
     .set('trust proxy', env.TRUSTED_PROXIES);
+  // Room for the drawn character on the cover of a book.
+  (app as NestExpressApplication).useBodyParser('json', { limit: '512kb' });
   app.use(requestLog, privateAnswers);
   app.useGlobalFilters(new ErrorFilter());
   app.useGlobalPipes(createValidationPipe());

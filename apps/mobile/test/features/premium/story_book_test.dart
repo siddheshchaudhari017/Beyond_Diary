@@ -1,4 +1,5 @@
 import 'package:beyond_diary/core/design/app_tokens.dart';
+import 'package:beyond_diary/features/avatar/avatar.dart';
 import 'package:beyond_diary/features/premium/premium_card.dart';
 import 'package:beyond_diary/features/premium/story_book.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -24,6 +25,7 @@ void main() {
             title: 'My Life Story',
             author: author,
             months: months,
+            avatar: Avatar.standardFemale,
             state: state,
           ),
         ),

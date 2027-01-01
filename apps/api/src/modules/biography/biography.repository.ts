@@ -46,10 +46,11 @@ export class BiographyRepository {
     };
   }
 
-  async chapters(userId: string) {
+  async chapters(userId: string, withContent = false) {
     const rows = await this.db
       .selectFrom('chapters')
       .select(['id', 'title', 'sort_order', 'user_edited', 'updated_at'])
+      .$if(withContent, (query) => query.select('content'))
       .where('user_id', '=', userId)
       .orderBy('sort_order')
       .execute();
@@ -62,6 +63,7 @@ export class BiographyRepository {
         period: periodOf(row.sort_order),
         userEdited: row.user_edited,
         updatedAt: row.updated_at,
+        ...(withContent ? { content: row.content } : {}),
       })),
     };
   }

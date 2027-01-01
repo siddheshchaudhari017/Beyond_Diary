@@ -145,15 +145,17 @@ void main() {
     expect(find.text('2 entries logged'), findsOneWidget);
     expect(find.text('Nothing written yet today'), findsNothing);
 
-    await tester.ensureVisible(find.text('View journey'));
+    await tester.ensureVisible(find.text('View Journey'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('View journey'));
+    await tester.tap(find.text('View Journey'));
     await tester.pumpAndSettle();
     expect(title('Your journey'), findsOneWidget);
   });
 
   testWidgets('Home says when there is nothing yet', (tester) async {
-    await pumpApp(tester);
+    final api = FakeApi();
+    api.motivation = {...api.motivation, 'reason': 'first_entry', 'count': 0};
+    await pumpApp(tester, api: api);
     expect(find.text('No streak yet'), findsOneWidget);
     expect(find.text('Start one today'), findsOneWidget);
     expect(find.text('Nothing written yet today'), findsOneWidget);

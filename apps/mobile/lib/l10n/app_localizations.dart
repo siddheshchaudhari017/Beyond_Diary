@@ -553,6 +553,108 @@ abstract class AppLocalizations {
   /// **'Ready to write today\'s chapter?'**
   String get homeInvitation;
 
+  /// No description provided for @motivateFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to write your first chapter?'**
+  String get motivateFirst;
+
+  /// No description provided for @motivateHard.
+  ///
+  /// In en, this message translates to:
+  /// **'The last days were heavy. One line is enough today.'**
+  String get motivateHard;
+
+  /// No description provided for @motivateHardToday.
+  ///
+  /// In en, this message translates to:
+  /// **'That was a hard day. You wrote it down, and that is brave.'**
+  String get motivateHardToday;
+
+  /// No description provided for @motivateAchievement.
+  ///
+  /// In en, this message translates to:
+  /// **'You did something great. Be proud of it!'**
+  String get motivateAchievement;
+
+  /// No description provided for @motivateStreakGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days in a row. That is wonderful!'**
+  String motivateStreakGoal(int count);
+
+  /// No description provided for @motivateImproving.
+  ///
+  /// In en, this message translates to:
+  /// **'Your days are getting brighter. Keep going!'**
+  String get motivateImproving;
+
+  /// No description provided for @motivateDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is safe in your book. Want to add more?'**
+  String get motivateDone;
+
+  /// No description provided for @motivateComeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days without a word. Your story missed you!'**
+  String motivateComeBack(int count);
+
+  /// No description provided for @motivateSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is written. {count} days in a row!'**
+  String motivateSteady(int count);
+
+  /// No description provided for @cheerHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Be kind to yourself'**
+  String get cheerHard;
+
+  /// No description provided for @cheerAchievement.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done!'**
+  String get cheerAchievement;
+
+  /// No description provided for @cheerStreakGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'What a streak!'**
+  String get cheerStreakGoal;
+
+  /// No description provided for @cheerImproving.
+  ///
+  /// In en, this message translates to:
+  /// **'It shows!'**
+  String get cheerImproving;
+
+  /// No description provided for @cheerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done today!'**
+  String get cheerDone;
+
+  /// No description provided for @cheerComeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back!'**
+  String get cheerComeBack;
+
+  /// No description provided for @homeProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Progress'**
+  String get homeProgress;
+
+  /// No description provided for @homeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get homeDetails;
+
   /// No description provided for @homeStreakStart.
   ///
   /// In en, this message translates to:
@@ -574,7 +676,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeJourney.
   ///
   /// In en, this message translates to:
-  /// **'View journey'**
+  /// **'View Journey'**
   String get homeJourney;
 
   /// No description provided for @xpTotal.
@@ -652,7 +754,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeToday.
   ///
   /// In en, this message translates to:
-  /// **'Today\'s progress'**
+  /// **'Today\'s Goal'**
   String get homeToday;
 
   /// No description provided for @homeLogged.

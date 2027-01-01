@@ -94,6 +94,10 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
     expect(find.text('Your book is ready'), findsOneWidget);
+    // The character of the user was sent along for the printed cover.
+    expect(api.requests.firstWhere((r) => r.path == 'biography/export').body, {
+      'character': base64Encode(onePixel),
+    });
     expect(device.saved, isEmpty);
     await tap(tester, find.text('Save or share'));
     final file = device.saved.single;

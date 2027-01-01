@@ -5,6 +5,7 @@ import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_status_view.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/features/settings/preferences.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
@@ -38,15 +39,21 @@ class AppShell extends ConsumerWidget {
     }
     final l10n = AppLocalizations.of(context);
     final c = context.colors;
-    Widget tab(int index, String label, IconData icon, IconData selected) =>
-        Expanded(
-          child: _Tab(
-            label: label,
-            icon: index == shell.currentIndex ? selected : icon,
-            selected: index == shell.currentIndex,
-            onTap: () => _open(index),
-          ),
-        );
+    Widget tab(
+      int index,
+      String label,
+      IconData icon,
+      IconData selected, [
+      Widget? picture,
+    ]) => Expanded(
+      child: _Tab(
+        label: label,
+        picture: picture,
+        icon: index == shell.currentIndex ? selected : icon,
+        selected: index == shell.currentIndex,
+        onTap: () => _open(index),
+      ),
+    );
 
     return PopScope(
       // Back goes to Home first, then leaves the app.
@@ -79,6 +86,7 @@ class AppShell extends ConsumerWidget {
                     l10n.navProfile,
                     AppIcons.profile,
                     AppIcons.profileSelected,
+                    const _Me(),
                   ),
                 ],
               ),
@@ -145,9 +153,13 @@ class _Tab extends StatelessWidget {
     required this.icon,
     required this.selected,
     required this.onTap,
+    this.picture,
   });
 
   final String label;
+
+  /// Instead of the icon.
+  final Widget? picture;
   final IconData icon;
   final bool selected;
   final VoidCallback onTap;
@@ -170,7 +182,22 @@ class _Tab extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, color: color),
+                if (picture case final picture?)
+                  Container(
+                    width: 30,
+                    height: 30,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: context.colors.levelSurface,
+                      border: Border.all(
+                        color: color,
+                        width: selected ? 2.4 : 1.2,
+                      ),
+                    ),
+                    child: ClipOval(child: picture),
+                  )
+                else
+                  Icon(icon, color: color),
                 const SizedBox(height: 2),
                 // Five labels share one row, so growth is limited here. The
                 // full label is still read aloud.
@@ -189,6 +216,15 @@ class _Tab extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The head of the user's own character.
+class _Me extends ConsumerWidget {
+  const _Me();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) =>
+      AvatarPicture(ref.watch(userAvatarProvider), part: AvatarPicture.head);
 }
 
 class _AddButton extends StatelessWidget {

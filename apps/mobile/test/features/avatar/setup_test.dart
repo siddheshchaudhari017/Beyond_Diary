@@ -1,7 +1,6 @@
 import 'package:beyond_diary/app/app.dart';
 import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/components/app_button.dart';
-import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/features/avatar/avatar.dart';
 import 'package:beyond_diary/features/avatar/avatar_page.dart';
 import 'package:beyond_diary/features/avatar/avatar_view.dart';
@@ -105,7 +104,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(HomePage), findsOneWidget);
-    expect(find.byType(AvatarView), findsNWidgets(2));
+    expect(find.byType(AvatarView), findsOneWidget);
   });
 
   testWidgets('everything can be skipped; the standard picture is shown', (
@@ -120,15 +119,15 @@ void main() {
       {'setupDone': true},
     ]);
     expect(changes('me/preferences'), isEmpty);
-    expect(find.byType(AvatarView), findsNothing);
     expect(
-      tester.widget<StreakCard>(find.byType(StreakCard)).character,
-      isNull,
-    );
-    expect(
-      tester.widget<AvatarPicture>(find.byType(AvatarPicture)).avatar,
+      tester.widget<AvatarView>(find.byType(AvatarView)).avatar,
       Avatar.standard,
     );
+    for (final picture in tester.widgetList<AvatarPicture>(
+      find.byType(AvatarPicture),
+    )) {
+      expect(picture.avatar, Avatar.standard);
+    }
   });
 
   testWidgets('people who finished it are not asked again', (tester) async {

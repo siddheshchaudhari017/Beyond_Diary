@@ -1,5 +1,4 @@
 import 'package:beyond_diary/app/router.dart';
-import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -10,6 +9,7 @@ import 'package:beyond_diary/core/design/components/app_text_field.dart';
 import 'package:beyond_diary/core/design/components/async_view.dart';
 import 'package:beyond_diary/core/design/components/entry_card.dart';
 import 'package:beyond_diary/core/network/api_client.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
@@ -137,7 +137,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final l10n = AppLocalizations.of(context);
     if (found.entries.isEmpty) {
       return AppStatusView.empty(
-        art: AppArt.boyThinking,
+        picture: const UserAvatar(action: AvatarAction.think),
         title: l10n.searchNothing,
         body: l10n.searchNothingBody,
       );

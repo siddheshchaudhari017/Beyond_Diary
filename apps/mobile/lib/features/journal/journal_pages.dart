@@ -7,6 +7,7 @@ import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_status_view.dart';
 import 'package:beyond_diary/core/design/components/async_view.dart';
 import 'package:beyond_diary/core/design/error_text.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/features/insights/insights.dart';
 import 'package:beyond_diary/features/journal/journal_views.dart';
@@ -222,7 +223,7 @@ class MilestonesPage extends ConsumerWidget {
           errorTitle: l10n.milestonesLoadError,
           onRetry: () => ref.refresh(milestonesProvider.future),
           builder: (_, _) => AppStatusView.empty(
-            art: AppArt.boyCelebrating,
+            picture: const UserAvatar(action: AvatarAction.motivate),
             title: l10n.milestonesEmptyTitle,
             body: l10n.milestonesEmptyBody,
           ),

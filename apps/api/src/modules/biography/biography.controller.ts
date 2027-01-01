@@ -7,6 +7,7 @@ import {
   ParseUUIDPipe,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { z } from 'zod';
@@ -22,6 +23,9 @@ const editSchema = z
   })
   .partial()
   .refine((value) => Object.keys(value).length > 0, 'Nothing to change');
+
+/** With the words, the app can count the pages that it will show. */
+const chaptersSchema = z.object({ content: z.stringbool().default(false) });
 
 const regenerateSchema = z.object({
   chapterId: z.uuid().nullable().default(null),
@@ -41,8 +45,12 @@ export class BiographyController {
   }
 
   @Get('chapters')
-  chapters(@CurrentUser() { userId }: Identity) {
-    return this.biography.chapters(userId);
+  chapters(
+    @CurrentUser() { userId }: Identity,
+    @Query({ schema: chaptersSchema })
+    { content }: z.infer<typeof chaptersSchema>,
+  ) {
+    return this.biography.chapters(userId, content);
   }
 
   @Get('chapters/:id')

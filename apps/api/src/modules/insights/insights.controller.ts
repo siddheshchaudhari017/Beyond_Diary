@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { CurrentUser } from '../auth/auth.guard.js';
 import type { Identity } from '../auth/sessions.service.js';
 import { InsightsService } from './insights.service.js';
+import { MotivationService } from './motivation.service.js';
 import { ALL_TIME, PERIODS } from './period.js';
 
 const periodSchema = z.object({
@@ -20,7 +21,10 @@ type MoodPeriodQuery = z.infer<typeof moodPeriodSchema>;
 @ApiBearerAuth()
 @Controller()
 export class InsightsController {
-  constructor(private readonly service: InsightsService) {}
+  constructor(
+    private readonly service: InsightsService,
+    private readonly motivations: MotivationService,
+  ) {}
 
   @Get('insights')
   insights(
@@ -28,6 +32,12 @@ export class InsightsController {
     @Query({ schema: periodSchema }) { period }: PeriodQuery,
   ) {
     return this.service.insights(userId, period);
+  }
+
+  /** What the character on the Home page says and does. */
+  @Get('insights/motivation')
+  motivation(@CurrentUser() { userId }: Identity) {
+    return this.motivations.motivation(userId);
   }
 
   @Get('mood')

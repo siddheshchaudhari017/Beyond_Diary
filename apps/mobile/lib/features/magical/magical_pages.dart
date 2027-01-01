@@ -15,6 +15,8 @@ import 'package:beyond_diary/core/design/components/entry_card.dart';
 import 'package:beyond_diary/core/design/error_text.dart';
 import 'package:beyond_diary/core/device/device_files.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
+import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/features/magical/magical.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
@@ -67,9 +69,17 @@ class _TimeMachinePageState extends ConsumerState<TimeMachinePage> {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final provider = timeMachineProvider((month: _day.month, day: _day.day));
+    final past = ref.watch(provider).value?.lastOrNull?.feeling;
     return AppPage(
       title: l10n.timeMachineTitle,
       children: [
+        // Travels back and feels what was felt on that day.
+        UserAvatar(
+          action: past == null ? AvatarAction.think : actionOf(past),
+          feeling: past ?? Feeling.reflective,
+          height: 200,
+        ),
+        const SizedBox(height: AppSpacing.md),
         Text(l10n.timeMachineBody, style: context.text.bodyLarge),
         const SizedBox(height: AppSpacing.lg),
         _DateCard(
@@ -83,7 +93,7 @@ class _TimeMachinePageState extends ConsumerState<TimeMachinePage> {
           onRetry: () => ref.refresh(provider.future),
           builder: (_, days) => days.isEmpty
               ? AppStatusView.empty(
-                  art: AppArt.boyThinking,
+                  icon: AppIcons.history,
                   title: l10n.timeMachineEmpty,
                   body: l10n.timeMachineEmptyBody,
                 )
@@ -146,6 +156,7 @@ class LettersPage extends ConsumerWidget {
       await context.push(AppRoutes.letter(letter.id));
     }
 
+    final waiting = ref.watch(lettersProvider).value ?? const <Letter>[];
     return AppPage(
       title: l10n.lettersTitle,
       action: AppButton(
@@ -156,13 +167,22 @@ class LettersPage extends ConsumerWidget {
         },
       ),
       children: [
+        UserAvatar(
+          action: AvatarAction.hug,
+          // Happy when a letter can be opened.
+          feeling: waiting.any((letter) => letter.ready)
+              ? Feeling.happy
+              : Feeling.grateful,
+          height: 200,
+        ),
+        const SizedBox(height: AppSpacing.lg),
         AsyncView(
           value: ref.watch(lettersProvider),
           errorTitle: l10n.lettersLoadError,
           onRetry: () => ref.refresh(lettersProvider.future),
           builder: (_, letters) => letters.isEmpty
               ? AppStatusView.empty(
-                  art: AppArt.boyWriting,
+                  icon: AppIcons.letter,
                   title: l10n.lettersEmpty,
                   body: l10n.lettersEmptyBody,
                 )
@@ -228,6 +248,12 @@ class LetterPage extends ConsumerWidget {
         ),
       ],
       children: [
+        const UserAvatar(
+          action: AvatarAction.comfort,
+          feeling: Feeling.grateful,
+          height: 180,
+        ),
+        const SizedBox(height: AppSpacing.md),
         AsyncView(
           value: ref.watch(letterProvider(id)),
           errorTitle: l10n.letterLoadError,
@@ -325,6 +351,8 @@ class _WriteLetterPageState extends ConsumerState<WriteLetterPage> {
     return AppPage(
       title: l10n.letterWrite,
       children: [
+        const UserAvatar(action: AvatarAction.hug, height: 150),
+        const SizedBox(height: AppSpacing.md),
         AppTextField(
           label: l10n.letterField,
           controller: _text,

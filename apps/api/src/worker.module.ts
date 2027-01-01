@@ -13,6 +13,8 @@ import { ExportDataHandler } from './modules/exports/export-data.handler.js';
 import { FinishExport } from './modules/exports/finish-export.js';
 import { HeartbeatService } from './modules/heartbeat/heartbeat.service.js';
 import { InsightsService } from './modules/insights/insights.service.js';
+import { MotivationService } from './modules/insights/motivation.service.js';
+import { RefreshMotivationHandler } from './modules/insights/refresh-motivation.handler.js';
 import { RefreshInsightHandler } from './modules/insights/refresh-insight.handler.js';
 import { JobsModule } from './modules/jobs/jobs.module.js';
 import { CleanupService } from './modules/media/cleanup.service.js';
@@ -37,11 +39,18 @@ export class WorkerModule {
             EmbedMemoryHandler,
             UpdateBiographyHandler,
             RefreshInsightHandler,
+            RefreshMotivationHandler,
             SendReminderHandler,
             ExportBookHandler,
             ExportDataHandler,
           ],
-          [EmailCodesService, InsightsService, BillingService, FinishExport],
+          [
+            EmailCodesService,
+            InsightsService,
+            MotivationService,
+            BillingService,
+            FinishExport,
+          ],
         ),
       ],
       providers: [

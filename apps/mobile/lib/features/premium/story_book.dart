@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
+import 'package:beyond_diary/features/avatar/avatar.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum StoryBookState { waiting, making, ready }
@@ -13,6 +15,7 @@ class StoryBook extends StatefulWidget {
     required this.title,
     required this.author,
     required this.months,
+    required this.avatar,
     required this.state,
     super.key,
   });
@@ -20,6 +23,9 @@ class StoryBook extends StatefulWidget {
   final String title;
   final String author;
   final String months;
+
+  /// Who sits on the cover.
+  final Avatar avatar;
   final StoryBookState state;
 
   @override
@@ -113,6 +119,7 @@ class _StoryBookState extends State<StoryBook> with TickerProviderStateMixin {
                   title: widget.title,
                   author: widget.author,
                   months: widget.months,
+                  avatar: widget.avatar,
                 ),
               );
               return AnimatedBuilder(
@@ -355,6 +362,8 @@ class BookCover extends StatelessWidget {
     required this.title,
     required this.author,
     required this.months,
+    required this.avatar,
+    this.alive = false,
     super.key,
   });
 
@@ -362,12 +371,23 @@ class BookCover extends StatelessWidget {
   static const width = 420.0;
   static const height = 595.0;
 
+  /// Where the author sits. The server prints the character at this place.
+  static const _person = 112.0;
+  static const _ground = 525.0;
+
+  static const edges = _edges;
+  static final shadow = BookColors.shade.withValues(alpha: 0.35);
+
   @visibleForTesting
   static const art = AssetImage('assets/art/pdf_cover.jpg');
 
   final String title;
   final String author;
   final String months;
+  final Avatar avatar;
+
+  /// Breathes and looks around instead of sitting still.
+  final bool alive;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
@@ -387,6 +407,26 @@ class BookCover extends StatelessWidget {
               fit: BoxFit.fill,
               filterQuality: FilterQuality.medium,
               errorBuilder: (_, _, _) => const SizedBox(),
+            ),
+            Positioned(
+              bottom: height - _ground,
+              left: (width - _person) / 2,
+              width: _person,
+              child: alive
+                  ? AvatarView(
+                      avatar,
+                      action: AvatarAction.read,
+                      seated: true,
+                      part: seatedPart(avatar),
+                    )
+                  : AspectRatio(
+                      aspectRatio: seatedPart(avatar).size.aspectRatio,
+                      child: AvatarPicture(
+                        avatar,
+                        part: seatedPart(avatar),
+                        pose: readingPose,
+                      ),
+                    ),
             ),
             const CustomPaint(painter: _FoldPainter()),
             Positioned(

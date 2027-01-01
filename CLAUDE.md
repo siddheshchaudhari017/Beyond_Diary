@@ -34,7 +34,7 @@ Updated: 1 January 2027. Branch: `feature/sprint-9-search` (holds Sprints 9 to 1
 | 13 Premium | 4/6 | Real store receipts, renewals, refunds: not built |
 | 15 Quality, 16 Deployment | 1/5, 0/5 | Phones, targets, people, a host |
 
-Last test run: Flutter 522 passed; API 88 unit, 16 endpoint and 110 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
+Last test run: Flutter 536 passed; API 102 unit, 16 endpoint and 114 database passed (PostgreSQL 16). Never run: real AI, R2, push, stores or mail; Android, iOS. On GitHub the server checks pass; 4 app tests fail on Linux only, not yet explained.
 
 ## Waiting for the owner
 
@@ -65,12 +65,12 @@ Last test run: Flutter 522 passed; API 88 unit, 16 endpoint and 110 database pas
 | `apps/mobile/lib/core/design/app_art.dart` | Pictures cut from the boards, in `assets/art/` |
 | `apps/mobile/lib/core/network/`, `core/storage/` | API client that renews an ended token once, before sending; secure token store |
 | `apps/mobile/lib/features/auth/` | Sign up, log in, email code, password reset |
-| `apps/mobile/lib/features/home/`, `profile/` | Home and Profile, from `GET /v1/me` |
+| `apps/mobile/lib/features/home/`, `profile/` | Home and Profile, from `GET /v1/me`; what the character does on Home: `motivation.dart`, server `insights/motivation*.ts` |
 | `apps/mobile/lib/features/onboarding/`, `settings/` | First start; preferences, pickers, reminder, privacy, help, about |
 | `apps/mobile/lib/features/{capture,journal,progress}/` | Recording, preview, saving; journal, calendar, milestones; streak and badges. `*_views.dart` only draw |
-| `journal/journey_{view,road,boy}.dart`, `progress/living_flame.dart`, `premium/{premium_card,story_book}.dart` | In `features/`: the Journey road (D-54), fire, golden Premium card, moving book (D-55) |
-| `apps/mobile/lib/features/avatar/` | Avatar (`avatar_painter.dart` draws it), its page, first-time setup (D-56). The robot is `insights/living_robot.dart` |
-| `apps/mobile/lib/features/book/` | Reader: `page_curl.dart`, `paginator.dart`, `reader.dart`; data in `book.dart` |
+| `journal/journey_{view,road}.dart`, `progress/living_flame.dart`, `premium/{premium_card,story_book}.dart` | In `features/`: the Journey road (D-54), fire, golden Premium card, moving book (D-55) |
+| `apps/mobile/lib/features/avatar/` | Avatar: `userAvatarProvider` is the only source, `UserAvatar` and `MoodFace` show it, `avatar_pose.dart` and `avatar_painter.dart` move and draw it (D-57); its page, first-time setup (D-56). The robot is `insights/living_robot.dart` |
+| `apps/mobile/lib/features/book/` | Reader: `page_curl.dart`, `paginator.dart`, `reader.dart`; exact pages in `page_count.dart`; data in `book.dart` |
 | `apps/mobile/lib/features/{search,insights,premium,magical}/` | Search; insights, mood, mentor; Premium, PDF, data export; time machine, letters, movie, podcast |
 | `apps/mobile/lib/core/device/` | Microphone, photos, files, share sheet, reading voice; fakes in `test/support/fake_device.dart` |
 | `apps/mobile/lib/features/gallery/` | Development-only gallery and sample data |

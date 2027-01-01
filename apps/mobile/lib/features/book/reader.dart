@@ -1,11 +1,11 @@
 import 'dart:math';
 
 import 'package:beyond_diary/app/router.dart';
-import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_status_view.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/book/book.dart';
 import 'package:beyond_diary/features/book/page_curl.dart';
 import 'package:beyond_diary/features/book/paginator.dart';
@@ -33,8 +33,64 @@ class ReaderView extends StatefulWidget {
     required this.onMore,
     required this.onRetry,
     this.place,
+    this.pages,
     super.key,
   });
+
+  static const _side = 28.0;
+  static const _top = 56.0;
+  static const _bottom = 60.0;
+  static const _widest = 640.0;
+
+  static Size _inside(double width, double height) =>
+      Size(width - 2 * _side, max(height - _top - _bottom, 120));
+
+  /// The room for words on one page, before the book is open.
+  static Size pageSize(BuildContext context) {
+    final screen = MediaQueryData.fromView(View.of(context));
+    final free = screen.padding.deflateSize(screen.size);
+    return _inside(min(free.width, _widest), free.height);
+  }
+
+  static TextStyle _style(BuildContext context, ReadingSettings settings) =>
+      Theme.of(context).textTheme.bodyLarge!.copyWith(
+        fontSize: ReadingSettingsController.sizes[settings.size],
+        height: 1.6,
+        color: settings.color.ink,
+      );
+
+  /// Everything that decides where the pages of a chapter end.
+  static Object layoutKey(
+    BuildContext context,
+    ChapterInfo info,
+    Size size,
+    ReadingSettings settings,
+  ) => (
+    info.id,
+    info.version,
+    info.title,
+    size,
+    settings.size,
+    MediaQuery.textScalerOf(context).scale(16),
+    Localizations.localeOf(context),
+  );
+
+  /// The first letter of every page of a chapter.
+  static List<int> startsOf(
+    BuildContext context,
+    ChapterInfo info,
+    String content,
+    Size size,
+    ReadingSettings settings,
+  ) => paginate(
+    text: content,
+    style: _style(context, settings),
+    scaler: MediaQuery.textScalerOf(context),
+    direction: Directionality.of(context),
+    width: size.width,
+    height: size.height,
+    firstHeight: size.height - _Opening.height(context, info, size, settings),
+  );
 
   final List<ChapterInfo> chapters;
 
@@ -45,6 +101,10 @@ class ReaderView extends StatefulWidget {
 
   /// Where to open. Null opens at the first page.
   final BookPlace? place;
+
+  /// The pages of every chapter, to number them through the whole book. Null
+  /// counts inside the chapter.
+  final Map<String, int>? pages;
   final ValueChanged<BookPlace> onPlace;
 
   /// [end] is the first letter after the page, so any mark on it is found.
@@ -61,9 +121,9 @@ class ReaderView extends StatefulWidget {
 typedef _Spot = ({int chapter, int page});
 
 class _ReaderViewState extends State<ReaderView> {
-  static const _side = 28.0;
-  static const _top = 56.0;
-  static const _bottom = 60.0;
+  static const _side = ReaderView._side;
+  static const _top = ReaderView._top;
+  static const _bottom = ReaderView._bottom;
   static const _endOfChapter = 1 << 30;
 
   final _curl = GlobalKey<PageCurlState>();
@@ -97,36 +157,21 @@ class _ReaderViewState extends State<ReaderView> {
   }
 
   TextStyle _style(BuildContext context) =>
-      Theme.of(context).textTheme.bodyLarge!.copyWith(
-        fontSize: ReadingSettingsController.sizes[widget.settings.size],
-        height: 1.6,
-        color: widget.settings.color.ink,
-      );
+      ReaderView._style(context, widget.settings);
 
   /// Null until the chapter has loaded.
   List<int>? _starts(BuildContext context, int chapter, Size size) {
     final info = widget.chapters[chapter];
     final text = widget.textOf(info).value;
     if (text == null) return null;
-    final scaler = MediaQuery.textScalerOf(context);
-    final key = (
-      info.id,
-      info.version,
-      size,
-      widget.settings.size,
-      scaler.scale(16),
-    );
+    final key = ReaderView.layoutKey(context, info, size, widget.settings);
     if (_pages.length > 24) _pages.clear();
-    return _pages[key] ??= paginate(
-      text: text.content,
-      style: _style(context),
-      scaler: scaler,
-      direction: Directionality.of(context),
-      width: size.width,
-      height: size.height,
-      firstHeight:
-          size.height -
-          _Opening.height(context, info, text, size, widget.settings),
+    return _pages[key] ??= ReaderView.startsOf(
+      context,
+      info,
+      text.content,
+      size,
+      widget.settings,
     );
   }
 
@@ -176,12 +221,12 @@ class _ReaderViewState extends State<ReaderView> {
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 640),
+              constraints: const BoxConstraints(maxWidth: ReaderView._widest),
               child: LayoutBuilder(
                 builder: (context, space) {
-                  final size = Size(
-                    space.maxWidth - 2 * _side,
-                    max(space.maxHeight - _top - _bottom, 120),
+                  final size = ReaderView._inside(
+                    space.maxWidth,
+                    space.maxHeight,
                   );
                   final starts = _starts(context, _chapter, size);
                   final spot = (
@@ -250,7 +295,7 @@ class _ReaderViewState extends State<ReaderView> {
                             title: l10n.chapterNumber(chapter.number),
                             place: starts == null
                                 ? ''
-                                : l10n.readerPage(spot.page + 1, starts.length),
+                                : _number(l10n, spot, starts.length),
                             marked: marked,
                             onMark: starts == null
                                 ? null
@@ -280,6 +325,23 @@ class _ReaderViewState extends State<ReaderView> {
           ),
         ),
       ),
+    );
+  }
+
+  String _number(AppLocalizations l10n, _Spot spot, int inChapter) {
+    final pages = widget.pages;
+    final chapters = widget.chapters;
+    // A chapter that was just written may not be counted yet.
+    if (pages == null ||
+        chapters.any((chapter) => !pages.containsKey(chapter.id)) ||
+        pages[chapters[spot.chapter].id] != inChapter) {
+      return l10n.readerPage(spot.page + 1, inChapter);
+    }
+    int sum(Iterable<ChapterInfo> some) =>
+        some.fold(0, (sum, chapter) => sum + pages[chapter.id]!);
+    return l10n.readerPage(
+      sum(chapters.take(spot.chapter)) + spot.page + 1,
+      sum(chapters),
     );
   }
 
@@ -392,7 +454,6 @@ class _Opening extends StatelessWidget {
   static double height(
     BuildContext context,
     ChapterInfo info,
-    ChapterText text,
     Size size,
     ReadingSettings settings,
   ) {
@@ -411,8 +472,14 @@ class _Opening extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final picture = _picture(size);
+    final reading = UserAvatar(
+      action: AvatarAction.read,
+      seated: true,
+      still: true,
+      height: picture,
+    );
     return SizedBox(
-      height: min(height(context, info, text, size, settings), size.height),
+      height: min(height(context, info, size, settings), size.height),
       child: SingleChildScrollView(
         physics: const NeverScrollableScrollPhysics(),
         child: Column(
@@ -430,7 +497,7 @@ class _Opening extends StatelessWidget {
               SizedBox(
                 height: picture,
                 child: text.photos.isEmpty
-                    ? AppArtwork(AppArt.openBook, height: picture)
+                    ? reading
                     : ClipRRect(
                         borderRadius: AppRadii.large,
                         child: Image.network(
@@ -438,8 +505,7 @@ class _Opening extends StatelessWidget {
                           fit: BoxFit.cover,
                           semanticLabel: AppLocalizations.of(context)
                               .photoLabel(1),
-                          errorBuilder: (_, _, _) =>
-                              AppArtwork(AppArt.openBook, height: picture),
+                          errorBuilder: (_, _, _) => reading,
                         ),
                       ),
               ),

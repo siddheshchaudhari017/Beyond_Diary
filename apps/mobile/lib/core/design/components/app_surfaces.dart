@@ -11,6 +11,7 @@ class AppCard extends StatelessWidget {
     this.color,
     this.onTap,
     this.padding = const EdgeInsets.all(AppSpacing.lg),
+    this.radius = AppRadii.large,
     super.key,
   });
 
@@ -18,12 +19,13 @@ class AppCard extends StatelessWidget {
   final Color? color;
   final VoidCallback? onTap;
   final EdgeInsetsGeometry padding;
+  final BorderRadius radius;
 
   @override
   Widget build(BuildContext context) => Material(
     color: color ?? context.colors.surface,
     shape: RoundedRectangleBorder(
-      borderRadius: AppRadii.large,
+      borderRadius: radius,
       side: BorderSide(color: context.colors.border),
     ),
     clipBehavior: Clip.antiAlias,

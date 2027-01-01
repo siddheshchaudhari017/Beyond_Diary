@@ -127,7 +127,7 @@ class _GalleryPageState extends ConsumerState<GalleryPage> {
             AppSection(
               title: "Today's progress",
               children: [
-                const DoneRow(label: '1 entry logged'),
+                const GoalCard(label: '1 entry logged', done: true),
                 gap,
                 AppButton(
                   label: 'View journey',

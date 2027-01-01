@@ -326,24 +326,18 @@ class JourneyColors {
   static const shadow = Color(0xFF1C1A2E);
 }
 
-/// The boy who points at a day. The same colours as in the board's pictures.
-abstract final class BoyColors {
-  static const ink = Color(0xFF1B1210);
-  static const skin = Color(0xFFFDC57F);
-  static const skinShade = Color(0xFFF0A764);
-  static const cheek = Color(0xFFF08A5D);
-  static const flush = Color(0xFFE2563C);
-  static const hair = Color(0xFF4A2C28);
-  static const hairLight = Color(0xFF6B4239);
-  static const hoodie = Color(0xFF34313F);
-  static const hoodieLight = Color(0xFF4B4759);
+/// The flowers beside the road.
+abstract final class FlowerColors {
+  static const rose = Color(0xFFE94F6F);
   static const white = Color(0xFFFFFFFF);
-  static const mouth = Color(0xFF7A2420);
-  static const tongue = Color(0xFFEF6A5A);
-  static const water = Color(0xFF6BB8F2);
-  static const heart = Color(0xFFE94F6F);
-  static const spark = Color(0xFFFFB81F);
-  static const steam = Color(0xFFB9B4C4);
+  static const heart = Color(0xFFFFB81F);
+}
+
+/// The target of today's goal.
+abstract final class TargetColors {
+  static const ring = Color(0xFFE5484D);
+  static const gap = Color(0xFFFFFFFF);
+  static const arrow = Color(0xFF5B3DB8);
 }
 
 /// The living flame of the streak page, from the outside in.
@@ -367,6 +361,14 @@ abstract final class PremiumColors {
 
 /// What a character can be coloured with. The codes come from the server.
 abstract final class AvatarColors {
+  static const flush = Color(0xFFE2563C);
+  static const water = Color(0xFF6BB8F2);
+  static const heart = Color(0xFFE94F6F);
+  static const spark = Color(0xFFFFB81F);
+  static const steam = Color(0xFFB9B4C4);
+  static const paper = Color(0xFFFDF3DC);
+  static const binding = Color(0xFFA9382F);
+  static const faded = Color(0x00FFFFFF);
   static const skin = {
     'porcelain': Color(0xFFFBE0D0),
     'fair': Color(0xFFF8D0B4),

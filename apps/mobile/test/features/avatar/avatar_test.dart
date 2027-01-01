@@ -54,4 +54,20 @@ void main() {
     final avatar = Avatar.standardFemale;
     expect(Avatar.fromJson(avatar.toJson()), avatar);
   });
+
+  test('turning into a man or a woman is seen, and choices stay', () {
+    final woman = Avatar.standardFemale
+        .wearing(AvatarPart.hairColour, 'black')
+        .wearing(AvatarPart.glasses, 'round');
+    final man = woman.as('male');
+    expect(man[AvatarPart.body], 'male');
+    expect(man[AvatarPart.hair], Avatar.standard[AvatarPart.hair]);
+    expect(man[AvatarPart.top], Avatar.standard[AvatarPart.top]);
+    expect(man[AvatarPart.hairColour], 'black');
+    expect(man[AvatarPart.glasses], 'round');
+    expect(man.as('male'), man);
+    expect(Avatar.standard.as('female'), Avatar.standardFemale);
+    final bearded = man.wearing(AvatarPart.beard, 'full');
+    expect(bearded.as('female')[AvatarPart.beard], 'none');
+  });
 }

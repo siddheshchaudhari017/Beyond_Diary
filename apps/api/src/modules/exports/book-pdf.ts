@@ -27,6 +27,8 @@ const DEEP_GOLD = '#B98A2B';
 const LINE = '#DDD6F0';
 const MARGIN = 58;
 const SMALL_GAP = 12;
+/** Where the author sits on the cover. The app draws it at the same place. */
+const CHARACTER = { width: 112, ground: 525 };
 
 export type BookPhoto = { body: Buffer; width: number; height: number };
 export type BookChapter = {
@@ -41,6 +43,8 @@ export type Book = {
   title: string;
   language: string;
   chapters: BookChapter[];
+  /** The author's own character, sitting, as a PNG without a background. */
+  character?: BookPhoto;
 };
 
 const SEGMENTS = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
@@ -204,6 +208,19 @@ export async function renderBook(book: Book): Promise<Uint8Array> {
 
   const frontCover = () => {
     pdf.image(COVER.front, 0, 0, { width: pageWidth, height: pageHeight });
+    if (book.character) {
+      const { body, width: wide, height: high } = book.character;
+      const size = {
+        width: CHARACTER.width,
+        height: (CHARACTER.width * high) / wide,
+      };
+      pdf.image(
+        body,
+        middle - size.width / 2,
+        CHARACTER.ground - size.height,
+        size,
+      );
+    }
     pdf.y = 62;
     // A long title takes more lines, so it is set smaller.
     const size = book.title.length > 24 ? 30 : 46;

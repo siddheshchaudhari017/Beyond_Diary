@@ -17,6 +17,7 @@ abstract final class AppIcons {
   static const search = Icons.search_rounded;
   static const notifications = Icons.notifications_none_rounded;
   static const forward = Icons.chevron_right_rounded;
+  static const onward = Icons.arrow_forward_rounded;
   static const star = Icons.star_outline_rounded;
   static const starSelected = Icons.star_rounded;
   static const show = Icons.visibility_outlined;

@@ -10,7 +10,9 @@ import 'package:beyond_diary/core/design/components/async_view.dart';
 import 'package:beyond_diary/core/design/components/motion.dart';
 import 'package:beyond_diary/core/design/error_text.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/book/book.dart';
+import 'package:beyond_diary/features/book/user_book_cover.dart';
 import 'package:beyond_diary/features/premium/premium.dart';
 import 'package:beyond_diary/features/premium/premium_card.dart';
 import 'package:beyond_diary/features/premium/story_book.dart';
@@ -53,9 +55,6 @@ class _BookStage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final format = DateFormat.yMMMM(
-      Localizations.localeOf(context).toLanguageTag(),
-    );
     final chapters = ref.watch(chaptersProvider).value ?? const [];
     final file = ref.watch(exportProvider(ExportKind.book));
     final ready = file.value != null && !file.isLoading;
@@ -67,13 +66,8 @@ class _BookStage extends ConsumerWidget {
             child: StoryBook(
               title: l10n.bookCoverTitle,
               author: ref.watch(profileProvider).value?.name ?? '',
-              months: {
-                for (final chapter in [
-                  ...chapters.take(1),
-                  if (chapters.isNotEmpty) chapters.last,
-                ])
-                  format.format(chapter.month),
-              }.join(' – '),
+              months: bookMonths(context, chapters),
+              avatar: ref.watch(userAvatarProvider),
               state: file.isLoading
                   ? StoryBookState.making
                   : ready

@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+### One character everywhere and a new Home: 1 January 2027
+
+**Added**
+- Home follows the owner's picture: greeting, the large character beside the streak card, Your Progress, Today's Goal and View Journey.
+- The character motivates the user. The server reads the whole diary (streak, moods, achievements, breaks) and chooses a reason, a face and a gesture; with an AI key the AI also writes the sentence. After a hard entry the character comforts and never cheers (`GET /v1/insights/motivation`, D-57).
+- The character can wave, cheer, raise a fist, clap, comfort, think, point, read, hug and speak, and has a face for each of the nine feelings.
+
+**Changed**
+- The user's own avatar is the only character after signing in: Home, Journey, mood tracker, calendar, entries, book, PDF cover, time machine, letters, life movie, podcast and the Profile tab. The drawn boy of the Journey and the pictures of the boy are gone from these pages.
+- The podcast is read by a woman's or a man's voice, as the avatar. Where the phone has no such voice, the pitch is changed.
+- Pages in the Book tab are counted exactly as the reader shows them, and the reader says "3 of 22" for the whole book.
+- Choosing Male or Female again also changes the hair and everything that was never changed; before, the character looked the same.
+
+
 ### Avatar, first-time setup and a living mentor: 1 January 2027
 
 **Added**

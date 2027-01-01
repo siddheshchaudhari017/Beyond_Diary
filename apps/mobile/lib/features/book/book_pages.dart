@@ -1,5 +1,4 @@
 import 'package:beyond_diary/app/router.dart';
-import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -17,9 +16,12 @@ import 'package:beyond_diary/core/design/components/night_scope.dart';
 import 'package:beyond_diary/core/design/error_text.dart';
 import 'package:beyond_diary/core/device/device_files.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/book/book.dart';
+import 'package:beyond_diary/features/book/page_count.dart';
 import 'package:beyond_diary/features/book/reader.dart';
 import 'package:beyond_diary/features/book/reading_settings.dart';
+import 'package:beyond_diary/features/book/user_book_cover.dart';
 import 'package:beyond_diary/features/premium/premium_card.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
@@ -53,10 +55,7 @@ class BookView extends StatelessWidget {
       title: l10n.navBook,
       onRefresh: onRefresh,
       children: [
-        AppArtwork(
-          context.colors.nightAccents ? AppArt.bookCoverDark : AppArt.bookCover,
-          height: 320,
-        ),
+        const UserBookCover(),
         const SizedBox(height: AppSpacing.xl),
         AppCard(
           child: Row(
@@ -68,7 +67,17 @@ class BookView extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: StatTile(value: '${facts.pages}', label: l10n.bookPages),
+                child: PageCount(
+                  builder: (_, pages, {required failed}) => StatTile(
+                    value: switch (pages) {
+                      final pages? =>
+                        '${pages.values.fold(0, (sum, count) => sum + count)}',
+                      // The server's estimate is better than nothing.
+                      null => failed ? '${facts.pages}' : '…',
+                    },
+                    label: l10n.bookPages,
+                  ),
+                ),
               ),
             ],
           ),
@@ -158,7 +167,9 @@ class BookPage extends ConsumerWidget {
     final book = ref.watch(bookProvider);
     Future<void> refresh() async {
       try {
-        ref.invalidate(bookProvider);
+        ref
+          ..invalidate(chaptersProvider)
+          ..invalidate(bookProvider);
         await ref.read(bookProvider.future);
       } on Object {
         // What is already shown stays.
@@ -183,9 +194,7 @@ class BookPage extends ConsumerWidget {
           errorTitle: l10n.bookLoadError,
           onRetry: () => ref.refresh(bookProvider.future),
           builder: (_, _) => AppStatusView.empty(
-            art: context.colors.nightAccents
-                ? AppArt.bookCoverDark
-                : AppArt.bookCover,
+            picture: const UserBookCover(height: 210),
             title: l10n.bookEmptyTitle,
             body: l10n.bookEmptyBody,
             actionLabel: l10n.journalWrite,
@@ -295,40 +304,43 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
               chapterProvider((id: chapter.id, version: chapter.version)),
             ),
       };
-      return ReaderView(
-        chapters: list,
-        textOf: (chapter) => near[chapter.id] ?? const AsyncLoading(),
-        settings: ref.watch(readingSettingsProvider),
-        marks: ref.watch(bookPlacesProvider),
-        place: places.last,
-        onPlace: (place) {
-          places.last = place;
-          setState(() => _chapter = place.chapterId);
-        },
-        onMark: (place, end) => places.toggle(
-          place,
-          same: (mark) =>
-              mark.chapterId == place.chapterId &&
-              mark.offset >= place.offset &&
-              mark.offset < end,
-        ),
-        onContents: () => showModalBottomSheet<BookPlace>(
-          context: context,
-          isScrollControlled: true,
-          useSafeArea: true,
-          backgroundColor: context.colors.surface,
-          shape: const RoundedRectangleBorder(borderRadius: AppRadii.sheet),
-          builder: (_) => _Contents(list, ref.read(bookPlacesProvider)),
-        ),
-        onText: () => showModalBottomSheet<void>(
-          context: context,
-          backgroundColor: context.colors.surface,
-          shape: const RoundedRectangleBorder(borderRadius: AppRadii.sheet),
-          builder: (_) => const _TextChoices(),
-        ),
-        onMore: _more,
-        onRetry: (chapter) => ref.invalidate(
-          chapterProvider((id: chapter.id, version: chapter.version)),
+      return PageCount(
+        builder: (context, pages, {required failed}) => ReaderView(
+          chapters: list,
+          pages: pages,
+          textOf: (chapter) => near[chapter.id] ?? const AsyncLoading(),
+          settings: ref.watch(readingSettingsProvider),
+          marks: ref.watch(bookPlacesProvider),
+          place: places.last,
+          onPlace: (place) {
+            places.last = place;
+            setState(() => _chapter = place.chapterId);
+          },
+          onMark: (place, end) => places.toggle(
+            place,
+            same: (mark) =>
+                mark.chapterId == place.chapterId &&
+                mark.offset >= place.offset &&
+                mark.offset < end,
+          ),
+          onContents: () => showModalBottomSheet<BookPlace>(
+            context: context,
+            isScrollControlled: true,
+            useSafeArea: true,
+            backgroundColor: context.colors.surface,
+            shape: const RoundedRectangleBorder(borderRadius: AppRadii.sheet),
+            builder: (_) => _Contents(list, ref.read(bookPlacesProvider)),
+          ),
+          onText: () => showModalBottomSheet<void>(
+            context: context,
+            backgroundColor: context.colors.surface,
+            shape: const RoundedRectangleBorder(borderRadius: AppRadii.sheet),
+            builder: (_) => const _TextChoices(),
+          ),
+          onMore: _more,
+          onRetry: (chapter) => ref.invalidate(
+            chapterProvider((id: chapter.id, version: chapter.version)),
+          ),
         ),
       );
     }
@@ -340,7 +352,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage> {
           errorTitle: l10n.bookLoadError,
           onRetry: () => ref.refresh(chaptersProvider.future),
           builder: (_, _) => AppStatusView.empty(
-            art: AppArt.openBook,
+            picture: const UserAvatar(action: AvatarAction.read, seated: true),
             title: l10n.bookEmptyTitle,
             body: l10n.bookEmptyBody,
           ),

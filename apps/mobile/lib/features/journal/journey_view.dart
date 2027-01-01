@@ -5,12 +5,14 @@ import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/mood.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/features/journal/journey_road.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -71,7 +73,7 @@ typedef JourneyStats = ({int? memories, Feeling? mood, String? milestone});
 
 /// The diary as a road. The boy stands at one day and points at its sign;
 /// scrolling brings the earlier days closer.
-class JourneyView extends StatefulWidget {
+class JourneyView extends ConsumerStatefulWidget {
   const JourneyView({
     required this.stops,
     required this.stats,
@@ -110,10 +112,10 @@ class JourneyView extends StatefulWidget {
   final Future<void> Function()? onRefresh;
 
   @override
-  State<JourneyView> createState() => _JourneyViewState();
+  ConsumerState<JourneyView> createState() => _JourneyViewState();
 }
 
-class _JourneyViewState extends State<JourneyView>
+class _JourneyViewState extends ConsumerState<JourneyView>
     with SingleTickerProviderStateMixin {
   /// How far a finger moves from one sign to the next.
   static const _step = 150.0;
@@ -314,6 +316,7 @@ class _JourneyViewState extends State<JourneyView>
                 position: () => _at,
                 clock: _clock,
                 feelingAt: _feelingAt,
+                avatar: ref.watch(userAvatarProvider),
                 colors: JourneyColors.of(context),
                 sky: context.colors.background,
                 foot: plan.foot,
@@ -1106,7 +1109,7 @@ class _FeelingChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ExcludeSemantics(child: MoodIcon(feeling.mood, size: 22)),
+          ExcludeSemantics(child: MoodFace.of(feeling, size: 32)),
           const SizedBox(width: 6),
           Flexible(
             child: Text(
@@ -1249,7 +1252,7 @@ class _Stats extends StatelessWidget {
             fact(
               stats.mood == null
                   ? Icon(AppIcons.mood, size: 22, color: c.brandText)
-                  : MoodIcon(stats.mood!.mood, size: 22),
+                  : MoodFace.of(stats.mood!, size: 30),
               l10n.journeyMood,
               stats.mood == null
                   ? l10n.journeyNone

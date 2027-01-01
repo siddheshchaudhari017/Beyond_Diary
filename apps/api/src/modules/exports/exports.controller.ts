@@ -13,9 +13,14 @@ import { LimitTightly } from '../../common/limits.js';
 import { CurrentUser } from '../auth/auth.guard.js';
 import type { Identity } from '../auth/sessions.service.js';
 import { BillingService } from '../billing/billing.service.js';
+import { cleanCharacter } from './character.js';
 import { ExportsRepository } from './exports.repository.js';
 
-const formatSchema = z.object({ format: z.literal('pdf').default('pdf') });
+const formatSchema = z.object({
+  format: z.literal('pdf').default('pdf'),
+  /** The user's character for the cover, as a PNG drawn by the app. */
+  character: z.base64().max(450_000).optional(),
+});
 
 @ApiTags('Exports')
 @ApiBearerAuth()
@@ -31,10 +36,13 @@ export class ExportsController {
   @Post('biography/export')
   async book(
     @CurrentUser() { userId }: Identity,
-    @Body({ schema: formatSchema }) _body: z.infer<typeof formatSchema>,
+    @Body({ schema: formatSchema }) body: z.infer<typeof formatSchema>,
   ) {
     await this.billing.requirePremium(userId);
-    return this.exports.requestBook(userId);
+    const character = body.character
+      ? await cleanCharacter(Buffer.from(body.character, 'base64'))
+      : null;
+    return this.exports.requestBook(userId, character);
   }
 
   @Get('biography/exports/:id')

@@ -2,12 +2,14 @@ import 'dart:math';
 
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/features/journal/diary_options.dart';
-import 'package:beyond_diary/features/journal/journey_boy.dart';
+import 'package:beyond_diary/features/avatar/avatar.dart';
+import 'package:beyond_diary/features/avatar/avatar_painter.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:flutter/widgets.dart';
 
 /// The shape of the road and where a sign stands on it.
 ///
-/// A place is given as its distance: 0 is the sign the boy points at, 1 and 2
+/// A place is given as its distance: 0 is the sign the character points at, 1 and 2
 /// are the next ones towards the horizon, and -1 has just been passed. The
 /// road keeps its shape; everything on it moves with the distance. Lengths are
 /// for a scene 390 wide, measured from the foot of sign 0.
@@ -103,6 +105,7 @@ class JourneyPainter extends CustomPainter {
     required this.position,
     required this.clock,
     required this.feelingAt,
+    required this.avatar,
     required this.colors,
     required this.sky,
     required this.foot,
@@ -118,6 +121,9 @@ class JourneyPainter extends CustomPainter {
   final Feeling? Function(int stop) feelingAt;
   final JourneyColors colors;
   final Color sky;
+
+  /// Who walks along the road.
+  final Avatar avatar;
 
   /// The foot of the first sign on the screen, and the size of the scene.
   final Offset foot;
@@ -141,7 +147,7 @@ class JourneyPainter extends CustomPainter {
       ..translate(foot.dx - JourneyRoad.footX * scale, foot.dy)
       ..scale(scale);
     _scenery(canvas, at, behind: true);
-    _boy(canvas, at);
+    _person(canvas, at);
     _road(canvas, at);
     _scenery(canvas, at, behind: false);
     _glow(canvas, at);
@@ -389,7 +395,7 @@ class JourneyPainter extends CustomPainter {
               ..strokeCap = StrokeCap.round,
           );
           final petal = _fill(
-            [BoyColors.heart, JourneyColors.sign, BoyColors.white][i],
+            [FlowerColors.rose, JourneyColors.sign, FlowerColors.white][i],
           );
           for (var n = 0; n < 5; n++) {
             canvas.drawCircle(
@@ -398,27 +404,29 @@ class JourneyPainter extends CustomPainter {
               petal,
             );
           }
-          canvas.drawCircle(top, 2.1, _fill(BoyColors.spark));
+          canvas.drawCircle(top, 2.1, _fill(FlowerColors.heart));
         }
     }
   }
 
-  void _boy(Canvas canvas, double at) {
-    final stop = at.round();
+  /// The user's own character, pointing at the sign and feeling what was felt
+  /// on that day. It takes a step while the road moves.
+  void _person(Canvas canvas, double at) {
+    final change = at - at.floorToDouble();
+    final step = sin(change * pi);
     canvas
       ..save()
-      ..translate(-6, -192)
-      ..scale(1.05);
-    paintJourneyBoy(
+      ..translate(-44, -216 - 6 * step)
+      ..scale(1.06);
+    paintAvatar(
       canvas,
-      feeling: feelingAt(stop),
-      time: _time,
-      change: at - at.floorToDouble(),
+      avatar,
+      poseOf(AvatarAction.point, _time, feeling: feelingAt(at.round())),
     );
     canvas.restore();
   }
 
-  /// The light around the sign the boy points at.
+  /// The light around the sign the character points at.
   void _glow(Canvas canvas, double at) {
     final still = 1 - ((at - at.round()).abs() * 3).clamp(0.0, 1.0);
     if (still == 0) return;
@@ -468,6 +476,7 @@ class JourneyPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(JourneyPainter old) =>
+      old.avatar != avatar ||
       old.foot != foot ||
       old.scale != scale ||
       old.colors != colors ||

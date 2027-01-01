@@ -9,8 +9,10 @@ import 'package:beyond_diary/core/design/components/app_select.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/core/design/components/mood.dart';
 import 'package:beyond_diary/core/design/components/night_scope.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/insights/living_robot.dart';
 import 'package:beyond_diary/features/insights/insights.dart';
+import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
@@ -69,7 +71,7 @@ class InsightsView extends StatelessWidget {
           _Note(
             title: note.byAi ? l10n.insightsAi : l10n.insightsGlance,
             text: note.text,
-            art: AppArt.robot,
+            picture: const AppArtwork(AppArt.robot, width: 72, height: 80),
             color: context.colors.levelSurface,
           ),
         ?status,
@@ -103,9 +105,17 @@ class MoodView extends StatelessWidget {
   /// Shown instead of the chart while loading, or when that failed.
   final Widget? status;
 
+  /// The face that fits the average of these days.
+  Feeling? get _mostly {
+    if (moods.isEmpty) return null;
+    final sum = moods.values.fold(0, (sum, mood) => sum + mood.index);
+    return MoodFace.feelingOf(Mood.values[(sum / moods.length).round()]);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final mostly = _mostly;
     return AppPage(
       title: l10n.moodTitle,
       children: [
@@ -124,7 +134,7 @@ class MoodView extends StatelessWidget {
                     Expanded(
                       child: Column(
                         children: [
-                          MoodIcon(mood, size: 32),
+                          MoodFace(mood, size: 60),
                           const SizedBox(height: AppSpacing.xs),
                           Text(
                             '${moods.values.where((m) => m == mood).length}',
@@ -141,7 +151,11 @@ class MoodView extends StatelessWidget {
             const SizedBox(height: AppSpacing.xl),
             _Note(
               text: note,
-              art: AppArt.boyPortrait,
+              picture: UserAvatar(
+                action: AvatarAction.comfort,
+                feeling: mostly,
+                height: 110,
+              ),
               color: context.colors.successSurface,
             ),
           ],
@@ -162,8 +176,11 @@ class MoodChart extends StatefulWidget {
   State<MoodChart> createState() => _MoodChartState();
 }
 
+/// The size of the heads beside the chart.
+const _face = 38.0;
+
 class _MoodChartState extends State<MoodChart> {
-  static const _height = 168.0;
+  static const _height = 196.0;
   int? _day;
 
   int get _days => DateTime(widget.month.year, widget.month.month + 1, 0).day;
@@ -194,7 +211,9 @@ class _MoodChartState extends State<MoodChart> {
               height: _height,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [for (final mood in Mood.values) MoodIcon(mood)],
+                children: [
+                  for (final mood in Mood.values) MoodFace(mood, size: _face),
+                ],
               ),
             ),
             const SizedBox(width: AppSpacing.lg),
@@ -227,7 +246,9 @@ class _MoodChartState extends State<MoodChart> {
         ),
         const SizedBox(height: AppSpacing.sm),
         Padding(
-          padding: const EdgeInsetsDirectional.only(start: 40),
+          padding: const EdgeInsetsDirectional.only(
+            start: _face + AppSpacing.lg,
+          ),
           child: ExcludeSemantics(
             child: Stack(
               children: [
@@ -248,13 +269,24 @@ class _MoodChartState extends State<MoodChart> {
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
-        Text(
-          mood == null
-              ? l10n.moodTouch
-              : '${DateFormat.MMMd(locale).format(DateTime(widget.month.year, widget.month.month, day!))}: '
-                    '${mood.label(l10n)}',
-          style: context.text.titleSmall,
-          textAlign: TextAlign.center,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (mood != null) ...[
+              ExcludeSemantics(child: MoodFace(mood, size: 52)),
+              const SizedBox(width: AppSpacing.md),
+            ],
+            Flexible(
+              child: Text(
+                mood == null
+                    ? l10n.moodTouch
+                    : '${DateFormat.MMMd(locale).format(DateTime(widget.month.year, widget.month.month, day!))}: '
+                          '${mood.label(l10n)}',
+                style: context.text.titleSmall,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -281,7 +313,7 @@ class _MoodPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     // Lines up with the middle of the faces at the side.
-    const inset = AppSizes.icon / 2;
+    const inset = _face / 2;
     double y(Mood mood) =>
         inset +
         mood.index / (Mood.values.length - 1) * (size.height - 2 * inset);
@@ -413,14 +445,14 @@ class _PeriodSelect extends StatelessWidget {
 class _Note extends StatelessWidget {
   const _Note({
     required this.text,
-    required this.art,
+    required this.picture,
     required this.color,
     this.title,
   });
 
   final String? title;
   final String text;
-  final AppArt art;
+  final Widget picture;
   final Color color;
 
   @override
@@ -441,7 +473,7 @@ class _Note extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.md),
-        AppArtwork(art, width: 72, height: 80),
+        picture,
       ],
     ),
   );

@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:beyond_diary/app/router.dart';
-import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -14,7 +13,9 @@ import 'package:beyond_diary/core/design/components/async_view.dart';
 import 'package:beyond_diary/core/design/components/motion.dart';
 import 'package:beyond_diary/core/design/components/night_scope.dart';
 import 'package:beyond_diary/core/device/speaker.dart';
-import 'package:beyond_diary/core/design/components/mood.dart';
+import 'package:beyond_diary/features/avatar/avatar.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
+import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:beyond_diary/features/magical/magical.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -43,7 +44,7 @@ class _Recap extends ConsumerWidget {
           errorTitle: l10n.recapLoadError,
           onRetry: () => ref.refresh(recapProvider.future),
           builder: (_, _) => AppStatusView.empty(
-            art: AppArt.boyThinking,
+            picture: const UserAvatar(action: AvatarAction.think),
             title: l10n.recapEmpty,
             body: l10n.recapEmptyBody,
           ),
@@ -249,25 +250,44 @@ class _SceneView extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final art = AppArtwork(switch (scene.feeling?.mood) {
-      Mood.great => AppArt.boyCelebrating,
-      Mood.good => AppArt.boyPortrait,
-      Mood.notGood => AppArt.boyThinking,
-      _ => AppArt.boyWriting,
-    });
+    final person = UserAvatar(
+      standsOnEdge: true,
+      action: actionOf(scene.feeling),
+      feeling: scene.feeling,
+    );
+    final stage = DecoratedBox(
+      decoration: BoxDecoration(gradient: context.colors.brandGradient),
+      child: Padding(
+        padding: const EdgeInsets.only(top: AppSpacing.md),
+        child: person,
+      ),
+    );
     Widget picture = scene.photoUrl == null
-        ? art
+        ? stage
         : Image.network(
             scene.photoUrl!,
             fit: BoxFit.cover,
             width: double.infinity,
             semanticLabel: l10n.photoLabel(1),
-            errorBuilder: (_, _, _) => art,
+            errorBuilder: (_, _, _) => stage,
           );
     if (clock case final clock?) {
       picture = ScaleTransition(
         scale: Tween<double>(begin: 1, end: 1.14).animate(clock),
         child: picture,
+      );
+    }
+    if (scene.photoUrl != null) {
+      // The author stands in front of every memory.
+      picture = Stack(
+        fit: StackFit.expand,
+        children: [
+          picture,
+          Align(
+            alignment: AlignmentDirectional.bottomStart,
+            child: FractionallySizedBox(heightFactor: 0.56, child: person),
+          ),
+        ],
       );
     }
     return LayoutBuilder(
@@ -339,7 +359,10 @@ class _End extends StatelessWidget {
         Center(
           child: SingleChildScrollView(
             child: AppStatusView.empty(
-              art: AppArt.boyCelebrating,
+              picture: const UserAvatar(
+                action: AvatarAction.cheer,
+                feeling: Feeling.excited,
+              ),
               title: l10n.movieEnd,
               body: l10n.movieEndBody,
               actionLabel: l10n.movieAgain,
@@ -411,6 +434,10 @@ class _PodcastViewState extends ConsumerState<PodcastView>
   Future<void> _play(int from) async {
     final run = ++_run;
     final speaker = ref.read(speakerProvider);
+    // The story is told with a voice that fits the user's own character.
+    final voice = ref.read(userAvatarProvider)[AvatarPart.body] == 'male'
+        ? SpeakerVoice.male
+        : SpeakerVoice.female;
     final language = Localizations.localeOf(context).languageCode;
     final locale = Localizations.localeOf(context).toLanguageTag();
     setState(() {
@@ -427,6 +454,7 @@ class _PodcastViewState extends ConsumerState<PodcastView>
           scene.text,
         ].join('. '),
         language == 'en' ? 'en-US' : language,
+        voice,
       );
       if (!mounted || run != _run) return;
       if (!said) {
@@ -453,7 +481,12 @@ class _PodcastViewState extends ConsumerState<PodcastView>
     return AppPage(
       title: l10n.podcastTitle,
       children: [
-        const AppArtwork(AppArt.boyPortrait, height: 170),
+        UserAvatar(
+          action: AvatarAction.speak,
+          talking: _playing,
+          feeling: _playing ? widget.scenes[_index].feeling : null,
+          height: 220,
+        ),
         const SizedBox(height: AppSpacing.md),
         Text(
           l10n.podcastBody,

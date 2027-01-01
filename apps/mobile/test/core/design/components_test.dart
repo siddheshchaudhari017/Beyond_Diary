@@ -162,7 +162,7 @@ void main() {
       tester,
       const Column(
         children: [
-          DoneRow(label: '1 entry logged'),
+          GoalCard(label: '1 entry logged', done: true),
           BadgeRow(
             name: 'Early Bird',
             description: 'Write before 8 AM',

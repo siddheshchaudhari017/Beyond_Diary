@@ -1,6 +1,10 @@
+import 'dart:convert';
+
 import 'package:beyond_diary/core/device/device_files.dart';
 import 'package:beyond_diary/core/network/api_client.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
+import 'package:beyond_diary/features/avatar/avatar_drawing.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:flutter/foundation.dart';
@@ -101,7 +105,9 @@ class ExportController extends AsyncNotifier<Uint8List?> {
 
   Future<Uint8List?> _wait() async {
     final api = ref.read(apiClientProvider);
-    var export = await api.post(kind._start, const <String, Object?>{});
+    var export = await api.post(kind._start, {
+      if (kind == ExportKind.book) 'character': ?await _character(),
+    });
     final id = export['exportId'] as String;
     final deadline = DateTime.now().add(_patience);
     while (ref.mounted) {
@@ -112,6 +118,16 @@ class ExportController extends AsyncNotifier<Uint8List?> {
       export = await api.get('${kind._status}/$id');
     }
     throw const ApiException(ApiException.unknown);
+  }
+
+  /// The user's own character for the cover. A book without it is still a book.
+  Future<String?> _character() async {
+    try {
+      final drawing = ref.read(characterDrawingProvider);
+      return base64Encode(await drawing(ref.read(userAvatarProvider)));
+    } on Object {
+      return null;
+    }
   }
 
   Future<void> save() => ref

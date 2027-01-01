@@ -87,6 +87,24 @@ class Avatar {
   Avatar wearing(AvatarPart part, String code) =>
       Avatar({..._parts, part: code});
 
+  /// Turns into a man or a woman. What was chosen before stays; the hair and
+  /// what was never changed become those of the new character.
+  Avatar as(String body) {
+    if (body == this[AvatarPart.body]) return this;
+    final from = body == 'female' ? standard : standardFemale;
+    final to = body == 'female' ? standardFemale : standard;
+    return Avatar({
+      for (final MapEntry(key: part, value: code) in _parts.entries)
+        part:
+            part == AvatarPart.body ||
+                part == AvatarPart.hair ||
+                part == AvatarPart.beard ||
+                code == from[part]
+            ? to[part]
+            : code,
+    });
+  }
+
   Map<String, String> toJson() => {
     for (final MapEntry(:key, :value) in _parts.entries) key.name: value,
   };

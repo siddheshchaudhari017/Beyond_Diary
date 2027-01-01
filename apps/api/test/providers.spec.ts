@@ -135,6 +135,6 @@ describe('outside services', () => {
       return Promise.resolve(pages.shift()!);
     });
     await new R2Storage(env).deletePrefix('u/');
-    expect(deleted).toEqual(['/diary/u/1', '/diary/u/2', '/diary/u/3']);
+    expect(deleted.sort()).toEqual(['/diary/u/1', '/diary/u/2', '/diary/u/3']);
   });
 });

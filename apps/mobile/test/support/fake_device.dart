@@ -49,6 +49,7 @@ class FakeDevice extends DeviceFiles {
 /// Says a line when the test calls [finish].
 class FakeSpeaker implements Speaker {
   final said = <String>[];
+  final voices = <SpeakerVoice>[];
   bool works = true;
   Completer<bool>? _saying;
 
@@ -59,8 +60,9 @@ class FakeSpeaker implements Speaker {
   }
 
   @override
-  Future<bool> say(String text, String language) async {
+  Future<bool> say(String text, String language, SpeakerVoice voice) async {
     said.add(text);
+    voices.add(voice);
     if (!works) return false;
     return (_saying = Completer<bool>()).future;
   }

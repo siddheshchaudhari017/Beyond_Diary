@@ -17,6 +17,7 @@ class AppButton extends StatefulWidget {
     required this.onPressed,
     this.style = AppButtonStyle.primary,
     this.icon,
+    this.iconAtEnd = false,
     this.loading = false,
     super.key,
   });
@@ -30,6 +31,9 @@ class AppButton extends StatefulWidget {
   final Future<void>? Function()? onPressed;
   final AppButtonStyle style;
   final IconData? icon;
+
+  /// Leads on to another page.
+  final bool iconAtEnd;
 
   @override
   State<AppButton> createState() => _AppButtonState();
@@ -135,7 +139,7 @@ class _AppButtonState extends State<AppButton> {
                               ),
                             ),
                           )
-                        else if (widget.icon != null)
+                        else if (widget.icon != null && !widget.iconAtEnd)
                           Padding(
                             padding: const EdgeInsetsDirectional.only(
                               end: AppSpacing.sm,
@@ -155,6 +159,17 @@ class _AppButtonState extends State<AppButton> {
                             ),
                           ),
                         ),
+                        if (widget.icon != null && widget.iconAtEnd)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(
+                              start: AppSpacing.sm,
+                            ),
+                            child: Icon(
+                              widget.icon,
+                              size: AppSizes.iconSmall,
+                              color: foreground,
+                            ),
+                          ),
                       ],
                     ),
                   ),

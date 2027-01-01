@@ -1,3 +1,4 @@
+import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/features/book/page_curl.dart';
 import 'package:beyond_diary/features/book/reader.dart';
 import 'package:flutter/services.dart';
@@ -53,14 +54,70 @@ void main() {
     expect(find.text('How was your day?'), findsOneWidget);
   });
 
+  int pagesShown(WidgetTester tester) => int.parse(
+    tester
+        .widget<StatTile>(
+          find.byWidgetPredicate(
+            (widget) => widget is StatTile && widget.label == 'Pages',
+          ),
+        )
+        .value,
+  );
+
+  testWidgets('the pages are the ones that the reader really has', (
+    tester,
+  ) async {
+    api
+      ..addChapter('a', content: long('one'))
+      ..addChapter('b', content: 'Short.');
+    await openBook(tester);
+    final pages = pagesShown(tester);
+    expect(pages, greaterThan(2));
+    await tap(tester, find.text('Read my book'));
+    expect(find.text('1 of $pages'), findsOneWidget);
+    await turn(tester, pages - 1);
+    expect(find.textContaining('Short.'), findsOneWidget);
+    expect(find.text('$pages of $pages'), findsOneWidget);
+
+    // Larger words need more pages, and a longer chapter does too.
+    await tap(tester, find.byTooltip('Text and page colour'));
+    for (var i = 0; i < 3; i++) {
+      await tap(tester, find.byTooltip('Larger text'));
+    }
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+    await tap(tester, find.byTooltip('Back'));
+    final larger = pagesShown(tester);
+    expect(larger, greaterThan(pages));
+    api.chapters.last
+      ..['content'] = long('two')
+      ..['updatedAt'] = 'v2';
+    // The first pull goes back to the top, the second one loads again.
+    for (var i = 0; i < 2; i++) {
+      await tester.fling(find.text('12% complete'), const Offset(0, 400), 1000);
+      await tester.pumpAndSettle();
+    }
+    expect(pagesShown(tester), greaterThan(larger));
+  });
+
+  testWidgets('without the words the estimate of the server stays', (
+    tester,
+  ) async {
+    api
+      ..addChapter('a')
+      ..on('biography/chapters', (_) => FakeApi.failure(500, 'INTERNAL'));
+    await openBook(tester);
+    expect(pagesShown(tester), 2);
+  });
+
   testWidgets('shows the server\'s own numbers', (tester) async {
     api
       ..addChapter('a')
       ..addChapter('b')
       ..addChapter('c');
     await openBook(tester);
-    expect(find.text('3'), findsOneWidget);
-    expect(find.text('6'), findsOneWidget);
+    // Three chapters of one page each.
+    expect(find.text('3'), findsNWidgets(2));
     expect(find.text('12% complete'), findsOneWidget);
   });
 
@@ -80,7 +137,7 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
     expect(find.text('New pages are being written'), findsNothing);
-    expect(find.text('2'), findsOneWidget);
+    expect(find.text('2'), findsNWidgets(2));
   });
 
   testWidgets('reads through every page and into the next chapter', (
@@ -101,7 +158,7 @@ void main() {
     // Back lands on the last page of the first chapter.
     await tap(tester, find.byTooltip('Previous page'));
     expect(find.textContaining('one259'), findsOneWidget);
-    expect(find.text('$turns of $turns'), findsOneWidget);
+    expect(find.text('$turns of ${turns + 1}'), findsOneWidget);
   });
 
   testWidgets('arrow keys turn the page', (tester) async {

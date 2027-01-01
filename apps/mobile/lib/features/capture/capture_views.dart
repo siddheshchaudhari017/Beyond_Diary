@@ -1,4 +1,3 @@
-import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -9,6 +8,7 @@ import 'package:beyond_diary/core/design/components/app_select.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/core/design/components/app_text_field.dart';
 import 'package:beyond_diary/core/design/components/motion.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/capture/mic_buddy.dart';
 import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:beyond_diary/features/insights/living_robot.dart';
@@ -54,11 +54,7 @@ class DailyPromptView extends StatelessWidget {
         _Heading(l10n.promptTitle, l10n.promptBody),
         const SizedBox(height: AppSpacing.lg),
         if (draft != null) ...[draft!, const SizedBox(height: AppSpacing.lg)],
-        AppArtwork(
-          // Board 2 draws the book, board 1 the boy.
-          context.colors.nightAccents ? AppArt.openBook : AppArt.boyThinking,
-          height: 200,
-        ),
+        const UserAvatar(action: AvatarAction.think, height: 210),
         const SizedBox(height: AppSpacing.lg),
         for (final (i, prompt) in prompts.indexed)
           AppEntrance(
@@ -671,7 +667,13 @@ class EntrySavedView extends StatelessWidget {
           ),
           children: [
             const SizedBox(height: AppSpacing.xxl),
-            const _PopIn(child: AppArtwork(AppArt.boyCelebrating, height: 230)),
+            const _PopIn(
+              child: UserAvatar(
+                action: AvatarAction.cheer,
+                feeling: Feeling.excited,
+                height: 240,
+              ),
+            ),
             const SizedBox(height: AppSpacing.lg),
             Semantics(
               liveRegion: true,

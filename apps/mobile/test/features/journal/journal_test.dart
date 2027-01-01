@@ -3,7 +3,7 @@ import 'package:beyond_diary/core/design/app_tokens.dart';
 import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/core/design/components/entry_card.dart';
 import 'package:beyond_diary/features/journal/diary_options.dart';
-import 'package:beyond_diary/features/journal/journey_boy.dart';
+import 'package:beyond_diary/features/avatar/avatar_pose.dart';
 import 'package:beyond_diary/features/journal/journey_view.dart';
 import 'package:beyond_diary/features/progress/living_flame.dart';
 import 'package:flutter/gestures.dart';
@@ -290,9 +290,9 @@ void main() {
     }
   });
 
-  test('every feeling gives the boy a face of his own', () {
+  test('every feeling gives the character a face of his own', () {
     final faces = {
-      for (final feeling in [...Feeling.values, null]) faceNameForTest(feeling),
+      for (final feeling in [...Feeling.values, null]) faceOf(feeling),
     };
     expect(faces.length, Feeling.values.length + 1);
   });

@@ -2,37 +2,9 @@ import 'dart:math';
 
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/features/avatar/avatar.dart';
+import 'package:beyond_diary/features/avatar/avatar_pose.dart';
+import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:flutter/widgets.dart';
-
-/// Where the limbs and the eyes are at one moment.
-typedef AvatarPose = ({
-  /// Shoulder and elbow of each arm. Zero hangs down, pi points up.
-  (double, double) left,
-  (double, double) right,
-
-  /// From -1 to 1 in both directions.
-  Offset look,
-  double tilt,
-
-  /// Breathing, from -1 to 1.
-  double breath,
-  double hop,
-
-  /// 0 is open, 1 is closed.
-  double blink,
-  bool laugh,
-});
-
-const AvatarPose avatarAtRest = (
-  left: (0.16, 0.06),
-  right: (0.16, 0.06),
-  look: Offset.zero,
-  tilt: 0,
-  breath: 0,
-  hop: 0,
-  blink: 0,
-  laugh: false,
-);
 
 /// Everything is measured in this space. The feet stand at its lower edge.
 const avatarSize = Size(200, 400);
@@ -42,7 +14,7 @@ const avatarSize = Size(200, 400);
 void paintAvatar(
   Canvas canvas,
   Avatar avatar, [
-  AvatarPose pose = avatarAtRest,
+  AvatarPose pose = const AvatarPose(),
 ]) => _Figure(canvas, avatar, pose).paint();
 
 Color _dark(Color color, double by) => Color.lerp(color, AvatarColors.ink, by)!;
@@ -90,6 +62,7 @@ class _Figure {
   final Canvas canvas;
   final Avatar avatar;
   final AvatarPose pose;
+  late final AvatarFace face = faceOf(pose.feeling);
   final bool female;
   final Color skin;
   final Color hair;
@@ -139,17 +112,260 @@ class _Figure {
       ..translate(0, -pose.hop);
     final breath = pose.breath * 1.2;
     _head(behind: true, breath: breath);
-    _legs();
+    if (!pose.seated) _legs();
     canvas
       ..save()
       ..translate(0, breath);
     _neck();
-    _torso();
-    _arm(-1, pose.left);
-    _arm(1, pose.right);
+    if (pose.seated) {
+      // Long clothes end in the lap.
+      canvas
+        ..save()
+        ..clipRect(const Rect.fromLTRB(-50, 0, 250, 240));
+      _torso();
+      canvas.restore();
+      _crossedLegs();
+    } else {
+      _torso();
+    }
+    if (pose.prop == AvatarProp.microphone) {
+      // The hand closes around the handle, in front of the chin.
+      canvas.restore();
+      _head(behind: false, breath: breath);
+      canvas
+        ..save()
+        ..translate(0, breath);
+      _microphone();
+      _arms();
+      canvas.restore();
+    } else {
+      // Near the chin, a hand lies over the face.
+      final high =
+          (pose.leftTo?.$2.dy ?? 200) < 140 ||
+          (pose.rightTo?.$2.dy ?? 200) < 140;
+      if (!high) {
+        _hold();
+        _arms();
+      }
+      canvas.restore();
+      _head(behind: false, breath: breath);
+      if (high) _arms();
+    }
+    _sign();
     canvas.restore();
-    _head(behind: false, breath: breath);
-    canvas.restore();
+  }
+
+  // ------------------------------------------- Things in front and around
+
+  void _hold() {
+    switch (pose.prop) {
+      case AvatarProp.book:
+        for (final side in [-1.0, 1.0]) {
+          Path half(double out, double top, double low, double dip) => Path()
+            ..moveTo(100, top + dip)
+            ..quadraticBezierTo(
+              100 + side * out * 0.5,
+              top - 7,
+              100 + side * out,
+              top,
+            )
+            ..lineTo(100 + side * (out - 3), low)
+            ..quadraticBezierTo(100 + side * out * 0.5, low - 5, 100, low + dip)
+            ..close();
+          // The pages look out above the cover.
+          _shape(half(39, 161, 205, 8), AvatarColors.paper);
+          _shape(half(42, 166, 212, 8), AvatarColors.binding);
+          canvas.drawPath(
+            half(33, 175, 202, 5).shift(Offset(side * 4, 0)),
+            _line(AvatarColors.gold, 1.6),
+          );
+        }
+        canvas.drawLine(
+          const Offset(100, 175),
+          const Offset(100, 219),
+          _line(_dark(AvatarColors.binding, 0.5), 2.4),
+        );
+      case AvatarProp.letter:
+        final box = RRect.fromLTRBR(
+          66,
+          162,
+          134,
+          208,
+          const Radius.circular(4),
+        );
+        _shape(Path()..addRRect(box), AvatarColors.paper);
+        canvas.drawPath(
+          Path()
+            ..moveTo(68, 165)
+            ..lineTo(100, 190)
+            ..lineTo(132, 165),
+          _line(_dark(AvatarColors.paper, 0.35), 2),
+        );
+        _heart(const Offset(100, 188), 7, AvatarColors.ruby);
+      case AvatarProp.microphone || AvatarProp.none:
+        break;
+    }
+  }
+
+  void _microphone() {
+    final hand = pose.rightTo?.$2 ?? const Offset(20, 150);
+    final top = Offset(100 + hand.dx - 5, hand.dy - 21);
+    canvas
+      ..drawLine(
+        top,
+        Offset(100 + hand.dx + 2, hand.dy + 14),
+        _line(AvatarColors.ink, 8),
+      )
+      ..drawLine(
+        top,
+        Offset(100 + hand.dx + 2, hand.dy + 14),
+        _line(_light(AvatarColors.ink, 0.25), 4),
+      );
+    _shape(
+      Path()..addOval(Rect.fromCircle(center: top, radius: 9)),
+      AvatarColors.cloth['grey']!,
+    );
+    for (final y in const [-3.5, 0.0, 3.5]) {
+      canvas.drawLine(
+        top + Offset(-6.5, y),
+        top + Offset(6.5, y),
+        _line(_dark(AvatarColors.cloth['grey']!, 0.4), 1),
+      );
+    }
+  }
+
+  void _crossedLegs() {
+    const covered = {'dress', 'gown', 'kurta', 'sherwani'};
+    final lap = covered.contains(_top) ? cloth : legs;
+    final bare =
+        !covered.contains(_top) &&
+        const {'shorts', 'skirt', 'pleated'}.contains(_bottom);
+    canvas.drawRect(const Rect.fromLTRB(78, 228, 122, 258), _fill(lap));
+    for (final side in [-1.0, 1.0]) {
+      final thigh = Path()
+        ..moveTo(100 + side * 4, 226)
+        ..quadraticBezierTo(100 + side * 44, 214, 100 + side * 60, 240)
+        ..quadraticBezierTo(100 + side * 62, 258, 100 + side * 40, 260)
+        ..lineTo(100 + side * 2, 256)
+        ..close();
+      _shape(thigh, lap);
+    }
+    for (final side in [-1.0, 1.0]) {
+      final shin = Path()
+        ..moveTo(100 + side * 52, 244)
+        ..quadraticBezierTo(100 + side * 20, 246, 100 - side * 12, 262);
+      final colour = bare ? skin : lap;
+      canvas
+        ..drawPath(shin, _line(_dark(colour, 0.38), 19))
+        ..drawPath(shin, _line(colour, 17));
+      _shape(
+        Path()..addRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(
+              center: Offset(100 - side * 24, 266),
+              width: 32,
+              height: 15,
+            ),
+            const Radius.circular(8),
+          ),
+        ),
+        shoe,
+      );
+    }
+  }
+
+  double _wave(int times, [double shift = 0]) =>
+      sin((pose.time * times + shift) * 2 * pi);
+
+  /// Makes the feeling clear even when the face is small.
+  void _sign() {
+    final time = pose.time;
+    switch (face.sign) {
+      case AvatarSign.none:
+        return;
+      case AvatarSign.sparks:
+        // The raised hand already has them.
+        if (pose.cheer > 0) return;
+        final grow = 0.75 + 0.25 * _wave(8);
+        for (final angle in const [-0.95, -0.55, -0.15]) {
+          final way = Offset(cos(angle), sin(angle));
+          const centre = Offset(122, 54);
+          canvas.drawLine(
+            centre + way * 35,
+            centre + way * (35 + 11 * grow),
+            _line(AvatarColors.spark, 4.2),
+          );
+        }
+      case AvatarSign.heart:
+        for (var i = 0; i < 2; i++) {
+          final t = (time * 3 + i * 0.5 + 0.3) % 1;
+          _heart(
+            Offset(150 + 5 * sin(t * 2 * pi), 60 - 34 * t),
+            7.5 - i * 1.5,
+            AvatarColors.heart.withValues(alpha: sin(t * pi)),
+          );
+        }
+      case AvatarSign.thought:
+        for (var i = 0; i < 3; i++) {
+          final on = 0.45 + 0.55 * max(0, _wave(4, 0.2 - i * 0.16));
+          final at = Offset(141 + i * 9, 40 - i * 11);
+          canvas
+            ..drawCircle(
+              at,
+              2.8 + i * 1.8,
+              _fill(AvatarColors.light.withValues(alpha: on)),
+            )
+            ..drawCircle(
+              at,
+              2.8 + i * 1.8,
+              _line(AvatarColors.ink.withValues(alpha: on), 1.5),
+            );
+        }
+      case AvatarSign.sleep:
+        for (var i = 0; i < 3; i++) {
+          final t = (time * 2 + i / 3 + 0.15) % 1;
+          final at = Offset(140 + 20 * t, 52 - 38 * t);
+          final half = 3 + 4 * t;
+          canvas.drawPath(
+            Path()
+              ..moveTo(at.dx - half, at.dy - half)
+              ..lineTo(at.dx + half, at.dy - half)
+              ..lineTo(at.dx - half, at.dy + half)
+              ..lineTo(at.dx + half, at.dy + half),
+            _line(AvatarColors.water.withValues(alpha: sin(t * pi)), 2.6),
+          );
+        }
+      case AvatarSign.tear:
+        final t = (time * 3 + 0.3) % 1;
+        _drop(Offset(74, 95 + 22 * t * t), 4.4, 1 - t * t * t);
+      case AvatarSign.sweat:
+        for (var i = 0; i < 2; i++) {
+          final t = (time * 4 + i * 0.5 + 0.2) % 1;
+          _drop(Offset(144 + i * 8, 46 + i * 12 + 14 * t), 5.0 - i, 1 - t * t);
+        }
+      case AvatarSign.steam:
+        for (final side in [-1, 1]) {
+          final t = (time * 6 + side * 0.2 + 0.4) % 1;
+          for (var n = 0; n < 3; n++) {
+            canvas.drawCircle(
+              Offset(100 + side * (40 + 14 * t + n * 4), 30 - 16 * t + n * 5),
+              4.2 + 3 * t - n,
+              _fill(AvatarColors.steam.withValues(alpha: 0.85 * (1 - t))),
+            );
+          }
+        }
+    }
+  }
+
+  void _drop(Offset at, double r, double opacity) {
+    final path = Path()
+      ..moveTo(at.dx, at.dy - r * 1.8)
+      ..quadraticBezierTo(at.dx + r * 1.4, at.dy, at.dx, at.dy + r)
+      ..quadraticBezierTo(at.dx - r * 1.4, at.dy, at.dx, at.dy - r * 1.8)
+      ..close();
+    canvas
+      ..drawPath(path, _fill(AvatarColors.water.withValues(alpha: opacity)))
+      ..drawPath(path, _line(AvatarColors.ink.withValues(alpha: opacity), 1.2));
   }
 
   // ---------------------------------------------------------------- Legs
@@ -832,13 +1048,31 @@ class _Figure {
 
   // ---------------------------------------------------------------- Arms
 
-  void _arm(int side, (double, double) joint) {
+  void _arms() {
+    _arm(-1, pose.left, pose.leftTo, pose.leftHand);
+    _arm(1, pose.right, pose.rightTo, pose.rightHand);
+  }
+
+  void _arm(
+    int side,
+    (double, double) joint,
+    (Offset, Offset)? to,
+    AvatarHand shape,
+  ) {
     final (shoulder, elbow) = joint;
     Offset way(double angle) => Offset(side * sin(angle), cos(angle));
     final from = Offset(100 + side * (_shoulder - 4), 149);
-    final bend = from + way(shoulder) * 43;
-    final wrist = bend + way(shoulder + elbow) * 38;
-    final hand = wrist + way(shoulder + elbow) * 6;
+    var bend = from + way(shoulder) * 43;
+    var hand = bend + way(shoulder + elbow) * 44;
+    if (to != null) {
+      Offset at(Offset place) => Offset(100 + side * place.dx, place.dy);
+      // Narrow shoulders keep the elbow closer to the body.
+      final near = Offset(to.$1.dx - 38 + _shoulder, to.$1.dy);
+      bend = Offset.lerp(bend, at(near), pose.hold)!;
+      hand = Offset.lerp(hand, at(to.$2), pose.hold)!;
+    }
+    final along = (hand - bend) / max((hand - bend).distance, 1);
+    final wrist = hand - along * 6;
     final thick = female ? 13.0 : 16.0;
 
     Path limb(Offset a, Offset b, [Offset? c]) {
@@ -861,12 +1095,53 @@ class _Figure {
     }
 
     void fist() {
-      final thumb = hand + Offset(-side * 5.5, -3);
-      canvas
-        ..drawCircle(hand, 9, _fill(_dark(skin, 0.38)))
-        ..drawCircle(thumb, 4.8, _fill(_dark(skin, 0.38)))
-        ..drawCircle(hand, 8, _fill(skin))
-        ..drawCircle(thumb, 3.8, _fill(skin));
+      // Across the arm, towards the side of the thumb.
+      final inner = Offset(along.dy, -along.dx) * side.toDouble();
+      final tips = switch (shape) {
+        AvatarHand.fist => const <Offset>[],
+        AvatarHand.open => [
+          for (final (i, spread) in const [-0.62, -0.2, 0.2, 0.6].indexed)
+            hand +
+                along * (i == 0 || i == 3 ? 13 : 15) * cos(spread) +
+                inner * 15 * sin(spread),
+        ],
+        AvatarHand.point => [hand + along * 17 - inner * 2],
+      };
+      final thumb =
+          hand +
+          (shape == AvatarHand.open
+              ? inner * 11 + along * 4
+              : Offset(-side * 5.5, -3));
+      for (final (colour, grow) in [(_dark(skin, 0.38), 1.0), (skin, 0.0)]) {
+        for (final tip in tips) {
+          canvas.drawLine(hand, tip, _line(colour, 5 + 2 * grow));
+        }
+        if (shape == AvatarHand.open) {
+          canvas.drawLine(hand, thumb, _line(colour, 5.4 + 2 * grow));
+        } else {
+          canvas.drawCircle(thumb, 3.8 + grow, _fill(colour));
+        }
+        canvas.drawCircle(hand, 8 + grow, _fill(colour));
+      }
+      if (shape != AvatarHand.open) {
+        // The fold where the thumb lies over the fingers.
+        canvas.drawLine(
+          hand + Offset(-side * 2.0, -1),
+          hand + Offset(-side * 1.0, 3.5),
+          _line(_dark(skin, 0.3), 1.2),
+        );
+      }
+      if (side == 1 && pose.cheer > 0) {
+        for (final angle in const [-2.0, -1.45, -0.9]) {
+          final ray = Offset(cos(angle), sin(angle));
+          final start = hand + Offset(6, -2) + ray * 17;
+          canvas.drawLine(
+            start,
+            start + ray * (4 + 8 * pose.cheer),
+            _line(AvatarColors.spark, 4),
+          );
+        }
+      }
     }
 
     final sleeveless = const {'gown', 'sequin_top'}.contains(_top);
@@ -891,8 +1166,11 @@ class _Figure {
       }
       return;
     }
-    fist();
-    tube(limb(from, bend, wrist), sleeve, thick + 3);
+    // A hand that does something is held in front of the sleeve.
+    final busy = to != null || shape != AvatarHand.fist || shoulder > 1;
+    if (!busy) fist();
+    final end = busy ? wrist - along * 7 : wrist;
+    tube(limb(from, bend, end), sleeve, thick + 3);
     if (const {
       'hoodie',
       'sweater',
@@ -908,10 +1186,16 @@ class _Figure {
         _ => _dark(cloth, 0.2),
       };
       canvas.drawPath(
-        limb(Offset.lerp(bend, wrist, 0.86)!, wrist + (hand - wrist) * 0.3),
+        busy
+            ? limb(end - along * 2, end + along * 5)
+            : limb(
+                Offset.lerp(bend, wrist, 0.86)!,
+                wrist + (hand - wrist) * 0.3,
+              ),
         _line(cuff, thick + 3.4)..strokeCap = StrokeCap.butt,
       );
     }
+    if (busy) fist();
   }
 
   // ---------------------------------------------------------------- Head
@@ -972,7 +1256,9 @@ class _Figure {
       canvas.drawOval(
         Rect.fromCenter(center: Offset(x, 98), width: 17, height: 10),
         Paint()
-          ..color = AvatarColors.cheek.withValues(alpha: 0.3)
+          ..color = pose.feeling == Feeling.angry
+              ? AvatarColors.flush.withValues(alpha: 0.5)
+              : AvatarColors.cheek.withValues(alpha: 0.3)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5),
       );
     }
@@ -996,9 +1282,19 @@ class _Figure {
 
   void _eye(int side) {
     final centre = Offset(100.0 + side * 17, 81);
-    final kind = avatar[AvatarPart.eyes];
+    final own = avatar[AvatarPart.eyes];
+    final kind = switch (face.eyes) {
+      AvatarEyes.smiling => 'smiling',
+      AvatarEyes.half => 'sleepy',
+      // Eyes that always smile have to open for a serious feeling.
+      AvatarEyes.wide => own == 'bright' ? own : 'round',
+      AvatarEyes.own when own == 'smiling' && face.worry != 0 => 'round',
+      _ => own,
+    };
+    final closed = pose.blink > 0.7 || face.eyes == AvatarEyes.resting;
+    final grown = face.eyes == AvatarEyes.wide ? 1.13 : 1.0;
     final ink = _line(AvatarColors.ink, 2.3);
-    if (kind == 'smiling' || pose.blink > 0.7) {
+    if (kind == 'smiling' || closed) {
       canvas.drawArc(
         Rect.fromCenter(
           center: centre + Offset(0, kind == 'smiling' ? 3 : -1),
@@ -1019,7 +1315,11 @@ class _Figure {
       'sleepy' => (17.5, 17.0),
       _ => (17.0, 18.5),
     };
-    final box = Rect.fromCenter(center: centre, width: wide, height: high);
+    final box = Rect.fromCenter(
+      center: centre,
+      width: wide * grown,
+      height: high * grown,
+    );
     final white = kind == 'almond'
         ? (Path()
             ..moveTo(box.left, centre.dy + 1.5)
@@ -1039,7 +1339,9 @@ class _Figure {
         : (Path()..addOval(box));
     canvas.drawPath(white, _fill(AvatarColors.light));
     _inside(white, () {
-      final iris = centre + Offset(pose.look.dx * 3.4, pose.look.dy * 3);
+      final look = pose.look + face.look;
+      final iris =
+          centre + Offset(look.dx.clamp(-1, 1) * 3.4, look.dy.clamp(-1, 1) * 3);
       final colour =
           AvatarColors.eyes[avatar[AvatarPart.eyeColour]] ?? AvatarColors.ink;
       final r = kind == 'bright' ? 7.0 : 6.0;
@@ -1093,7 +1395,7 @@ class _Figure {
   void _brow(int side) {
     final kind = avatar[AvatarPart.brows];
     final x = 100.0 + side * 17;
-    final y = pose.laugh ? 61.0 : 64.0;
+    final y = (pose.laugh ? 61.0 : 64.0) - face.browLift;
     final (inner, peak, outer) = switch (kind) {
       'arched' => (1.0, -6.0, 2.0),
       'straight' => (0.0, 0.0, 0.0),
@@ -1101,8 +1403,13 @@ class _Figure {
     };
     canvas.drawPath(
       Path()
-        ..moveTo(x - side * 9, y + inner)
-        ..quadraticBezierTo(x + side * 2, y + peak, x + side * 10, y + outer),
+        ..moveTo(x - side * 9, y + inner - face.worry)
+        ..quadraticBezierTo(
+          x + side * 2,
+          y + peak - face.worry * 0.3,
+          x + side * 10,
+          y + outer + face.worry * 0.5,
+        ),
       _line(
         _dark(hair, 0.25),
         kind == 'thick' ? 4.6 : (kind == 'straight' ? 3.6 : 2.8),
@@ -1111,12 +1418,79 @@ class _Figure {
   }
 
   void _mouth() {
-    final kind = pose.laugh ? 'laugh' : avatar[AvatarPart.mouth];
+    final kind = pose.laugh
+        ? 'laugh'
+        : switch (face.mouth) {
+            AvatarMouth.own => avatar[AvatarPart.mouth],
+            AvatarMouth.laugh => 'laugh',
+            AvatarMouth.smile => 'smile',
+            AvatarMouth.soft => 'calm',
+            final other => other.name,
+          };
     final lip = _line(
       female ? AvatarColors.lip : _dark(skin, 0.55),
       female ? 2.8 : 2.3,
     );
+    if (pose.talk > 0) {
+      final open = Rect.fromCenter(
+        center: const Offset(100, 109),
+        width: 15 - 3 * pose.talk,
+        height: 3 + 11 * pose.talk,
+      );
+      final hole = Path()..addOval(open);
+      canvas.drawPath(hole, _fill(AvatarColors.mouth));
+      _inside(
+        hole,
+        () => canvas.drawOval(
+          Rect.fromCenter(center: open.bottomCenter, width: 12, height: 8),
+          _fill(AvatarColors.tongue),
+        ),
+      );
+      canvas.drawPath(hole, lip..strokeWidth = 1.8);
+      return;
+    }
     switch (kind) {
+      case 'flat':
+        canvas.drawLine(const Offset(93, 110), const Offset(108, 108), lip);
+      case 'wavy':
+        final path = Path()..moveTo(88, 110);
+        for (var i = 0; i < 4; i++) {
+          path.relativeQuadraticBezierTo(3, i.isEven ? -5 : 5, 6, 0);
+        }
+        canvas.drawPath(path, lip);
+      case 'frown':
+        canvas.drawPath(
+          _curve(
+            const Offset(90, 113),
+            Offset(100, 102.5 + sin(pose.time * 20 * pi)),
+            const Offset(110, 113),
+          ),
+          lip,
+        );
+      case 'teeth':
+        final box = RRect.fromLTRBR(
+          88,
+          103.5,
+          112,
+          114.5,
+          const Radius.circular(4),
+        );
+        canvas.drawRRect(box, _fill(AvatarColors.light));
+        final gap = _line(AvatarColors.ink, 1.1);
+        canvas.drawLine(const Offset(88, 109), const Offset(112, 109), gap);
+        for (final x in const [94.0, 100.0, 106.0]) {
+          canvas.drawLine(Offset(x, 103.5), Offset(x, 114.5), gap);
+        }
+        canvas.drawRRect(box, lip..strokeWidth = 2);
+      case 'yawn':
+        final box = Rect.fromCenter(
+          center: const Offset(100, 110),
+          width: 11,
+          height: 8 + 6 * sin(pose.time * 4 * pi).abs(),
+        );
+        canvas
+          ..drawOval(box, _fill(AvatarColors.mouth))
+          ..drawOval(box, lip..strokeWidth = 1.8);
       case 'laugh' || 'grin':
         final low = kind == 'laugh' ? 20.0 : 13.0;
         final open = Path()

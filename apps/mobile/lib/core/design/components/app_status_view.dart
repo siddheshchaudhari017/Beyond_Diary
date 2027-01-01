@@ -11,6 +11,7 @@ class AppStatusView extends StatelessWidget {
   const AppStatusView.loading({super.key})
     : _kind = _Kind.loading,
       art = null,
+      picture = null,
       icon = null,
       title = null,
       body = null,
@@ -20,12 +21,16 @@ class AppStatusView extends StatelessWidget {
   const AppStatusView.empty({
     this.icon,
     this.art,
+    this.picture,
     required String this.title,
     this.body,
     this.actionLabel,
     this.onAction,
     super.key,
-  }) : assert(icon != null || art != null, 'Give an icon or a picture'),
+  }) : assert(
+         icon != null || art != null || picture != null,
+         'Give an icon or a picture',
+       ),
        _kind = _Kind.empty;
 
   /// Say what failed in [title] and what the user can do in [body].
@@ -37,6 +42,7 @@ class AppStatusView extends StatelessWidget {
   }) : _kind = _Kind.error,
        icon = AppIcons.error,
        art = null,
+       picture = null,
        actionLabel = null,
        onAction = onRetry;
 
@@ -45,6 +51,9 @@ class AppStatusView extends StatelessWidget {
 
   /// Shown instead of the icon.
   final AppArt? art;
+
+  /// Something living instead of the icon, such as the user's character.
+  final Widget? picture;
   final String? title;
   final String? body;
   final String? actionLabel;
@@ -75,7 +84,9 @@ class AppStatusView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (art != null)
+              if (picture case final picture?)
+                SizedBox(height: 210, child: picture)
+              else if (art != null)
                 AppArtwork(art!, width: 240, height: 200)
               else
                 Icon(icon, size: 40, color: isError ? c.error : c.brandText),

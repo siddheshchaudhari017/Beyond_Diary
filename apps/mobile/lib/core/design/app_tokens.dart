@@ -19,6 +19,7 @@ abstract final class AppRadii {
   static const BorderRadius small = BorderRadius.all(_small);
   static const BorderRadius medium = BorderRadius.all(_medium);
   static const BorderRadius large = BorderRadius.all(_large);
+  static const BorderRadius card = BorderRadius.all(Radius.circular(22));
   static const BorderRadius frame = BorderRadius.all(Radius.circular(32));
   static const BorderRadius sheet = BorderRadius.vertical(
     top: Radius.circular(24),

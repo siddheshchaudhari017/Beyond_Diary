@@ -52,6 +52,8 @@ They will be built from the same components. Each gets a preview for owner appro
 - **Settings:** edit profile; reminder, sound, language and theme pickers; privacy; data export; account deletion; help; about
 - **Magical features:** the working screens of all six
 
+Home (D-57): built from the picture the owner gave on 1 January 2027. Never place a drawn person on a page after sign-in; use `UserAvatar`, `MoodFace` or `UserBookCover`.
+
 Avatar page, setup steps and ready page (D-56): built from the owner's description in `features/avatar/`. The layout follows the screenshots the owner gave; the artwork is our own.
 
 ## 4. Design tokens
@@ -114,7 +116,7 @@ On 31 December 2026 the owner asked for the board images to be used. These were 
 | `portrait_lavender.png`, `portrait_peach.png` | Board 2, screens 2 and 18 | Sign up, Log in |
 | `flame.png` | Board 2, screen 13, number removed | Streak card |
 | `pdf_cover.jpg` | Drawn by `apps/api/assets/cover/make-cover.mjs` (D-55) | Moving book on the Premium page; same picture as in the PDF |
-| Drawn in code | `journey_boy.dart`, `journey_road.dart`, `living_flame.dart` | Journey boy and road, fire of the streak page |
+| Drawn in code | `avatar_painter.dart`, `journey_road.dart`, `living_flame.dart` | The user's character on every page (D-57), Journey road, fire of the streak page |
 | `boy_portrait.png` | Board 2, screen 3 | Level card. Small and soft |
 | `book_cover_dark.png` | Board 2, screen 11, sample name removed | Onboarding, Book |
 | `robot.png` | Board 2, screen 16, head only | Onboarding, insights and mentor |

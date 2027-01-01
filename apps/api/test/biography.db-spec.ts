@@ -110,6 +110,15 @@ describe('biography', () => {
     }
     expect(await list(other)).toEqual([]);
 
+    // The words come only when they are asked for, and only the own ones.
+    expect(chapters[0]).not.toHaveProperty('content');
+    const withWords = async (reader: TestUser) =>
+      (await reader.call('get', 'biography/chapters?content=true').expect(200))
+        .body.items;
+    expect((await withWords(user))[0].content).toBe(chapter.content);
+    expect(await withWords(other)).toEqual([]);
+    await user.call('get', 'biography/chapters?content=maybe').expect(400);
+
     // Three days of ten, 10 words a page.
     const { body } = await user.call('get', 'biography').expect(200);
     expect(body).toEqual({

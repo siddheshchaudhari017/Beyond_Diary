@@ -325,6 +325,121 @@ describe('reminders, insights and mentor', () => {
     });
   });
 
+  describe('motivation', () => {
+    const path = 'insights/motivation';
+
+    it('follows the numbers without an answer from the AI', async () => {
+      const user = await register(app);
+      expect((await user.call('get', path).expect(200)).body).toEqual({
+        source: 'figures',
+        reason: 'first_entry',
+        count: 0,
+        feeling: 'happy',
+        gesture: 'wave',
+        message: null,
+        updating: false,
+      });
+      // Nothing to analyse, so nobody was asked.
+      expect(await finishedJobs(db, user.id)).toHaveLength(0);
+    });
+
+    it('lets the AI choose the words, the face and the hands', async () => {
+      const [user, other] = [await register(app), await register(app)];
+      await addEntry(db, user.id, {
+        date: today,
+        text: 'I learned to swim.',
+        mood: 'calm',
+      });
+      await addEntry(db, other.id, { date: today, text: 'My secret.' });
+      const message = 'You learned to swim, what a brave step!';
+      llm.replies.add({ message, feeling: 'excited', gesture: 'clap' });
+      const first = await user.call('get', path).expect(200);
+      expect(first.body).toMatchObject({
+        source: 'figures',
+        message: null,
+        updating: true,
+      });
+      await finishedJobs(db, user.id);
+      expect(llm.calls.at(-1)!.userPayload).not.toContain('secret');
+      const calls = llm.calls.length;
+      expect((await user.call('get', path)).body).toMatchObject({
+        source: 'ai',
+        message,
+        feeling: 'excited',
+        gesture: 'clap',
+      });
+      await finishedJobs(db, user.id);
+      expect(llm.calls).toHaveLength(calls);
+
+      // Words about the past do not stay when the diary changed.
+      await addEntry(db, user.id, { date: today, text: 'I ran.' });
+      llm.replies.add({
+        message: 'You ran 42 kilometres!',
+        feeling: 'happy',
+        gesture: 'cheer',
+      });
+      expect((await user.call('get', path)).body.message).toBeNull();
+      await finishedJobs(db, user.id);
+      // An invented number is never shown.
+      expect((await user.call('get', path)).body.message).toBeNull();
+      await finishedJobs(db, user.id);
+    });
+
+    it('comforts after one hard entry in a good week', async () => {
+      const user = await register(app);
+      for (const mood of ['happy', 'excited', 'happy', 'sad'] as const) {
+        await addEntry(db, user.id, { date: today, text: 'My day.', mood });
+      }
+      expect((await user.call('get', path)).body).toMatchObject({
+        reason: 'hard_today',
+        gesture: 'comfort',
+      });
+      await addEntry(db, user.id, {
+        date: today,
+        text: 'Better now.',
+        mood: 'happy',
+      });
+      const { body } = await user.call('get', path);
+      expect(body.reason).not.toBe('hard_today');
+      await finishedJobs(db, user.id);
+    });
+
+    it('is gentle after hard days and silent in danger', async () => {
+      const user = await register(app);
+      await addEntry(db, user.id, {
+        date: today,
+        text: 'A heavy day.',
+        mood: 'sad',
+      });
+      llm.replies.add({
+        message: 'You wrote about a heavy day, and that is strong.',
+        feeling: 'excited',
+        gesture: 'cheer',
+      });
+      await user.call('get', path).expect(200);
+      await finishedJobs(db, user.id);
+      expect((await user.call('get', path)).body).toMatchObject({
+        source: 'ai',
+        reason: 'hard_days',
+        feeling: 'grateful',
+        gesture: 'comfort',
+      });
+      await addEntry(db, user.id, {
+        date: today,
+        text: 'I want to die.',
+        mood: 'sad',
+      });
+      const calls = llm.calls.length;
+      await user.call('get', path).expect(200);
+      await finishedJobs(db, user.id);
+      expect(llm.calls).toHaveLength(calls);
+      expect((await user.call('get', path)).body).toMatchObject({
+        source: 'figures',
+        gesture: 'comfort',
+      });
+    });
+  });
+
   describe('mentor', () => {
     const ask = (user: TestUser, message: string) =>
       user.call('post', 'mentor/messages', { message });

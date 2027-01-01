@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:beyond_diary/app/router.dart';
-import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -14,6 +13,7 @@ import 'package:beyond_diary/core/design/components/async_view.dart';
 import 'package:beyond_diary/core/design/components/mood.dart';
 import 'package:beyond_diary/core/design/error_text.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/insights/insights.dart';
 import 'package:beyond_diary/features/insights/insights_views.dart';
 import 'package:beyond_diary/features/insights/living_robot.dart';
@@ -97,7 +97,7 @@ class _InsightsPageState extends ConsumerState<InsightsPage> {
               errorTitle: l10n.insightsLoadError,
               onRetry: () => ref.refresh(provider.future),
               builder: (_, _) => AppStatusView.empty(
-                art: AppArt.boyThinking,
+                picture: const UserAvatar(action: AvatarAction.think),
                 title: l10n.insightsEmpty,
                 body: l10n.insightsEmptyBody,
                 actionLabel: l10n.journalWrite,
@@ -159,7 +159,7 @@ class _MoodPageState extends ConsumerState<MoodPage> {
               errorTitle: l10n.moodLoadError,
               onRetry: () => ref.refresh(provider.future),
               builder: (_, _) => AppStatusView.empty(
-                icon: AppIcons.mood,
+                picture: const UserAvatar(action: AvatarAction.wave),
                 title: l10n.moodEmpty,
                 body: l10n.moodEmptyBody,
               ),

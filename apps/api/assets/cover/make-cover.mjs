@@ -1,6 +1,7 @@
 // Draws the pictures on the book's covers and stores them for the PDF and the app.
 // Run from apps/api after a change: node assets/cover/make-cover.mjs
-// It has no words in it: the title and the name are set as real text later.
+// It has no words and nobody in it: the title, the name and the author's own
+// character are added later.
 import { join } from 'node:path';
 import sharp from 'sharp';
 
@@ -91,9 +92,6 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
   <radialGradient id="glow"><stop offset="0" stop-color="#FFF4C4" stop-opacity=".95"/><stop offset=".3" stop-color="#FFD873" stop-opacity=".55"/><stop offset="1" stop-color="#FFC24D" stop-opacity="0"/></radialGradient>
   <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFEDB0" stop-opacity=".6"/><stop offset="1" stop-color="#FFEDB0" stop-opacity="0"/></linearGradient>
   <linearGradient id="road" x2="0" y2="1"><stop offset="0" stop-color="#FFE2A6"/><stop offset="1" stop-color="#E9A95F"/></linearGradient>
-  <linearGradient id="sweater" x2="0" y2="1"><stop offset="0" stop-color="#FFC24A"/><stop offset="1" stop-color="#E28A1E"/></linearGradient>
-  <linearGradient id="hair" x2="0" y2="1"><stop offset="0" stop-color="#6B3F26"/><stop offset="1" stop-color="#3D2116"/></linearGradient>
-  <linearGradient id="cover" x2="1" y2="1"><stop offset="0" stop-color="#B8412F"/><stop offset="1" stop-color="#7C2320"/></linearGradient>
   <linearGradient id="shade" x2="0" y2="1"><stop offset="0" stop-color="#060A26" stop-opacity=".0"/><stop offset="1" stop-color="#060A26" stop-opacity=".72"/></linearGradient>
   <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
   <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
@@ -123,30 +121,6 @@ ${meadow}
 <circle cx="210" cy="462" r="86" fill="url(#glow)"/>
 ${dust}
 <ellipse cx="210" cy="518" rx="58" ry="7" fill="#08132A" opacity=".45" filter="url(#blur)"/>
-<g id="reader" stroke-linejoin="round" stroke-linecap="round">
-  <path fill="#23264F" stroke="#121433" stroke-width="1.3" d="M166 508C154 494 172 484 190 487L230 487C248 484 266 494 254 508C244 518 226 515 210 511C194 515 176 518 166 508Z"/>
-  <path fill="#7A4326" stroke="#3B1D10" stroke-width="1.2" d="M186 509C176 508 170 513 174 518C180 522 196 520 199 515ZM234 509C244 508 250 513 246 518C240 522 224 520 221 515Z"/>
-  <path fill="url(#sweater)" stroke="#8A4B0E" stroke-width="1.3" d="M192 441C178 445 169 462 168 482C172 490 184 492 192 490H228C236 492 248 490 252 482C251 462 242 445 228 441C218 446 202 446 192 441Z"/>
-  <path d="M181 462C179 470 180 478 184 484M239 462C241 470 240 478 236 484" stroke="#B3670F" stroke-width="1.2" fill="none"/>
-  <path fill="#F3B98E" d="M203 434h14v9q-7 5-14 0Z"/>
-  <ellipse cx="181" cy="415" rx="5.5" ry="7" fill="#F3B98E" stroke="#8C4A2C" stroke-width="1.1"/>
-  <ellipse cx="239" cy="415" rx="5.5" ry="7" fill="#F3B98E" stroke="#8C4A2C" stroke-width="1.1"/>
-  <path fill="#FFD2A8" stroke="#8C4A2C" stroke-width="1.2" d="M183 404C182 424 192 440 210 440S238 424 237 404C236 388 184 388 183 404Z"/>
-  <path fill="url(#hair)" stroke="#27120A" stroke-width="1.2" d="M180 412C172 396 176 378 190 374C196 364 214 362 222 368C236 368 248 384 241 411C238 406 237 402 236 397C230 400 226 398 223 394C218 400 210 401 205 396C200 402 192 402 188 399C185 403 183 407 180 412Z"/>
-  <path d="M192 381C198 374 208 371 216 374" stroke="#A56A43" stroke-width="2" fill="none" opacity=".8"/>
-  <path d="M192 407Q198 404 203 407M217 407Q222 404 228 407" stroke="#3D2116" stroke-width="1.9" fill="none"/>
-  <path d="M193 416Q198 420.500 203 416M217 416Q222 420.500 227 416" stroke="#2A150C" stroke-width="1.9" fill="none"/>
-  <path d="M208 421Q210 423 212 421" stroke="#C97F57" stroke-width="1.2" fill="none"/>
-  <path d="M203 428Q210 434 217 428" stroke="#8C3B28" stroke-width="1.6" fill="none"/>
-  <ellipse cx="192" cy="424" rx="5" ry="3" fill="#FF9B7D" opacity=".55"/><ellipse cx="228" cy="424" rx="5" ry="3" fill="#FF9B7D" opacity=".55"/>
-  <path fill="url(#cover)" stroke="#4D1210" stroke-width="1.3" d="M210 466C196 455 178 455 165 459L170 493C183 490 198 491 210 500C222 491 237 490 250 493L255 459C242 455 224 455 210 466Z"/>
-  <path fill="#FFF7DF" d="M210 464C197 452 181 452 169 455L170 459C182 457 198 458 210 468C222 458 238 457 250 459L251 455C239 452 223 452 210 464Z"/>
-  <path d="M210 468V499" stroke="#4D1210" stroke-width="1.4"/>
-  <path d="M176 465L179 485Q190 484 201 489L200 468Q188 463 176 465ZM244 465L241 485Q230 484 219 489L220 468Q232 463 244 465Z" stroke="#F6C76B" stroke-width="1" fill="none" opacity=".85"/>
-  <path fill="#FFD2A8" stroke="#8C4A2C" stroke-width="1.1" d="M165 472C160 474 160 483 166 486C172 487 175 483 173 478C172 473 169 471 165 472ZM255 472C260 474 260 483 254 486C248 487 245 483 247 478C248 473 251 471 255 472Z"/>
-</g>
-<ellipse cx="210" cy="452" rx="40" ry="11" fill="#FFF0B5" opacity=".5" filter="url(#blur)"/>
-<path d="M183 428C190 441 230 441 237 428" stroke="#FFF0B5" stroke-width="2.4" fill="none" opacity=".65" filter="url(#blur)"/>
 <rect y="520" width="${W}" height="75" fill="url(#shade)"/>
 ${frame}
 </svg>`;

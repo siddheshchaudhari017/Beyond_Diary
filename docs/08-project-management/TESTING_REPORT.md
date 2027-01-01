@@ -167,6 +167,22 @@ Evidence:
 
 None recorded for the application. Design gaps are in [OPEN_DECISIONS.md](OPEN_DECISIONS.md).
 
+## One character everywhere and the new Home
+
+| Check | Result |
+|---|---|
+| Flutter tests | 536 passed, in two parts (192 and 344) because this computer runs out of memory |
+| API unit, endpoint, database tests | 102, 16 and 114 passed |
+| Analyser, formatting, lint, types, builds | Passed |
+| Edge at phone size with the demo diary: Home, Journey, Book, mood, time machine, letters, movie, podcast | Passed, with a male and a female avatar |
+| PDF made from the app shows the avatar on its cover | Passed |
+| Voice of the podcast in Edge | Female avatar: Microsoft Zira; male avatar: Microsoft David |
+| A sad entry changes the character on Home from cheering to comforting | Passed |
+| The AI's own sentence | Tested with a stand-in only. **Not run** with a real AI, no key yet |
+| A phone and its voices | **Not run** |
+
+Faults found in the live check and fixed: the character cheered after a sad entry; changing Male or Female changed nothing that could be seen; the waist ended in a hard line.
+
 ## Avatar, first-time setup and the living robot
 
 1 January 2027, Windows 11, Microsoft Edge, PostgreSQL 16, temporary database with a newly made account.

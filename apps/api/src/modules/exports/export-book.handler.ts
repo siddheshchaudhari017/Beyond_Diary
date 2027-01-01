@@ -9,6 +9,7 @@ import { BillingService } from '../billing/billing.service.js';
 import { chapterPhotos } from '../biography/chapter-photos.js';
 import { periodOf } from '../biography/periods.js';
 import type { JobContext, JobHandler } from '../jobs/job-handler.js';
+import { characterKey } from './character.js';
 import { renderBook } from './book-pdf.js';
 import type { BookChapter, BookPhoto } from './book-pdf.js';
 import { EXPORT_BOOK } from './exports.repository.js';
@@ -62,21 +63,33 @@ export class ExportBookHandler implements JobHandler {
           photos: await this.photos(userId, row.source_memory_ids as string[]),
         });
       }
+      const character = await this.character(userId);
       const body = await renderBook({
         author: user.display_name,
         title: 'My Life Story',
         language: user.language,
         chapters,
+        character,
       });
       await this.finish.store(table, userId, exportId, {
         extension: 'pdf',
         type: 'application/pdf',
         body,
       });
+      await this.storage.deletePrefix(characterKey(userId));
     } catch (error) {
       await this.finish.fail(table, userId, exportId);
       throw error;
     }
+  }
+
+  /** What the app drew for this book. Older apps send nothing. */
+  private async character(userId: string): Promise<BookPhoto | undefined> {
+    const key = characterKey(userId);
+    if (!(await this.storage.stat(key))) return undefined;
+    const body = Buffer.from(await this.storage.read(key));
+    const { width, height } = await sharp(body).metadata();
+    return { body, width, height };
   }
 
   private async photos(userId: string, memoryIds: string[]) {

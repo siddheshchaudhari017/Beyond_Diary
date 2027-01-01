@@ -60,94 +60,17 @@ class AppProgressRing extends StatelessWidget {
   }
 }
 
-/// A card with a big picture standing on its lower edge, as on board screen 3.
-class _PictureCard extends StatelessWidget {
-  const _PictureCard({
-    required this.color,
-    required this.picture,
-    required this.onTap,
-    required this.child,
-    this.pictureFirst = false,
-  });
-
-  final Color color;
-  final Widget picture;
-  final bool pictureFirst;
-  final VoidCallback? onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    // Large text needs the whole width.
-    final roomy = MediaQuery.textScalerOf(context).scale(1) < 1.5;
-    return AppCard(
-      color: color,
-      onTap: onTap,
-      padding: EdgeInsets.zero,
-      child: LayoutBuilder(
-        builder: (context, space) {
-          final width = space.maxWidth * 0.5;
-          final height = (width * 1.18).clamp(150.0, 264.0);
-          return Stack(
-            children: [
-              if (roomy)
-                PositionedDirectional(
-                  start: pictureFirst ? 0 : null,
-                  end: pictureFirst ? null : 0,
-                  top: AppSpacing.sm,
-                  bottom: 0,
-                  width: width,
-                  child: picture,
-                ),
-              ConstrainedBox(
-                constraints: BoxConstraints(minHeight: roomy ? height : 112),
-                child: Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(
-                    roomy && pictureFirst
-                        ? width + AppSpacing.sm
-                        : AppSpacing.lg,
-                    AppSpacing.md,
-                    roomy && !pictureFirst ? width : AppSpacing.md,
-                    AppSpacing.md,
-                  ),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    heightFactor: 1,
-                    child: child,
-                  ),
-                ),
-              ),
-              if (onTap != null)
-                PositionedDirectional(
-                  end: AppSpacing.sm,
-                  top: AppSpacing.sm,
-                  child: Icon(
-                    AppIcons.forward,
-                    color: context.colors.textSecondary,
-                  ),
-                ),
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
+/// The days in a row. Narrow enough to stand beside the user's character.
 class StreakCard extends StatelessWidget {
   const StreakCard({
     required this.days,
     required this.message,
-    this.character,
     this.onTap,
     super.key,
   });
 
   final int days;
   final String message;
-
-  /// The user's own character, instead of the boy from the board.
-  final Widget? character;
   final VoidCallback? onTap;
 
   @override
@@ -156,35 +79,50 @@ class StreakCard extends StatelessWidget {
 
   Widget _build(BuildContext context) {
     final c = context.colors;
-    return _PictureCard(
-      color: c.streakSurface,
-      picture:
-          character ??
-          const AppArtwork(
-            AppArt.boyWriting,
-            alignment: AlignmentDirectional.bottomEnd,
-          ),
-      onTap: onTap,
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const AppArtwork(AppArt.flame, height: 96),
-                const SizedBox(height: AppSpacing.sm),
-                Text(
-                  AppLocalizations.of(context).streakDays(days),
-                  style: context.text.headlineSmall?.copyWith(
-                    color: c.nightAccents ? c.textPrimary : c.streak,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(message, style: context.text.bodyMedium),
-              ],
-            ),
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: AppRadii.card,
+        boxShadow: [
+          BoxShadow(
+            color: c.streak.withValues(alpha: 0.12),
+            blurRadius: 18,
+            offset: const Offset(0, 6),
           ),
         ],
+      ),
+      child: AppCard(
+        color: c.streakSurface,
+        radius: AppRadii.card,
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const AppArtwork(AppArt.flame, height: 62),
+                const SizedBox(width: AppSpacing.sm),
+                Expanded(
+                  child: Text(
+                    AppLocalizations.of(context).streakDays(days),
+                    style: context.text.titleLarge?.copyWith(
+                      color: c.nightAccents ? c.textPrimary : c.streak,
+                      fontWeight: FontWeight.w700,
+                      height: 1.15,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Row(
+              children: [
+                Flexible(child: Text(message, style: context.text.titleSmall)),
+                if (onTap != null)
+                  Icon(AppIcons.forward, size: 22, color: c.textPrimary),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -196,7 +134,8 @@ class LevelCard extends StatelessWidget {
     required this.xp,
     this.title,
     this.xpGoal,
-    this.character,
+    this.picture,
+    this.details,
     this.onTap,
     super.key,
   });
@@ -208,27 +147,45 @@ class LevelCard extends StatelessWidget {
   /// Null until the points for each level are decided (D-19).
   final int? xpGoal;
 
-  /// The user's own character, instead of the boy from the board.
-  final Widget? character;
+  /// The user's own character.
+  final Widget? picture;
+
+  /// The words that invite to open more.
+  final String? details;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return _PictureCard(
-      color: context.colors.levelSurface,
-      picture: character ?? const AppArtwork(AppArt.boyCelebrating),
-      pictureFirst: true,
+    final c = context.colors;
+    return AppCard(
+      color: c.levelSurface,
+      radius: AppRadii.card,
       onTap: onTap,
       child: Row(
         children: [
+          if (picture case final picture?) ...[
+            Container(
+              width: 92,
+              height: 92,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: Color.lerp(c.levelSurface, c.brand, 0.18),
+                borderRadius: AppRadii.card,
+              ),
+              child: picture,
+            ),
+            const SizedBox(width: AppSpacing.lg),
+          ],
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   l10n.levelNumber(level),
-                  style: context.text.headlineSmall,
+                  style: context.text.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 if (title != null) Text(title!, style: context.text.bodyMedium),
                 const SizedBox(height: AppSpacing.sm),
@@ -236,11 +193,41 @@ class LevelCard extends StatelessWidget {
                   AppProgressBar(current: xp, goal: goal),
                   const SizedBox(height: AppSpacing.sm),
                 ],
-                Text(
-                  xpGoal == null
-                      ? l10n.xpTotal(xp)
-                      : l10n.xpProgress(xp, xpGoal!),
-                  style: context.text.labelMedium,
+                // Side by side where both fit, below each other where not.
+                SizedBox(
+                  width: double.infinity,
+                  child: Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: AppSpacing.sm,
+                    children: [
+                      Text(
+                        xpGoal == null
+                            ? l10n.xpTotal(xp)
+                            : l10n.xpProgress(xp, xpGoal!),
+                        style: context.text.titleSmall,
+                      ),
+                      if (details case final details?)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                details,
+                                style: context.text.titleSmall?.copyWith(
+                                  color: c.brandText,
+                                ),
+                              ),
+                            ),
+                            Icon(
+                              AppIcons.forward,
+                              size: 20,
+                              color: c.brandText,
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -251,27 +238,99 @@ class LevelCard extends StatelessWidget {
   }
 }
 
-/// A finished item, such as "1 entry logged".
-class DoneRow extends StatelessWidget {
-  const DoneRow({required this.label, super.key});
+/// What today asks for, such as "1 entry logged". Green once it is done.
+class GoalCard extends StatelessWidget {
+  const GoalCard({
+    required this.label,
+    required this.done,
+    this.action,
+    this.onTap,
+    super.key,
+  });
 
   final String label;
+  final bool done;
+
+  /// What a tap does while it is not done.
+  final String? action;
+  final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => AppCard(
-    color: context.colors.successSurface,
-    child: Row(
-      children: [
-        Expanded(child: Text(label, style: context.text.titleMedium)),
-        const SizedBox(width: AppSpacing.md),
-        Icon(
-          AppIcons.done,
-          color: context.colors.success,
-          semanticLabel: AppLocalizations.of(context).stateDone,
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return AppCard(
+      color: done ? c.successSurface : c.surface,
+      radius: AppRadii.card,
+      onTap: onTap,
+      child: Row(
+        children: [
+          const ExcludeSemantics(
+            child: SizedBox.square(
+              dimension: 52,
+              child: CustomPaint(painter: _TargetPainter()),
+            ),
+          ),
+          const SizedBox(width: AppSpacing.lg),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(label, style: context.text.titleMedium),
+                if (action case final action?)
+                  Text(
+                    action,
+                    style: context.text.titleSmall?.copyWith(
+                      color: c.brandText,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          if (done)
+            Icon(
+              AppIcons.done,
+              color: c.success,
+              size: 30,
+              semanticLabel: AppLocalizations.of(context).stateDone,
+            )
+          else
+            Icon(AppIcons.forward, color: c.brandText),
+        ],
+      ),
+    );
+  }
+}
+
+/// A target with an arrow in its middle.
+class _TargetPainter extends CustomPainter {
+  const _TargetPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 52);
+    const middle = Offset(24, 28);
+    for (final (i, r) in const [22.0, 16.0, 10.0, 4.5].indexed) {
+      canvas.drawCircle(
+        middle,
+        r,
+        Paint()..color = i.isEven ? TargetColors.ring : TargetColors.gap,
+      );
+    }
+    final shaft = Paint()
+      ..color = TargetColors.arrow
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round;
+    canvas
+      ..drawLine(middle, const Offset(42, 10), shaft)
+      ..drawLine(const Offset(41, 11), const Offset(41, 3), shaft)
+      ..drawLine(const Offset(41, 11), const Offset(49, 11), shaft)
+      ..drawLine(const Offset(36, 16), const Offset(36, 8), shaft)
+      ..drawLine(const Offset(36, 16), const Offset(44, 16), shaft);
+  }
+
+  @override
+  bool shouldRepaint(_TargetPainter old) => false;
 }
 
 /// An achievement. State is shown by icon and text, not only colour.

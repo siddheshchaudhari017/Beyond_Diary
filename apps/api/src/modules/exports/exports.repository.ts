@@ -9,6 +9,7 @@ import { DATABASE } from '../../database/database.module.js';
 import type { Database } from '../../database/database.module.js';
 import type { DB } from '../../database/schema.generated.js';
 import { JobQueue } from '../jobs/job-queue.js';
+import { characterKey } from './character.js';
 
 export const EXPORT_BOOK = 'export_biography_pdf';
 export const EXPORT_DATA = 'export_data';
@@ -24,14 +25,24 @@ export class ExportsRepository {
     private readonly queue: JobQueue,
   ) {}
 
-  requestBook(userId: string) {
-    return this.request(userId, 'biography_exports', EXPORT_BOOK, (trx) =>
-      trx
-        .insertInto('biography_exports')
-        .values({ user_id: userId, format: 'pdf' })
-        .returning('id')
-        .executeTakeFirstOrThrow()
-        .then((row) => row.id),
+  requestBook(userId: string, character: Uint8Array | null = null) {
+    return this.request(
+      userId,
+      'biography_exports',
+      EXPORT_BOOK,
+      (trx) =>
+        trx
+          .insertInto('biography_exports')
+          .values({ user_id: userId, format: 'pdf' })
+          .returning('id')
+          .executeTakeFirstOrThrow()
+          .then((row) => row.id),
+      // Ready before the job can start.
+      async () => {
+        const key = characterKey(userId);
+        if (character) await this.storage.write(key, character, 'image/png');
+        else await this.storage.deletePrefix(key);
+      },
     );
   }
 
@@ -52,6 +63,7 @@ export class ExportsRepository {
     table: ExportTable,
     type: string,
     insert: (trx: Transaction<DB>) => Promise<string>,
+    prepare?: () => Promise<void>,
   ) {
     return this.db.transaction().execute(async (trx) => {
       await trx
@@ -66,6 +78,7 @@ export class ExportsRepository {
         .where('user_id', '=', userId)
         .where('status', '=', 'queued')
         .executeTakeFirst();
+      if (!waiting) await prepare?.();
       const id = waiting?.id ?? (await insert(trx));
       const jobId = await this.queue.enqueue(trx, {
         type,

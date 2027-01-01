@@ -14,10 +14,13 @@ typedef FakeRequest = ({
 });
 typedef FakeReply = (int status, Object? body);
 
+/// Source of the server, to check that the app knows the same codes.
+String serverFile(String path) =>
+    File('../api/src/modules/$path').readAsStringSync();
+
 /// The server's own list, so the app is tested with what it really gets.
 Map<String, Object?> avatarCatalogue() {
-  final source = File('../api/src/modules/users/avatar-catalogue.ts')
-      .readAsStringSync();
+  final source = serverFile('users/avatar-catalogue.ts');
   List<String> codes(String text) => [
     for (final word in RegExp("'([a-z_]+)'").allMatches(text)) word[1]!,
   ];
@@ -188,6 +191,17 @@ class FakeApi implements HttpClientAdapter {
     return (200, chapter);
   }
 
+  /// What the server tells the character on Home to do.
+  Map<String, Object?> motivation = {
+    'source': 'figures',
+    'reason': 'keep_streak',
+    'count': 1,
+    'feeling': 'happy',
+    'gesture': 'motivate',
+    'message': null,
+    'updating': false,
+  };
+
   Map<String, Object?> insights = {
     'days': 7,
     'entries': 0,
@@ -213,6 +227,8 @@ class FakeApi implements HttpClientAdapter {
     switch ((request.method, request.path)) {
       case ('GET', 'me/avatar-catalogue'):
         return (200, avatarCatalogue());
+      case ('GET', 'insights/motivation'):
+        return (200, motivation);
       case ('GET', 'insights'):
         return (200, insights);
       case ('GET', 'mood'):

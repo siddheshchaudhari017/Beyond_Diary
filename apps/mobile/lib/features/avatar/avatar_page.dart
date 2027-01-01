@@ -106,10 +106,9 @@ class _StudioState extends ConsumerState<_Studio> {
   });
 
   void _wear(AvatarPart part, String code) {
-    var next = _avatar!.wearing(part, code);
-    if (part == AvatarPart.body && code == 'female') {
-      next = next.wearing(AvatarPart.beard, 'none');
-    }
+    var next = part == AvatarPart.body
+        ? _avatar!.as(code)
+        : _avatar!.wearing(part, code);
     // Nothing of the trousers would be seen below a dress.
     if ((part == AvatarPart.bottom || part == AvatarPart.bottomColour) &&
         const {'dress', 'gown'}.contains(next[AvatarPart.top])) {
@@ -378,7 +377,7 @@ class _WhoIsIt extends StatelessWidget {
                     ),
                     child: Align(
                       alignment: Alignment.bottomCenter,
-                      child: AvatarView(avatar, mood: AvatarMood.waving),
+                      child: AvatarView(avatar, action: AvatarAction.wave),
                     ),
                   ),
                 ),
@@ -810,6 +809,7 @@ class _Wardrobe extends StatelessWidget {
 
   /// The character in an item, without what would hide it.
   Avatar _wearing(String code) {
+    if (part == AvatarPart.body) return avatar.as(code);
     var next = avatar.wearing(part, code);
     if (part == AvatarPart.bottom) next = next.wearing(AvatarPart.top, 'tee');
     if (part == AvatarPart.shoes) {
@@ -1216,7 +1216,7 @@ class _PremiumOffer extends StatelessWidget {
             child: Center(
               child: AvatarView(
                 avatar,
-                mood: AvatarMood.cheering,
+                action: AvatarAction.cheer,
                 part: const Rect.fromLTWH(-20, -36, 240, 226),
               ),
             ),

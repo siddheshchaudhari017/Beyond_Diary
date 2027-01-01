@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:beyond_diary/app/router.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
@@ -6,56 +8,63 @@ import 'package:beyond_diary/core/design/components/app_button.dart';
 import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_progress.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
-import 'package:beyond_diary/features/avatar/avatar.dart';
 import 'package:beyond_diary/features/avatar/avatar_view.dart';
+import 'package:beyond_diary/features/home/motivation.dart';
 import 'package:beyond_diary/features/profile/profile.dart';
 import 'package:beyond_diary/features/profile/profile_view.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Board screen 3. The bell opens the reminder settings (D-44).
+/// The owner's Home design of January 2027 (D-57). The bell opens the reminder
+/// settings (D-44).
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) => AppPage(
+    backdrop: _Clouds(context.colors.levelSurface),
     children: [ProfileView(builder: (_, profile) => _Dashboard(profile))],
   );
 }
 
-class _Dashboard extends StatelessWidget {
+/// Large soft shapes behind the greeting.
+class _Clouds extends CustomPainter {
+  const _Clouds(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final wide = min(size.width, 620.0);
+    final soft = Paint()..color = color.withValues(alpha: 0.55);
+    final strong = Paint()..color = color.withValues(alpha: 0.85);
+    canvas
+      ..drawCircle(Offset(-wide * 0.08, wide * 0.02), wide * 0.34, soft)
+      ..drawCircle(
+        Offset(size.width - wide * 0.16, wide * 0.5),
+        wide * 0.5,
+        strong,
+      )
+      ..drawCircle(Offset(size.width, wide * 0.05), wide * 0.26, soft);
+  }
+
+  @override
+  bool shouldRepaint(_Clouds old) => old.color != color;
+}
+
+class _Dashboard extends ConsumerWidget {
   const _Dashboard(this.profile);
 
   final Profile profile;
 
-  /// The user's own character down to the waist. Null without one.
-  Widget? _character(AvatarMood mood) => switch (profile.avatar) {
-    final avatar? => Align(
-      alignment: Alignment.bottomCenter,
-      child: AvatarView(
-        avatar,
-        mood: mood,
-        // A tall hat or hair style needs more room.
-        part: switch ((avatar[AvatarPart.hat], avatar[AvatarPart.hair])) {
-          ('party' || 'crown' || 'beanie', _) => const Rect.fromLTWH(
-            -10,
-            -36,
-            220,
-            264,
-          ),
-          (_, 'bun' || 'space_buns' || 'mohawk' || 'spiky' || 'afro') =>
-            const Rect.fromLTWH(-4, -14, 208, 242),
-          _ => const Rect.fromLTWH(2, 8, 196, 220),
-        },
-      ),
-    ),
-    null => null,
-  };
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final motivation =
+        ref.watch(motivationProvider).value ?? motivationFrom(profile);
+    final written = profile.entriesToday > 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -76,62 +85,39 @@ class _Dashboard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.md),
-        Semantics(
-          header: true,
-          child: Text(
-            l10n.homeGreeting(profile.name.trim().split(RegExp(r'\s+')).first),
-            style: context.text.headlineSmall,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Text(
-          l10n.homeInvitation,
-          style: context.text.bodyLarge?.copyWith(
-            color: context.colors.textSecondary,
-          ),
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        StreakCard(
-          days: profile.streak,
-          message: profile.streak == 0
-              ? l10n.homeStreakStart
-              : l10n.homeStreakContinue,
-          character: _character(AvatarMood.waving),
-          onTap: () => context.push(AppRoutes.streak),
-        ),
-        const SizedBox(height: AppSpacing.md),
-        LevelCard(
-          level: profile.level,
-          xp: profile.xp,
-          xpGoal: profile.xpGoal,
-          character: _character(AvatarMood.cheering),
-          onTap: () => context.push(AppRoutes.achievements),
+        _Welcome(profile, motivation),
+        AppSection(
+          title: l10n.homeProgress,
+          children: [
+            LevelCard(
+              level: profile.level,
+              xp: profile.xp,
+              xpGoal: profile.xpGoal,
+              details: l10n.homeDetails,
+              picture: AvatarPicture(
+                ref.watch(userAvatarProvider),
+                part: AvatarPicture.face,
+              ),
+              onTap: () => context.push(AppRoutes.achievements),
+            ),
+          ],
         ),
         AppSection(
           title: l10n.homeToday,
           children: [
-            if (profile.entriesToday > 0)
-              DoneRow(label: l10n.homeLogged(profile.entriesToday))
-            else ...[
-              Text(
-                l10n.homeNothingToday,
-                style: context.text.bodyMedium?.copyWith(
-                  color: context.colors.textSecondary,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              AppButton(
-                label: l10n.homeWrite,
-                onPressed: () {
-                  context.push(AppRoutes.capture);
-                  return null;
-                },
-              ),
-            ],
-            const SizedBox(height: AppSpacing.md),
+            GoalCard(
+              label: written
+                  ? l10n.homeLogged(profile.entriesToday)
+                  : l10n.homeNothingToday,
+              done: written,
+              action: written ? null : l10n.homeWrite,
+              onTap: written ? null : () => context.push(AppRoutes.capture),
+            ),
+            const SizedBox(height: AppSpacing.lg),
             AppButton(
               label: l10n.homeJourney,
-              style: AppButtonStyle.tonal,
+              icon: AppIcons.onward,
+              iconAtEnd: true,
               onPressed: () {
                 context.go(AppRoutes.journal);
                 return null;
@@ -143,6 +129,160 @@ class _Dashboard extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The greeting and the streak, with the user's own character beside them. Its
+/// face, its hands and its words follow what was written in the diary.
+class _Welcome extends StatelessWidget {
+  const _Welcome(this.profile, this.motivation);
+
+  final Profile profile;
+  final Motivation motivation;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final words = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.homeGreeting(profile.name.trim().split(RegExp(r'\s+')).first),
+            style: context.text.headlineMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+              height: 1.1,
+            ),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          motivation.sentence(l10n),
+          style: context.text.titleMedium?.copyWith(
+            color: context.colors.textSecondary,
+            height: 1.3,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        CustomPaint(
+          size: const Size(84, 12),
+          painter: _StrokePainter(context.colors.brand),
+        ),
+      ],
+    );
+    final streak = StreakCard(
+      days: profile.streak,
+      message: motivation.cheer(l10n),
+      onTap: () => context.push(AppRoutes.streak),
+    );
+    // Large words need the whole width.
+    if (MediaQuery.textScalerOf(context).scale(1) >= 1.5) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          words,
+          SizedBox(height: 240, child: Center(child: _Character(motivation))),
+          streak,
+        ],
+      );
+    }
+    return LayoutBuilder(
+      builder: (context, space) {
+        final wide = space.maxWidth;
+        final picture = (wide * 0.64).clamp(180.0, 300.0);
+        return Stack(
+          clipBehavior: Clip.none,
+          children: [
+            PositionedDirectional(
+              end: wide < 480 ? -AppSpacing.md : wide * 0.06,
+              bottom: 0,
+              width: picture,
+              child: _Character(motivation),
+            ),
+            ConstrainedBox(
+              constraints: BoxConstraints(minHeight: picture * 1.18),
+              child: SizedBox(
+                width: wide * 0.55,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    words,
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        top: AppSpacing.lg,
+                        bottom: AppSpacing.sm,
+                      ),
+                      child: streak,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Jumps for joy when it is tapped.
+class _Character extends ConsumerStatefulWidget {
+  const _Character(this.motivation);
+
+  final Motivation motivation;
+
+  @override
+  ConsumerState<_Character> createState() => _CharacterState();
+}
+
+class _CharacterState extends ConsumerState<_Character> {
+  int _taps = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final avatar = ref.watch(userAvatarProvider);
+    return GestureDetector(
+      excludeFromSemantics: true,
+      onTap: () => setState(() => _taps++),
+      child: SoftWaist(
+        child: AvatarView(
+          avatar,
+          action: widget.motivation.action,
+          feeling: widget.motivation.feeling,
+          reaction: _taps,
+          part: waistUp(avatar),
+        ),
+      ),
+    );
+  }
+}
+
+/// A line drawn by hand.
+class _StrokePainter extends CustomPainter {
+  const _StrokePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawPath(
+    Path()
+      ..moveTo(3, size.height * 0.75)
+      ..quadraticBezierTo(
+        size.width * 0.45,
+        -size.height * 0.1,
+        size.width - 3,
+        size.height * 0.45,
+      ),
+    Paint()
+      ..color = color.withValues(alpha: 0.45)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round,
+  );
+
+  @override
+  bool shouldRepaint(_StrokePainter old) => old.color != color;
 }
 
 /// The way to everything that grows out of the diary.

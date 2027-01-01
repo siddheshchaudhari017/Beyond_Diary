@@ -24,12 +24,12 @@ Request and response formats are defined in [08-api-documentation.md](../02-desi
 | Journal | `GET /entries`, `/entries/calendar`, `/entries/{id}`; `PATCH`, `DELETE /entries/{id}`; `GET /milestones` | 8 | Completed |
 | Gamification | `GET /gamification`, `GET /achievements` | 8 | Completed |
 | Search | `POST /search` | 9 | Completed; real Cohere not tried |
-| Biography | `GET /biography`; chapter list, read and edit; `POST /biography/regenerate` | 10 | Completed |
+| Biography | `GET /biography`; chapter list (`?content=true` adds the words), read and edit; `POST /biography/regenerate` | 10 | Completed |
 | Jobs | `GET /jobs/{id}` | 10 | Completed |
 | Devices | `PUT`, `DELETE /devices/push-token` | 11 | Completed; no app uses it yet |
-| Insights | `GET /insights`, `GET /mood` (also `period=all_time`), `POST /mentor/messages` | 12 | Completed; 503 without an AI key |
+| Insights | `GET /insights`, `GET /insights/motivation` (reason, count, feeling, gesture, message), `GET /mood` (also `period=all_time`), `POST /mentor/messages` | 12 | Completed; 503 without an AI key |
 | Billing | `POST /billing/verify`, `GET /billing/entitlement` | 13 | Test purchases only |
-| Export | `POST /biography/export`, `GET /biography/exports/{id}` | 13 | Completed |
+| Export | `POST /biography/export` (optional `character`, a PNG of the avatar for the cover), `GET /biography/exports/{id}` | 13 | Completed |
 | Privacy | `POST /me/export-data`, `GET /me/export-data/{id}`, `DELETE /me` | 13 | Completed |
 | Magical | `GET /magical/time-machine`, `GET /magical/recap`; future letters: list, read, write, delete; `POST /share/highlights` | 14 | Completed. The recap replaces the movie and podcast jobs (D-51) |
 

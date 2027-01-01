@@ -94,7 +94,7 @@ describe('errors, limits and logs', () => {
 
   it.each([
     ['broken JSON', `{"text": ${SECRET}`, 400],
-    ['an oversized body', JSON.stringify({ a: SECRET.repeat(20_000) }), 413],
+    ['an oversized body', JSON.stringify({ a: SECRET.repeat(60_000) }), 413],
   ])('answers %s without repeating it', async (_name, payload, status) => {
     const { body, text } = await server()
       .post('/v1/sample')

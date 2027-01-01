@@ -20,6 +20,7 @@ class AppPage extends StatelessWidget {
     this.itemBuilder,
     this.onNearEnd,
     this.onRefresh,
+    this.backdrop,
     super.key,
   });
 
@@ -37,6 +38,9 @@ class AppPage extends StatelessWidget {
 
   /// Pulling the page down loads it again.
   final Future<void> Function()? onRefresh;
+
+  /// Painted behind everything, up to the edges of the screen.
+  final CustomPainter? backdrop;
 
   @override
   Widget build(BuildContext context) {
@@ -101,6 +105,17 @@ class AppPage extends StatelessWidget {
             backgroundColor: context.colors.surface,
             child: scroll,
           );
+    final page = SafeArea(
+      child: onNearEnd == null
+          ? body
+          : NotificationListener<ScrollNotification>(
+              onNotification: (notice) {
+                if (notice.metrics.extentAfter < 600) onNearEnd!();
+                return false;
+              },
+              child: body,
+            ),
+    );
     return Scaffold(
       appBar: title == null && actions == null
           ? null
@@ -111,17 +126,9 @@ class AppPage extends StatelessWidget {
                   : Text(title!, maxLines: 2, textAlign: TextAlign.center),
               actions: actions,
             ),
-      body: SafeArea(
-        child: onNearEnd == null
-            ? body
-            : NotificationListener<ScrollNotification>(
-                onNotification: (notice) {
-                  if (notice.metrics.extentAfter < 600) onNearEnd!();
-                  return false;
-                },
-                child: body,
-              ),
-      ),
+      body: backdrop == null
+          ? page
+          : CustomPaint(painter: backdrop, child: page),
     );
   }
 }

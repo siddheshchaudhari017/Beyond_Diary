@@ -9,10 +9,14 @@ import 'package:beyond_diary/core/device/voice_recorder.dart';
 import 'package:beyond_diary/core/network/api_client.dart';
 import 'package:beyond_diary/core/storage/token_store.dart';
 import 'package:beyond_diary/features/auth/data/auth_repository.dart';
+import 'package:beyond_diary/features/avatar/avatar.dart';
+import 'package:beyond_diary/features/avatar/avatar_drawing.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/onboarding/onboarding_page.dart';
 import 'package:beyond_diary/features/premium/story_book.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -77,6 +81,8 @@ Future<void> pumpApp(
         voiceRecorderProvider.overrideWithValue(() => phone.newRecorder()),
         deviceFilesProvider.overrideWithValue(phone),
         speakerProvider.overrideWithValue(phone.speaker),
+        // Real pictures are made outside the test clock.
+        characterDrawingProvider.overrideWithValue((_) async => onePixel),
         httpAdapterProvider.overrideWithValue(api ?? FakeApi()),
         timezoneProvider.overrideWithValue(() async => 'Asia/Kolkata'),
       ],
@@ -96,12 +102,18 @@ Future<void> pumpThemed(
   TextDirection direction = TextDirection.ltr,
   bool reduceMotion = false,
   bool fullPage = false,
+  List<Override> overrides = const [],
 }) async {
   SharedPreferences.setMockInitialValues({'theme': theme.name});
   final preferences = await SharedPreferences.getInstance();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(preferences)],
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(preferences),
+        // Nobody is signed in here.
+        userAvatarProvider.overrideWithValue(Avatar.standard),
+        ...overrides,
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: theme.data,

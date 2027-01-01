@@ -1,4 +1,3 @@
-import 'package:beyond_diary/core/design/app_art.dart';
 import 'package:beyond_diary/core/design/app_colors.dart';
 import 'package:beyond_diary/core/design/app_icons.dart';
 import 'package:beyond_diary/core/design/app_tokens.dart';
@@ -8,6 +7,8 @@ import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/core/design/components/entry_card.dart';
 import 'package:beyond_diary/core/design/components/mood.dart';
 import 'package:beyond_diary/core/design/components/motion.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
+import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
 import 'package:intl/intl.dart';
@@ -200,9 +201,9 @@ class CalendarView extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: 16,
+                    height: 24,
                     child: mood != null
-                        ? MoodIcon(mood, size: 16)
+                        ? MoodFace(mood, size: 24)
                         : moods.containsKey(day)
                         ? Icon(AppIcons.dot, size: 8, color: c.textSecondary)
                         : null,
@@ -273,7 +274,7 @@ class CalendarView extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ExcludeSemantics(child: MoodIcon(mood, size: 18)),
+                  ExcludeSemantics(child: MoodFace(mood, size: 30)),
                   const SizedBox(width: AppSpacing.xs),
                   Text(mood.label(l10n), style: context.text.titleSmall),
                 ],
@@ -348,7 +349,11 @@ class MilestonesView extends StatelessWidget {
         );
       },
       children: const [
-        AppArtwork(AppArt.boyCelebrating, height: 160),
+        UserAvatar(
+          action: AvatarAction.cheer,
+          feeling: Feeling.happy,
+          height: 190,
+        ),
         SizedBox(height: AppSpacing.lg),
       ],
     );

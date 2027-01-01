@@ -13,10 +13,10 @@ import 'package:beyond_diary/core/design/components/app_page.dart';
 import 'package:beyond_diary/core/design/components/app_surfaces.dart';
 import 'package:beyond_diary/core/design/components/app_text_field.dart';
 import 'package:beyond_diary/core/design/components/async_view.dart';
-import 'package:beyond_diary/core/design/components/mood.dart';
 import 'package:beyond_diary/core/design/error_text.dart';
 import 'package:beyond_diary/core/network/api_exception.dart';
 import 'package:beyond_diary/features/capture/capture_views.dart';
+import 'package:beyond_diary/features/avatar/avatar_view.dart';
 import 'package:beyond_diary/features/journal/diary_options.dart';
 import 'package:beyond_diary/features/journal/journal.dart';
 import 'package:beyond_diary/l10n/app_localizations.dart';
@@ -143,7 +143,7 @@ class _EntryDetails extends StatelessWidget {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      ExcludeSemantics(child: MoodIcon(feeling.mood)),
+                      ExcludeSemantics(child: MoodFace.of(feeling, size: 44)),
                       const SizedBox(width: AppSpacing.sm),
                       Text(feeling.label(l10n), style: context.text.titleSmall),
                     ],

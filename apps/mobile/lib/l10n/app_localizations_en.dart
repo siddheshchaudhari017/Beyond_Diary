@@ -268,6 +268,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeInvitation => 'Ready to write today\'s chapter?';
 
   @override
+  String get motivateFirst => 'Ready to write your first chapter?';
+
+  @override
+  String get motivateHard =>
+      'The last days were heavy. One line is enough today.';
+
+  @override
+  String get motivateHardToday =>
+      'That was a hard day. You wrote it down, and that is brave.';
+
+  @override
+  String get motivateAchievement => 'You did something great. Be proud of it!';
+
+  @override
+  String motivateStreakGoal(int count) {
+    return '$count days in a row. That is wonderful!';
+  }
+
+  @override
+  String get motivateImproving => 'Your days are getting brighter. Keep going!';
+
+  @override
+  String get motivateDone => 'Today is safe in your book. Want to add more?';
+
+  @override
+  String motivateComeBack(int count) {
+    return '$count days without a word. Your story missed you!';
+  }
+
+  @override
+  String motivateSteady(int count) {
+    return 'Today is written. $count days in a row!';
+  }
+
+  @override
+  String get cheerHard => 'Be kind to yourself';
+
+  @override
+  String get cheerAchievement => 'Well done!';
+
+  @override
+  String get cheerStreakGoal => 'What a streak!';
+
+  @override
+  String get cheerImproving => 'It shows!';
+
+  @override
+  String get cheerDone => 'Well done today!';
+
+  @override
+  String get cheerComeBack => 'Welcome back!';
+
+  @override
+  String get homeProgress => 'Your Progress';
+
+  @override
+  String get homeDetails => 'View details';
+
+  @override
   String get homeStreakStart => 'Start one today';
 
   @override
@@ -277,7 +336,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeWrite => 'Write today\'s entry';
 
   @override
-  String get homeJourney => 'View journey';
+  String get homeJourney => 'View Journey';
 
   @override
   String xpTotal(int xp) {
@@ -319,7 +378,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stateOff => 'Off';
 
   @override
-  String get homeToday => 'Today\'s progress';
+  String get homeToday => 'Today\'s Goal';
 
   @override
   String homeLogged(int count) {

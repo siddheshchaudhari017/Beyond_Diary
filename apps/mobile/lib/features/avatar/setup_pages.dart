@@ -128,7 +128,7 @@ class SetupPreferencesPage extends ConsumerWidget {
               width: 104,
               child: AvatarView(
                 avatar ?? Avatar.standard,
-                mood: AvatarMood.waving,
+                action: AvatarAction.wave,
                 part: const Rect.fromLTWH(10, 0, 190, 220),
               ),
             ),
@@ -314,7 +314,7 @@ class SetupReadyPage extends ConsumerWidget {
                 child: Center(
                   child: AvatarView(
                     profile?.avatar ?? Avatar.standard,
-                    mood: AvatarMood.cheering,
+                    action: AvatarAction.cheer,
                   ),
                 ),
               ),

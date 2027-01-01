@@ -65,6 +65,24 @@ describe('book PDF', () => {
     expect(await pictures(3)).toBe(5);
   });
 
+  it('puts the character of the author on the cover', async () => {
+    const body = await sharp({
+      create: { width: 152, height: 276, channels: 4, background: '#FF000080' },
+    })
+      .png()
+      .toBuffer();
+    const file = await renderBook({
+      author: 'Aanya',
+      title: 'My Life Story',
+      language: 'en',
+      chapters: [],
+      character: { body, width: 152, height: 276 },
+    });
+    const text = Buffer.from(file).toString('latin1');
+    // The two covers, the character and the mask of its background.
+    expect(text.match(/\/Subtype \/Image/g)).toHaveLength(4);
+  });
+
   it('says which months the book is about', () => {
     const of = (...periods: string[]) =>
       bookSpan(
