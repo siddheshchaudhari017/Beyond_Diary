@@ -88,7 +88,7 @@ export class BillingService {
       .orderBy(sql`expires_at DESC NULLS FIRST`)
       .executeTakeFirst();
     return {
-      premium: row !== undefined,
+      premium: row !== undefined || this.env.FREE_PREMIUM === 'on',
       expiresAt: row?.expires_at ?? null,
       store: row?.store ?? null,
       productId: this.env.PREMIUM_PRODUCT_ID,

@@ -64,6 +64,7 @@ const schema = z
     SMTP_FROM: optional(text),
     SOCIAL_LOGIN: optional(z.enum(['off', 'mock'])),
     BILLING: optional(z.enum(['off', 'mock'])),
+    FREE_PREMIUM: optional(z.enum(['on', 'off'])),
     PREMIUM_PRODUCT_ID: optional(text),
     FCM_SERVICE_ACCOUNT: optional(text),
     DATA_EXPORT_MEDIA_BYTES: optional(count),
@@ -150,6 +151,8 @@ const schema = z
     SOCIAL_LOGIN:
       env.SOCIAL_LOGIN ?? (env.NODE_ENV === 'development' ? 'mock' : 'off'),
     BILLING: env.BILLING ?? (env.NODE_ENV === 'development' ? 'mock' : 'off'),
+    // Gives everyone Premium while the owner's trial runs (D-60).
+    FREE_PREMIUM: env.FREE_PREMIUM ?? 'off',
     // The store listing decides the real name.
     PREMIUM_PRODUCT_ID: env.PREMIUM_PRODUCT_ID ?? 'premium_export',
     DATA_EXPORT_MEDIA_BYTES: env.DATA_EXPORT_MEDIA_BYTES ?? 200 * 1024 * 1024,

@@ -5,6 +5,7 @@
 ### One server for the trial: 1 January 2027
 
 **Added**
+- `FREE_PREMIUM=on` gives every account Premium while the trial runs, so testers can save the PDF (D-60).
 - `WORKER_IN_API=on` runs the background jobs inside the API (D-59). Checked with the built server on a temporary local database: the code email reached a test inbox, and the chapter and the PDF were made. Not tried on Render yet.
 
 **Found on the trial server**

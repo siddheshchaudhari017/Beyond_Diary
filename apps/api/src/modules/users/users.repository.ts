@@ -94,7 +94,8 @@ export class UsersRepository {
         : null,
       avatar: storedAvatar(user.avatar),
       setupDone: user.setup_completed_at !== null,
-      accountType: user.premium ? 'premium' : 'free',
+      accountType:
+        user.premium || this.env.FREE_PREMIUM === 'on' ? 'premium' : 'free',
       stats: {
         entries: user.entries ?? 0,
         entriesToday: user.entries_today ?? 0,

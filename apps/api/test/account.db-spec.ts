@@ -21,7 +21,8 @@ import {
   startWorker,
 } from './support/diary.js';
 import type { TestUser } from './support/diary.js';
-import { createTestApp } from './support/test-app.js';
+import { createTestApp, testEnv } from './support/test-app.js';
+import { BillingService } from '../src/modules/billing/billing.service.js';
 import { createTestDatabase } from './support/test-database.js';
 import type { TestDatabase } from './support/test-database.js';
 
@@ -134,6 +135,14 @@ describe('premium, exports, deletion and memory features', () => {
         false,
       );
     }
+  });
+
+  it('gives everyone Premium only while the trial setting is on (D-60)', async () => {
+    const user = await register(app);
+    const billing = (settings: Record<string, string>) =>
+      new BillingService(db, null, testEnv(settings));
+    await expect(billing({}).requirePremium(user.id)).rejects.toThrow();
+    await billing({ FREE_PREMIUM: 'on' }).requirePremium(user.id);
   });
 
   it('exports the book for Premium only (TC-20, TC-21, API-27, API-28)', async () => {
