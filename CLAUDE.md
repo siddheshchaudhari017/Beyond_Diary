@@ -41,7 +41,7 @@ Last test run: Flutter 536 passed; API 105 unit, 16 endpoint and 117 database pa
 - Original high-resolution artwork and font name (OD-04). Until then the app uses pictures cut from the boards, as the owner asked
 - App ID `com.beyonddiary.app` is kept as recommended; confirm before the first store release (OD-29)
 - Right to use the board artwork in a release (D-42)
-- Cohere key, needed by a deployed server; R2 only when the trial outgrows the database
+- Cohere key, needed by a deployed server (Neon has its tables since 1 January 2027; Render is not set up); R2 only when the trial outgrows the database
 - Google, Apple and Firebase details, store accounts and product ID, a host
 - Approval of the crisis wording (D-26) and of provisional values (D-46, D-48)
 - Deadline and release target (OD-30)
