@@ -136,6 +136,35 @@ describe('parseEnv', () => {
     },
   );
 
+  it('reads the addresses of the website', () => {
+    expect(parseEnv(production).WEB_ORIGINS).toEqual([]);
+    expect(parseEnv({ ...production, WEB_ORIGINS: ' ' }).WEB_ORIGINS).toEqual(
+      [],
+    );
+    expect(
+      parseEnv({
+        ...production,
+        WEB_ORIGINS:
+          'https://web-phi-sable-85.vercel.app, https://diary.example.com',
+      }).WEB_ORIGINS,
+    ).toEqual([
+      'https://web-phi-sable-85.vercel.app',
+      'https://diary.example.com',
+    ]);
+  });
+
+  it.each([
+    'http://diary.example.com',
+    'https://localhost',
+    'https://diary.example.com/app',
+    '*',
+    'https://diary.example.com, http://other.example.com',
+  ])('rejects %s as a website address in production', (WEB_ORIGINS) => {
+    expect(() => parseEnv({ ...production, WEB_ORIGINS })).toThrow(
+      /WEB_ORIGINS: must be public https origins/,
+    );
+  });
+
   it.each(['TBD', 'change-me'])('rejects the placeholder %s', (value) => {
     expect(() => parseEnv({ ...production, GROQ_API_KEY: value })).toThrow(
       /GROQ_API_KEY: still has a placeholder/,

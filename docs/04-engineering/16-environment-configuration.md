@@ -101,6 +101,7 @@ Values marked TBD stay unset or explicitly TBD in committed examples. Code reads
 | `AI_TIMEOUT_MS` | 30 000 in development |
 | `TRUSTED_PROXIES` | How many proxies stand before the API; 0 when unset. Without it, everyone behind a proxy shares one request limit |
 | `JOB_MAX_ATTEMPTS` | TBD. Development uses 3; required when deployed |
+| `WEB_ORIGINS` | Website addresses that may call the API from a browser, separated by commas. Blank allows none, except localhost in development |
 | `WORKER_IN_API` | `on` runs the background jobs inside the API, for a trial on one small server (D-59). Blank is `off`. Never together with a separate worker |
 | `FREE_PREMIUM` | `on` gives every account Premium during a trial (D-60). Blank is `off`. Must be off before launch |
 | `RATE_LIMIT_PER_MINUTE` | TBD. Per address. Development uses 300; required when deployed |

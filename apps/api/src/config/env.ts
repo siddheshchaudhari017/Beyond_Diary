@@ -20,6 +20,13 @@ const text = z
 const optional = <T extends z.ZodType>(schema: T) =>
   z.preprocess(blankToUndefined, schema.optional());
 
+const list = z.string().transform((value) =>
+  value
+    .split(',')
+    .map((item) => item.trim())
+    .filter((item) => item !== ''),
+);
+
 const count = z.coerce.number().int().min(1);
 
 const schema = z
@@ -31,6 +38,7 @@ const schema = z
     ),
     PUBLIC_API_BASE_URL: z.url({ protocol: /^https?$/ }),
     DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+    WEB_ORIGINS: optional(list),
     JWT_ACCESS_SECRET: optional(text.min(32, 'must be at least 32 characters')),
     GROQ_API_KEY: optional(text),
     COHERE_API_KEY: optional(text),
@@ -128,6 +136,14 @@ const schema = z
         message: `mock would give Premium away, so it is refused in ${env.NODE_ENV}`,
       });
     }
+    if (!(env.WEB_ORIGINS ?? []).every(isPublicOrigin)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['WEB_ORIGINS'],
+        message:
+          'must be public https origins without a path, such as https://diary.example.com',
+      });
+    }
     const url = new URL(env.PUBLIC_API_BASE_URL);
     if (url.protocol !== 'https:' || url.hostname === 'localhost') {
       ctx.addIssue({
@@ -141,6 +157,7 @@ const schema = z
   // staging and production must set them.
   .transform((env) => ({
     ...env,
+    WEB_ORIGINS: env.WEB_ORIGINS ?? [],
     JWT_ACCESS_SECRET: env.JWT_ACCESS_SECRET ?? DEVELOPMENT_SECRET,
     JWT_ACCESS_TTL: env.JWT_ACCESS_TTL ?? 15 * 60,
     JWT_REFRESH_TTL: env.JWT_REFRESH_TTL ?? 30 * 24 * 60 * 60,
@@ -196,6 +213,16 @@ const REQUIRED_WHEN_DEPLOYED = [
   'RATE_LIMIT_PER_MINUTE',
   'JOB_MAX_ATTEMPTS',
 ] as const;
+/** Exactly what a browser sends as its origin, so a typing mistake is noticed. */
+function isPublicOrigin(value: string): boolean {
+  const url = URL.canParse(value) ? new URL(value) : null;
+  return (
+    url?.protocol === 'https:' &&
+    url.origin === value &&
+    !/(^|\.)localhost$|^127\.|^\[/.test(url.hostname)
+  );
+}
+
 const R2_SETTINGS = [
   'R2_ENDPOINT',
   'R2_ACCESS_KEY_ID',

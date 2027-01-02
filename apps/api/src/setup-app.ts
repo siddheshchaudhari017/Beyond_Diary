@@ -36,8 +36,10 @@ export function setupApp(app: INestApplication): void {
   app.setGlobalPrefix('v1', { exclude: ['health', 'health/jobs', 'ready'] });
   app.enableShutdownHooks();
 
-  // Lets the app run in a browser during development. Phones do not need it.
-  if (env.NODE_ENV === 'development') {
+  // Lets the website call the API from a browser. Phones do not need it.
+  if (env.WEB_ORIGINS.length > 0) {
+    app.enableCors({ origin: env.WEB_ORIGINS });
+  } else if (env.NODE_ENV === 'development') {
     app.enableCors({ origin: /^http:\/\/localhost:\d+$/ });
   }
 

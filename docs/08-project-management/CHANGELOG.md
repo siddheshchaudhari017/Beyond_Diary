@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Website: 2 January 2027
+
+**Added**
+- `WEB_ORIGINS` names the websites that may call the API from a browser. All others are refused.
+- `apps/mobile/web`, with the Vercel rule that sends every address to the app.
+
 ### One server for the trial: 1 January 2027
 
 **Added**
